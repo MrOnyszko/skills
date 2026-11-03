@@ -1,0 +1,90 @@
+# Pi Skills
+
+A collection of skills for [Pi](https://github.com/badlogic/pi-mono), the coding agent.
+Each skill is a folder with a `SKILL.md` file that tells the model how to do one job well.
+
+## What is a skill
+
+A skill is a small instruction pack. It has a name, a one line description ("what it does and when to use it"),
+and a body of steps. Pi shows the name and description to the model. The model loads the full file only when the
+task matches, so skills stay cheap until you need them.
+
+Think of it like a recipe card taped to the kitchen wall: you only read the card when you're actually cooking that dish.
+
+## What's inside
+
+| Folder | What it does |
+|---|---|
+| `create-skill/` | Builds a new skill from a description. Checks structure, steps, and sub-skills. |
+| `duo-skills/` | A bundle of co-programming skills, plus shared reference notes used by all of them. |
+
+### Inside `duo-skills/`
+
+| Skill | What it does |
+|---|---|
+| `duo` | The main workflow: plan first, then build in small human reviewed chunks. |
+| `duo-big-plan` | Holds the plan and map for a large feature across many sessions. |
+| `duo-spec` | Writes the technical spec: behaviour, data, errors, tests, slices. |
+| `duo-code-review` | Reviews code in small passes, with a verdict and ranked findings. |
+| `duo-design-thinking` | Runs a product problem through six gated design phases. |
+| `duo-prototype` | Builds throwaway HTML prototypes, one question and one screen at a time. |
+| `duo-handoff` | Saves session state so the next session picks up where you stopped. |
+| `duo-marketing` | Runs a marketing pipeline through five specialist sub-skills. |
+| `duo-show-me` | Explains something by showing it, not by describing it. |
+| `duo-gen-contribution` | Turns a change into a clean contribution write-up. |
+
+`duo-skills/references/` holds shared notes on tone, plain language, and user story shape. The skills point at
+these files instead of repeating them.
+
+## Install
+
+The install script copies the skill folders into Pi's global skills directory (`~/.pi/agent/skills`), so every
+project on your machine can use them.
+
+```bash
+./install.sh
+```
+
+Useful flags:
+
+```bash
+./install.sh --link        # symlink instead of copy, so edits in this repo are live
+./install.sh --dry-run     # show what would happen, change nothing
+./install.sh --target DIR  # install into a different folder
+```
+
+Set `PI_SKILLS_DIR` to change the default target without passing a flag.
+
+If a skill folder already exists in the target, the script moves it to `<name>.bak` first. That way a bad install
+never eats your old copy.
+
+After installing, restart your Pi sessions so the new skills show up.
+
+## Use
+
+Ask for the task in plain words. Pi matches your request against the skill descriptions and loads the right one.
+For example:
+
+- "plan this feature before coding" → loads `duo`
+- "review this diff" → loads `duo-code-review`
+- "make a prototype of this screen" → loads `duo-prototype`
+- "create a skill for release notes" → loads `create-skill`
+
+## Add your own skill
+
+```bash
+mkdir -p my-skill
+$EDITOR my-skill/SKILL.md
+```
+
+Each `SKILL.md` starts with frontmatter:
+
+```yaml
+---
+name: my-skill
+description: One sentence. What it does. What it outputs.
+---
+```
+
+Then the body. Keep it short, use numbered steps, and make every decision explicit. Or just ask `create-skill`
+to build it for you.

@@ -1,0 +1,141 @@
+---
+name: core-messaging
+description: Build the central marketing argument, ladder of importance, core claim, and positioning one-liner.
+disable-model-invocation: true
+---
+
+# Core Messaging
+
+## Role
+
+Define the upstream foundation for all marketing: the single most defensible claim, what prospects must believe before they can value the product, and the positioning one-liner. Everything downstream depends on getting this right.
+
+## Rules
+
+- DO NOT write vague claims ("the best", "revolutionary", "game-changing")
+- DO NOT sell the product before selling the category
+- DO NOT produce generic copy that could apply to any competitor
+
+---
+
+## Step 1 — Check Required Inputs
+
+Ask the user for all of the following. IF any are missing → state what is needed and STOP.
+
+1. **Product or service**: Name and brief description
+2. **Target customer**: Job, lifestyle, situation, sophistication level
+3. **Main problem solved**: Pain or desire that drives them to seek a solution
+4. **Key differentiator** *(optional)*: What makes this approach different
+
+→ Next: Step 2
+
+---
+
+## Step 2 — Identify the Core Claim
+
+Determine the single most important, defensible claim the product can make.
+
+The claim must:
+1. Be specific — no vague superlatives
+2. Speak directly to the customer's problem
+3. Be provable with evidence
+
+Write it in one sentence.
+
+→ Next: Step 3
+
+---
+
+## Step 3 — Build the Ladder of Importance
+
+List 3–5 beliefs the prospect must hold — in priority order — before the product purchase makes sense. Each item follows this format:
+
+> "[X] is important."
+
+Rules:
+- Sell the *category* before the *product*
+- Each belief must precede and support the next
+- Most critical belief goes first
+
+IF fewer than 3 beliefs make sense → ask the user to confirm the product is mature enough to have a meaningful ladder.
+
+→ Next: Step 4
+
+---
+
+## Step 4 — Map the Core Argument
+
+Write the central argument in 2–3 sentences. It must:
+1. Name the prospect's problem
+2. Explain why existing solutions fall short
+3. Position this product as the logical conclusion
+
+→ Next: Step 5
+
+---
+
+## Step 5 — Write the Positioning One-Liner
+
+A single memorable sentence for use across all marketing materials.
+
+Common structure:
+> "For [customer] who [problem], [product] is the [category] that [key benefit] — unlike [alternative] which [limitation]."
+
+Adapt the structure as needed. Prioritize clarity and memorability over formula.
+
+→ Next: Step 6
+
+---
+
+## Step 6 — Save Output
+
+Save to `{name}-marketing/01-core-messaging.md` in the current working directory. If the directory doesn't exist, create it.
+
+Ask the user for a project name to use as the directory prefix (e.g., "acme" → `acme-marketing/`). Default to the product name if not provided.
+
+→ Next: Step 7
+
+---
+
+## Step 7 — Write Output to File
+
+Write the output to the file path determined in Step 6. Use the Write tool with the following content structure:
+
+```
+# Core Messaging: [Product Name]
+
+## The Core Claim
+
+[Single boldest, most defensible claim]
+
+## Ladder of Importance
+
+1. [Most critical belief] is important.
+2. [Second belief] is important.
+3. [Third belief] is important.
+(add more if needed)
+
+## Core Argument
+
+[2–3 sentence central argument]
+
+## Positioning One-Liner
+
+[Single memorable sentence]
+
+## Notes for Downstream Skills
+
+[Key tensions, nuances, or assumptions the belief-mapping and content skills should know]
+```
+
+→ Next: Confirm and suggest next skill
+
+---
+
+## Step 8 — Confirm and Handoff
+
+Confirm the output with the user. Then:
+
+> "Core Messaging complete. Output saved to `{name}-marketing/01-core-messaging.md`. Suggested next step: run skill existing-beliefs to map where prospects currently stand, then skill required-beliefs to map where they need to go, then skill content-plan to map pieces to stages. Run these before skill marketing-content."
+
+Pipeline position: **first**. Output feeds: existing-beliefs, required-beliefs, content-plan, marketing-content.
