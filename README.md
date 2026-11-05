@@ -23,6 +23,7 @@ Think of it like a recipe card taped to the kitchen wall: you only read the card
 | Skill | What it does |
 |---|---|
 | `duo` | The main workflow: plan first, then build in small human reviewed chunks. |
+| `duo-agent` | Builds a feature unattended: contract first, mechanical gate, reviewer agents, end audit. |
 | `duo-big-plan` | Holds the plan and map for a large feature across many sessions. |
 | `duo-spec` | Writes the technical spec: behaviour, data, errors, tests, slices. |
 | `duo-code-review` | Reviews code in small passes, with a verdict and ranked findings. |
@@ -35,6 +36,9 @@ Think of it like a recipe card taped to the kitchen wall: you only read the card
 
 `duo-skills/references/` holds shared notes on tone, plain language, and user story shape. The skills point at
 these files instead of repeating them.
+
+`duo-agent/` keeps its own `references/` folder for the contract shape, chunk formats, reviewer briefs, and
+audit blocks, so it works without loading `duo` first.
 
 ## Install
 
@@ -66,6 +70,7 @@ Ask for the task in plain words. Pi matches your request against the skill descr
 For example:
 
 - "plan this feature before coding" → loads `duo`
+- "build this unattended" → loads `duo-agent`
 - "review this diff" → loads `duo-code-review`
 - "make a prototype of this screen" → loads `duo-prototype`
 - "create a skill for release notes" → loads `create-skill`
