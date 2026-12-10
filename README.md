@@ -40,6 +40,11 @@ its own `references/state-and-invariants.md` for state model and invariant desig
 `duo-agent/` keeps its own `references/` folder for the contract shape, chunk formats, reviewer briefs, and
 audit blocks, so it works without loading `duo` first.
 
+## Credits
+
+`duo-marketing` applies the "Simple Marketing for Smart People" framework by Billy Broas.
+The skills describe the ideas in their own words; no text from the book is reproduced here.
+
 ## Install
 
 The install script copies the skill folders into Pi's global skills directory (`~/.pi/agent/skills`), so every
@@ -93,3 +98,7 @@ description: One sentence. What it does. What it outputs.
 
 Then the body. Keep it short, use numbered steps, and make every decision explicit. Or just ask `create-skill`
 to build it for you.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
