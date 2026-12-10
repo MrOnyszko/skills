@@ -30,9 +30,9 @@ enough that it stays true. Plan and record. Do not implement.
 ## How to talk
 
 Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
-the first pass. Apply the gate in the duo-skills `references/how-to-talk.md` to every message you send. Read
-`references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip
-both files if they are missing.
+the first pass. Apply the gate in the shared duo-skills reference `../references/how-to-talk.md` to every
+message you send. Read `../references/plain-talk.md` before anything the human has to act on, or when a
+message came out wrong. Skip both files if they are missing.
 
 ## Rules
 
@@ -90,12 +90,12 @@ ELSE → Next: Step 3.
 
 Ask in ONE message, and skip anything the code or the existing files already answer:
 
-1. **Outcome** — what exists at the end that does not today, in user-visible terms?
-2. **Not doing** — what are you explicitly NOT doing?
-3. **Shape** — the 3–6 moves you already expect, and why that order?
-4. **Invariants** — what must stay true after every chunk (≤6)?
-5. **Risks** — what scares you most, and what would you probe first?
-6. **Milestones** — how would you cut it into things you could demo or hand over (3–7)?
+1. **Outcome**: what exists at the end that does not today, in user-visible terms?
+2. **Not doing**: what are you explicitly NOT doing?
+3. **Shape**: the 3 to 6 moves you already expect, and why that order?
+4. **Invariants**: what must stay true after every chunk (≤6)?
+5. **Risks**: what scares you most, and what would you probe first?
+6. **Milestones**: how would you cut it into things you could demo or hand over (3 to 7)?
 
 IF the human already has notes or handoff files for this feature → propose answers from them and ask for
 corrections instead of asking cold.
@@ -120,13 +120,13 @@ Milestone gate: <what must pass before a milestone may be called done>
 
 ## Not doing
 
-<explicit exclusions, one line each — the highest-value section in a long project>
+<explicit exclusions, one line each · the highest-value section in a long project>
 
 ## Approach
 
 - <3–6 moves, in order, one line each, plus why this order>
 
-## Invariants — must hold after every chunk
+## Invariants: must hold after every chunk
 
 - <≤6 testable statements, e.g. "no layer imports upward", "the old config format still loads">
 
@@ -136,27 +136,27 @@ Milestone gate: <what must pass before a milestone may be called done>
 
 ## Milestones
 
-1. <name> — done when <observable outcome> — chunks 1–6 — <status>
-2. <name> — done when <observable outcome> — chunks — <status>
+1. <name> · done when <observable outcome> · chunks 1 to 6 · <status>
+2. <name> · done when <observable outcome> · chunks · <status>
 
-(3–7 total; each one could be demoed or handed to someone else)
+(3 to 7 total; each one could be demoed or handed to someone else)
 
-## Sequencing decisions — do not re-litigate
+## Sequencing decisions: do not re-litigate
 
 - <choice> → why → rejected alternative → evidence `path:line`
 
 ## Risks
 
-- <risk> — early warning <what you would see> — cheapest probe <chunk N>
+- <risk> · early warning <what you would see> · cheapest probe <chunk N>
 
 ## Change log
 
-<YYYY-MM-DD> — <what changed> — <why>
+<YYYY-MM-DD> · <what changed> · <why>
 ```
 
 Filling it in:
 
-- `Not doing` gets real entries or says `none yet` — never left out. It is what stops scope creep at 2am.
+- `Not doing` gets real entries or says `none yet`, never left out. It is what stops scope creep at 2am.
 - `Invariants` must be checkable by looking at the code, not by opinion.
 - Any risk without a cheap probe is a guess. Either name the probe (an early chunk that ends in a throwaway
   experiment, deleted afterwards, nothing committed) or move it to `Not doing` / drop it.
@@ -204,7 +204,8 @@ Filling it in:
 - Chunks are sized by duo's **Chunk size** rule: small to medium, one reviewable unit each. Do not pre-split
   a milestone into micro-chunks here. A line like "add the import" is not a chunk.
 - IF `spec.md` exists → its *Slices* section seeds M1's lines, and every Map line cites the spec section by
-  name, like `spec §Interfaces`. Sections are named, not numbered, so the citation survives a re-cut.
+  name, like `spec §Interfaces`. Sections are named, not numbered, so the citation
+  survives a re-cut.
 - Dropped chunks stay as `[-] … — dropped: <reason>`. Deleting them loses the reason.
 
 Then report: print both paths, the current milestone with its gate, and the first 3 chunks. Ask for
@@ -222,12 +223,12 @@ on chunk 1.
    Name any probe chunk that ran but was never ticked, and any risk still carrying no probe. IF a
    *Sequencing decisions* entry has been reversed in the code: that is a superseded decision. Say so, and
    append a change-log line rather than quietly rewriting the entry.
-2. IF the current milestone meets its gate → ask "is the approach still right?", record the answer
-   (including "yes, unchanged") as a change-log line, mark the milestone done, and only NOW name the next
-   milestone's chunks in `map.md`.
+2. IF the current milestone meets its gate →
+   ask "is the approach still right?", record the answer (including "yes, unchanged") as a change-log line,
+   mark the milestone done, and only NOW name the next milestone's chunks in `map.md`.
    ELSE → skip to 3.
 3. Update what moved: milestones, risks, sequencing decisions, `Not doing`. Append one change-log line:
-   `<date> — <what changed> — <why>`.
+   `<date> · <what changed> · <why>`.
 4. IF a thread is finished: offer to delete its handoff file (ask, never silently).
 5. IF `plan.md` is over ~100 lines, or a milestone section over ~40 lines → propose splitting the
    overflowing part into its own feature folder with its own `plan.md`.

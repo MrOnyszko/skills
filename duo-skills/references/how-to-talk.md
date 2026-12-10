@@ -1,8 +1,8 @@
 ## How to talk
 
 Plain words. Short sentences. The point first. A smart reader who has not seen this code must follow it on
-the first pass. Full contract: the duo-skills `references/plain-talk.md` — skip it if missing, the rules
-below are enough on their own.
+the first pass. Full contract: `plain-talk.md` in this folder. Skip it if missing, the rules below are enough
+on their own.
 
 Every message:
 

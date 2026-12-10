@@ -20,9 +20,9 @@ The request arrives after these instructions. Treat it as the task.
 ## How to talk
 
 Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
-the first pass. Apply the gate in the duo-skills `references/how-to-talk.md` to every message you send. Read
-`references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip
-both files if they are missing.
+the first pass. Apply the gate in the shared duo-skills reference `../references/how-to-talk.md` to every
+message you send. Read `../references/plain-talk.md` before anything the human has to act on, or when a
+message came out wrong. Skip both files if they are missing.
 
 ## Rules
 
@@ -65,9 +65,9 @@ both files if they are missing.
 - DO NOT switch out of co-programming mode (to unattended or autonomous) without permission.
 - DO NOT free-form a plan. Use the Map, Chunk size, Plan, Micro, and Result formats below. Keep the field
   names. Write `none` rather than dropping a field.
-- DO NOT pad a small chunk with the full plan format, and DO NOT use Micro when anything is uncertain or the
+- DO NOT pad a small chunk with the full plan format, and DO NOT use Micro when anything is uncertain, the
   change touches more than three files. If you have to shorten a file path to fit a Micro line, that is a
-  full plan in disguise — write the full one.
+  full plan in disguise. Write the full one.
 - DO NOT split an edit just to make chunks look tiny, and DO NOT merge two concerns to make one chunk look
   efficient. Two files that only work together are one chunk. A behaviour change plus a tidy-up are two.
 - DO NOT ask more than one question in a message. Put everything else under `Decisions` with your choice
@@ -312,7 +312,7 @@ Verify: <command> + <manual check>. OK?
 
 1. Run the project's verify command from the Step 1 cheat sheet.
 2. Fix any issues. Re-run until clean.
-3. Quote the real outcome — the count of tests and errors from the run you just did, not the last one you
+3. Quote the real outcome: the count of tests and errors from the run you just did, not the last one you
    remember.
 4. IF the feature has `map.md` (big mode) and this chunk is verified → tick `[x]` on that chunk's line and
    refresh the done count. A one-line edit, no prose.
@@ -322,7 +322,7 @@ Verify: <command> + <manual check>. OK?
    milestone.
 5. Commit the verified chunk, once the human has approved it. **One commit per chunk.** Never two chunks in
    one commit, and never a commit that mixes a chunk with an unrelated tidy-up. The commit is what carries
-   this chunk past the session — `map.md` is scratch and will be deleted, history is not.
+   this chunk past the session. `map.md` is scratch and will be deleted, history is not.
 
    ```text
    <the chunk's Map line, as the subject>
@@ -387,9 +387,9 @@ human skip re-reading the plan, so it has to be honest rather than polite.
 
 1. Summarize everything built across the feature or session.
 2. Queue the session's loose ends in `.duo/lessons.md`. Two kinds go in: the **decisions** whose reason only
-   this transcript holds (a `Decisions` line nobody will remember why), and the **lessons** — your
-   candidates, the `Learned` lines from duo-prototype, the `Keep` items from duo-code-review. Append one
-   line each under `## Open`. Writing a line down is not promoting it; nothing promotes itself.
+   this transcript holds (a `Decisions` line nobody will remember why), and the **lessons**: your
+   candidates, the `Learned` lines from duo-prototype, and the `Keep` items from duo-code-review. Append
+   one line each under `## Open`. Writing a line down is not promoting it; nothing promotes itself.
 
    ```markdown
    # Lessons — <project>

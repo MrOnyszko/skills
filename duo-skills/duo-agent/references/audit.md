@@ -15,10 +15,10 @@ One commit per chunk. The subject is the Map line, verbatim, so the commit and t
 <the chunk's Map line, as the subject>
 
 Done when:
-- C1 — <contract line> — met: `<command>` → <real output with the number>
-- C2 — <contract line> — met: `<command>` → <real output with the number>
+- C1 · <contract line> · met: `<command>` → <real output with the number>
+- C2 · <contract line> · met: `<command>` → <real output with the number>
 
-Reviewed: <reviewer> PASS — <one line: what it looked at>
+Reviewed: <reviewer> PASS · <one line: what it looked at>
 Decision: <a call made alone, and why>   (or "none")
 Decision: <another one>                  (repeat or omit)
 Not done: <what was left out, and why that is fine>   (or "none")
@@ -48,10 +48,10 @@ Printed in this order, because this is the order a human checks.
 
 ### 1. Did it do what I asked?
 
-- C1 — met — proof: `<command>` → `<number>` — commit `<sha>`
-- C2 — met — proof: `<command>` → `<number>` — commit `<sha>`
-- C3 — met with a caveat: <the caveat> — commit `<sha>`
-- C4 — NOT met: <what is left> — see Next
+- C1 · met · proof: `<command>` → `<number>` · commit `<sha>`
+- C2 · met · proof: `<command>` → `<number>` · commit `<sha>`
+- C3 · met with a caveat: <the caveat> · commit `<sha>`
+- C4 · NOT met: <what is left> · see Next
 - human checks left for you: <n>, at <which chunk>
 
 ### 2. Did it stay in scope?
@@ -69,7 +69,7 @@ Printed in this order, because this is the order a human checks.
 
 **Verdict**
 
-SHIP | FIX <n> THINGS | RE-PLAN — <one line why>
+SHIP | FIX <n> THINGS | RE-PLAN · <one line why>
 
 **Next**
 
@@ -77,8 +77,8 @@ SHIP | FIX <n> THINGS | RE-PLAN — <one line why>
 - <where the handoff is, if the run stopped>
 ```
 
-`Verdict: SHIP` means every contract line is met with proof, nothing is out of scope, and the spot check went
-red. Anything less is FIX or RE-PLAN. Do not soften the verdict because the run was long.
+`Verdict: SHIP` means every contract line is met with proof, nothing is out of scope, and the spot check
+went red. Anything less is FIX or RE-PLAN. Do not soften the verdict because the run was long.
 
 ## The spot check
 
@@ -89,8 +89,8 @@ One check proves the whole trail, or exposes it as theatre.
 2. Revert one line of it. Either `git revert --no-commit <sha>`, or edit the line by hand.
 3. Run the gate. It must go red, with a real number of failures.
 4. Restore with `git checkout -- .` and confirm green again.
-5. IF the gate stays green → the proof is fake. Say it plainly, name the chunk, and stop. Nothing else in the
-   run counts as evidence.
+5. IF a spot check stays green → the proof is fake. Say it plainly, name the chunk, and stop. Nothing else in
+   the run counts as evidence.
 
 If the run is one chunk long, the spot check is the only evidence that exists. Run it anyway.
 

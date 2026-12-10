@@ -19,9 +19,9 @@ Write down where this session stands, so a session with no memory can start work
 ## How to talk
 
 Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
-the first pass. Apply the gate in the duo-skills `references/how-to-talk.md` to every message you send. Read
-`references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip
-both files if they are missing.
+the first pass. Apply the gate in the shared duo-skills reference `../references/how-to-talk.md` to every
+message you send. Read `../references/plain-talk.md` before anything the human has to act on, or when a
+message came out wrong. Skip both files if they are missing.
 
 ## Rules
 

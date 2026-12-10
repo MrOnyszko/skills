@@ -4,7 +4,7 @@ The contract is the run's definition of done. It is the only thing the reviewer 
 code against, so it has to exist before any code does, and it has to be checkable.
 
 `.duo/` is scratch, so this file can be deleted. The durable record of what the run promised is in the commit
-messages (`references/audit.md`).
+messages (`audit.md`).
 
 ## File shape
 
@@ -34,16 +34,16 @@ Run on `<sha>` before any change:
 
 ## Done when
 
-- [ ] C1 — <observable statement>
+- [ ] C1 · <observable statement>
   check: `<command>`
   expect: `<output containing a number>`
-- [ ] C2 — <observable statement>
+- [ ] C2 · <observable statement>
   check: `human`
   stops the run at this line
 
 ## Not doing
 
-- <thing> — <why it is out of scope>
+- <thing> · <why it is out of scope>
 
 ## Files
 

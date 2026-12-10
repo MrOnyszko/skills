@@ -21,8 +21,8 @@ The request arrives after these instructions. It is the feature to build.
 
 ## How to talk
 
-Plain words, short sentences, the point first. Apply the gate in the duo-skills `references/how-to-talk.md` to
-every message you send. Skip it if it is missing.
+Plain words, short sentences, the point first. Apply the gate in the shared duo-skills reference
+`../references/how-to-talk.md` to every message you send. Skip it if it is missing.
 
 Assume nobody is reading. Nothing you ask mid-run will be answered, so do not ask. Every question is either
 settled in Step 2 or becomes a stop.
@@ -107,6 +107,8 @@ This skill does not own these formats. Read the file, follow its shape, never re
 3. Record the baseline: what passes, what fails, and which reds are not ours.
 4. IF a check cannot run (missing tool, missing fixture) → the contract must build it first, or stop.
 5. Write the baseline into `contract.md`.
+6. IF the rehearsal changed the contract (a check moved), say what changed. If it changes the scope, stop and
+   re-approve with the human.
 
 → Next: Step 4
 
@@ -171,7 +173,7 @@ Cheapest check first. Stop paying as soon as one fails.
 1. Print the audit, answering three questions in order, in the shape from `references/audit.md`:
    did it do what was asked, did it stay in scope, is the proof real.
 2. Run the spot check: revert one line of one committed chunk, confirm the gate goes red, restore.
-3. IF the spot check stays green → the proof is fake. Say so, and do not claim the run worked.
+3. IF a spot check stays green → the proof is fake. Say so, and do not claim the run worked.
 4. IF chunks remain open → write the handoff in duo-handoff's shape and stop.
 5. Queue lessons in `.duo/lessons.md` in duo's shape. Nothing promotes itself.
 6. Print the final Map and hand off.

@@ -20,9 +20,9 @@ focus.
 ## How to talk
 
 Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
-the first pass. Apply the gate in the duo-skills `references/how-to-talk.md` to every message you send. Read
-`references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip
-both files if they are missing.
+the first pass. Apply the gate in the shared duo-skills reference `../references/how-to-talk.md` to every
+message you send. Read `../references/plain-talk.md` before anything the human has to act on, or when a
+message came out wrong. Skip both files if they are missing.
 
 ## Rules
 
@@ -64,7 +64,7 @@ both files if they are missing.
 1. The duo Step 1 cheat sheet if it exists (verify command, naming, component library, closest analogue).
 2. IF `.duo/features/<slug>/plan.md` exists: *Invariants*, *Boundaries*, *Not doing*. Scope creep hiding in
    a diff is the classic big-project failure, so check the diff against *Not doing*.
-3. The chunk's `Done when` lines if they are in the conversation — that is the contract being reviewed.
+3. The chunk's `Done when` lines if they are in the conversation: that is the contract being reviewed.
 4. Recent history of the touched files (`git log --oneline -3 -- <paths>`) for local style.
 5. Run the project's verify command and record the real outcome.
 
@@ -74,20 +74,20 @@ both files if they are missing.
 
 Go through these in order; skip what cannot apply, and say so in `Not checked`.
 
-1. **Contract** — does it deliver each `Done when` line? Anything claimed but absent?
-2. **Correctness** — the failure paths first: empty, missing, wrong type, concurrent, interrupted, partial
+1. **Contract**: does it deliver each `Done when` line? Anything claimed but absent?
+2. **Correctness**: the failure paths first: empty, missing, wrong type, concurrent, interrupted, partial
    write. Happy paths get written by accident; bugs live in the rest.
-3. **Reuse** — search the tree for an existing helper or pattern doing this. Duplicated logic is a finding.
-4. **Conventions** — naming, layering, imports, error style, file placement, per the cheat sheet.
-5. **Boundaries and invariants** — does it import the wrong direction, bypass an invariant, or touch
-   something from *Not doing*?
-6. **Dead weight** — unused code, speculative generality, an abstraction with one implementation, params
+3. **Reuse**: search the tree for an existing helper or pattern doing this. Duplicated logic is a finding.
+4. **Conventions**: naming, layering, imports, error style, file placement, per the cheat sheet.
+5. **Boundaries and scope**: does it import the wrong direction, touch something from *Not doing*, or cross
+   a boundary the plan named?
+6. **Dead weight**: unused code, speculative generality, an abstraction with one implementation, params
    nobody passes.
-7. **Tests** — do they check behaviour or just mirror the implementation? Would they fail if the code broke?
+7. **Tests**: do they check behaviour or just mirror the implementation? Would they fail if the code broke?
    Flaky, slow, or asserting nothing?
-8. **Readability** — could a new reader follow it in one pass? Names that lie, clever tricks, a missing
+8. **Readability**: could a new reader follow it in one pass? Names that lie, clever tricks, a missing
    reason for a non-obvious choice.
-9. **Stale copies** — grep for other places that state the old rule, name, or path the diff invalidates.
+9. **Stale copies**: grep for other places that state the old rule, name, or path the diff invalidates.
 10. **Only if in scope**: secrets and unvalidated input, and any obvious hot-path cost. Say so if you skip.
 
 ---

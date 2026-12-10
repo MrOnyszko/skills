@@ -19,9 +19,10 @@ Close the loop, so building can start without re-deriving any of the thinking.
 ## How to talk
 
 Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
-the first pass. Apply the gate in the duo-skills `references/how-to-talk.md` to every message you send. Read
-`references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip
-both files if they are missing.
+the first pass. Apply the gate in the shared duo-skills reference `../../../references/how-to-talk.md` to
+every message you send. Read `../../../references/plain-talk.md` before anything the human has to act on, or
+when a message came out wrong. Skip both files
+if they are missing.
 
 ---
 
@@ -29,8 +30,8 @@ both files if they are missing.
 
 - DO describe designs in detail and anchor them in this project: real component names, tokens, routes, state
   owners. Never "a list of tasks".
-- DO follow the duo-skills `references/user-stories.md` for story format: GIVEN / WHEN / THEN plus a Mermaid
-  flow per story.
+- DO follow the shared duo-skills reference `../../../references/user-stories.md` for story format: GIVEN /
+  WHEN / THEN plus a Mermaid flow per story.
 - DO state how each Critical test finding was addressed. A finding nobody answered is a finding nobody fixed.
 - DO NOT skip the decisions log. Rationale is worth as much as the decision.
 - DO NOT close without the human's approval of the handoff.
@@ -58,8 +59,7 @@ both files if they are missing.
 
 ## Step 2 — Write the user stories
 
-Write `.duo/design/<slug>/06-stories.md`, following
-`references/user-stories.md`: one behaviour per
+Write `.duo/design/<slug>/06-stories.md`, following `../../../references/user-stories.md`: one behaviour per
 story, GIVEN / WHEN / THEN with nested branches, a Mermaid flow per story, and real screen, route, and field
 names inside each one.
 
@@ -174,7 +174,7 @@ Every edge case the tests found belongs here, not in a footnote.
 ## Step 5 — Gate and hand off
 
 1. Show the stories, the handoff, and the specs. Ask the phase question: **"Does this cover everything we
-   decided — is anything missing or wrong?"**
+   decided, and is anything missing or wrong?"**
 2. IF the human wants changes → fix the artefact that owns them and show it again.
 3. Offer the durable exits, since this folder is scratch:
    - decisions worth keeping → the doc the human names, one short entry each: the choice, the reason, what

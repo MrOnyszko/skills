@@ -26,9 +26,9 @@ the gate between phases. Each phase skill does its own work and writes its own a
 ## How to talk
 
 Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
-the first pass. Apply the gate in the duo-skills `references/how-to-talk.md` to every message you send. Read
-`references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip
-both files if they are missing.
+the first pass. Apply the gate in the shared duo-skills reference `../references/how-to-talk.md` to every
+message you send. Read `../references/plain-talk.md` before anything the human has to act on, or when a
+message came out wrong. Skip both files if they are missing.
 
 ---
 
@@ -46,8 +46,9 @@ that phase. Every phase writes into `.duo/design/<slug>/` and reads what the pha
 | 5 Test | `duo-dt-test` | `sub-skills/duo-dt-test/SKILL.md` | Put it in front of real people | `05-plan.md`, `05-results.md` |
 | 6 Implement | `duo-dt-implement` | `sub-skills/duo-dt-implement/SKILL.md` | Package the journey for building | `06-stories.md`, `06-handoff.md` |
 
-Read the duo-skills `references/user-stories.md` before the Implement phase writes stories. `template.md` is
-the fill-in brief for a new folder. `examples/example-session.md` shows a finished folder.
+Read the shared duo-skills reference `../references/user-stories.md` before the Implement phase writes
+stories. `template.md` is the fill-in brief for a new folder. `examples/example-session.md` shows a finished
+folder.
 
 ---
 

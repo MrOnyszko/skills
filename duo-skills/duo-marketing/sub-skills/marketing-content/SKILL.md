@@ -26,7 +26,7 @@ Ask the user for all of the following. IF any are missing → state what is need
 2. **Target belief(s)**: Which required beliefs this content needs to install (from skill required-beliefs output)
 3. **Prospect journey stage**: Awareness, Consideration, or Decision
 4. **Content format**: One of the supported formats listed below
-5. **Tone**: Voice and register (e.g. professional, conversational, bold, empathetic, educational) — always applied on top of the house style in `references/content-tone-and-style.md`
+5. **Tone**: Voice and register (e.g. professional, conversational, bold, empathetic, educational), always applied on top of the house style in `../../references/content-tone-and-style.md`
 
 IF Existing Beliefs output is available → ask the user to share it to address specific objections or misconceptions.
 
@@ -101,7 +101,7 @@ Adjust tone and focus by stage:
 
 ## Step 5 — Write the Content
 
-Read `references/content-tone-and-style.md` (in this skill's `references/` directory) and apply it: casual conversational voice, simple everyday language, no em-dashes or en-dashes inside sentences, jargon explained on first use, scannable structure with headings, short paragraphs, and bullets.
+Read `../../references/content-tone-and-style.md` (in the duo-marketing bundle's `references/` directory) and apply it: casual conversational voice, simple everyday language, no em-dashes or en-dashes inside sentences, jargon explained on first use, scannable structure with headings, short paragraphs, and bullets.
 
 Produce the complete content piece, properly formatted for the medium.
 

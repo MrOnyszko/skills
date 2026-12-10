@@ -110,8 +110,8 @@ Printed after the commit. It is the run's log line for a human auditing later.
 
 **Contract**
 
-- C1 — met, proof: `<command>` → `<real output>`
-- C2 — not met: `<why, and what is left>`
+- C1 · met, proof: `<command>` → `<real output>`
+- C2 · not met: `<why, and what is left>`
 
 **Verify**
 
