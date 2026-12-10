@@ -25,7 +25,7 @@ Think of it like a recipe card taped to the kitchen wall: you only read the card
 | `duo` | The main workflow: plan first, then build in small human reviewed chunks. |
 | `duo-agent` | Builds a feature unattended: contract first, mechanical gate, reviewer agents, end audit. |
 | `duo-big-plan` | Holds the plan and map for a large feature across many sessions. |
-| `duo-spec` | Writes the technical spec: behaviour, data, errors, tests, slices. |
+| `duo-spec` | Writes the technical spec: behaviour, data, state model, interfaces, errors, invariants, tests, slices. |
 | `duo-code-review` | Reviews code in small passes, with a verdict and ranked findings. |
 | `duo-design-thinking` | Runs a product problem through six gated design phases. |
 | `duo-prototype` | Builds throwaway HTML prototypes, one question and one screen at a time. |
@@ -34,8 +34,8 @@ Think of it like a recipe card taped to the kitchen wall: you only read the card
 | `duo-show-me` | Explains something by showing it, not by describing it. |
 | `duo-gen-contribution` | Turns a change into a clean contribution write-up. |
 
-`duo-skills/references/` holds shared notes on tone, plain language, and user story shape. The skills point at
-these files instead of repeating them.
+`duo-skills/references/` holds shared notes on tone, plain language, and user story shape. `duo-spec` keeps
+its own `references/state-and-invariants.md` for state model and invariant design.
 
 `duo-agent/` keeps its own `references/` folder for the contract shape, chunk formats, reviewer briefs, and
 audit blocks, so it works without loading `duo` first.

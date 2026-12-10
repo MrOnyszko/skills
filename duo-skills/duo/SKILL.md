@@ -88,9 +88,10 @@ message came out wrong. Skip both files if they are missing.
 3. IF `.duo/features/<slug>/plan.md` exists (big mode): also read `plan.md` and `map.md`. Treat *Invariants*
    as binding on every chunk and *Not doing* as off-limits. Print only the CURRENT milestone's slice of the
    Map, never the whole feature.
-   IF `.duo/features/<slug>/spec.md` exists (duo-spec wrote it): also read it. Its *Behaviour*, *Interfaces*,
-   and *States and errors* are binding on every chunk, and its *Slices* section is the starting Map. Where the
-   spec and the code disagree, the code wins; say so and offer duo-spec update.
+   IF `.duo/features/<slug>/spec.md` exists (duo-spec wrote it): also read it. Its *Behaviour*, *State
+   model*, *Interfaces*, *Errors*, and *Invariants* are binding on every chunk, its *Known gaps* name what is
+   not enforced yet, and its *Slices* section is the starting Map. Where the spec and the code disagree, the
+   code wins; say so and offer duo-spec update.
 4. On resume: run the handoff's verify command, run `git status`, and re-read the files the Map names.
    Reality wins over the file. Where they disagree, update the file and say what changed. IF two handoff
    files in the folder disagree, the newest `Updated:` wins — say which you followed.

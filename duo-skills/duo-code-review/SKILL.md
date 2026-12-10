@@ -62,11 +62,13 @@ message came out wrong. Skip both files if they are missing.
 ## Step 2 — Load the standards
 
 1. The duo Step 1 cheat sheet if it exists (verify command, naming, component library, closest analogue).
-2. IF `.duo/features/<slug>/plan.md` exists: *Invariants*, *Boundaries*, *Not doing*. Scope creep hiding in
+2. IF `.duo/features/<slug>/spec.md` exists: read it. Its *Behaviour*, *State model*, *Interfaces*, *Errors*,
+   and *Invariants* are binding on the review.
+3. IF `.duo/features/<slug>/plan.md` exists: *Invariants*, *Boundaries*, *Not doing*. Scope creep hiding in
    a diff is the classic big-project failure, so check the diff against *Not doing*.
-3. The chunk's `Done when` lines if they are in the conversation: that is the contract being reviewed.
-4. Recent history of the touched files (`git log --oneline -3 -- <paths>`) for local style.
-5. Run the project's verify command and record the real outcome.
+4. The chunk's `Done when` lines if they are in the conversation: that is the contract being reviewed.
+5. Recent history of the touched files (`git log --oneline -3 -- <paths>`) for local style.
+6. Run the project's verify command and record the real outcome.
 
 ---
 
