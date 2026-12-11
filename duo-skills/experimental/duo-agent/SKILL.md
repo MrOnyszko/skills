@@ -66,6 +66,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
      resume at Step 4 on the next unchunked line. Run the handoff's verify command first.
    - IF `contract.md` exists but is a draft or has no baseline → Step 2 to finish it, then Step 3.
    - IF `plan.md` or `spec.md` exists → read it. *Invariants*, *State model*, and *Not doing* are binding.
+     IF `spec.md` has `Status: draft` → stop and point to duo-spec. A draft spec is advisory, not binding.
    - IF several folders could match → stop and ask which one.
 2. Git: `git status --short`, `git branch --show-current`, `git log --oneline -1`.
    - IF the tree is dirty with changes that are not this run's → stop. Autonomy never starts on top of

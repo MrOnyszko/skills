@@ -65,8 +65,8 @@ message came out wrong. Skip both files if they are missing.
 - DO NOT switch out of co-programming mode (to unattended or autonomous) without permission.
 - DO NOT free-form a plan. Use the Map, Chunk size, Plan, Micro, and Result formats below. Keep the field
   names. Write `none` rather than dropping a field.
-- DO NOT pad a small chunk with the full plan format, and DO NOT use Micro when anything is uncertain, the
-  change touches more than three files. If you have to shorten a file path to fit a Micro line, that is a
+- DO NOT pad a small chunk with the full plan format, and DO NOT use Micro when anything is uncertain, or the
+  change touches more than one file. If you have to shorten a file path to fit a Micro line, that is a
   full plan in disguise. Write the full one.
 - DO NOT split an edit just to make chunks look tiny, and DO NOT merge two concerns to make one chunk look
   efficient. Two files that only work together are one chunk. A behaviour change plus a tidy-up are two.
@@ -88,13 +88,16 @@ message came out wrong. Skip both files if they are missing.
 3. Read the feature's long-lived files:
    - IF `.duo/features/<slug>/plan.md` exists → read `plan.md` and `map.md`. Treat *Invariants* as binding
      on every chunk and *Not doing* as off-limits. Print only the CURRENT milestone's slice of the Map.
-   - IF `.duo/features/<slug>/spec.md` exists → read it. Its *Behaviour*, *State model*, *Interfaces*,
-     *Errors*, and *Invariants* are binding on every chunk. Its *Slices* section is a seed, not the Map.
-     Where the spec and the code disagree, the code wins; say so and offer duo-spec update.
+   - IF `.duo/features/<slug>/spec.md` exists → read it. IF `Status: agreed`, its *Behaviour*, *State model*,
+     *Interfaces*, *Errors*, and *Invariants* are binding on every chunk. IF `Status: draft`, treat it as
+     advisory: say so, and offer duo-spec to finish it. Its *Slices* section is a seed, not the Map. Where the
+     spec and the code disagree, the code wins; say so and offer duo-spec update.
    One Map only, in this order: `map.md`, then spec *Slices* as a seed. Say which one you followed.
-4. On resume: run the handoff's verify command, run `git status`, and re-read the files the Map names.
-   Reality wins over the file. Where they disagree, update the file and say what changed. IF two handoff
-   files in the folder disagree, the newest `Updated:` wins — say which you followed.
+4. On resume: find the verify command, run `git status`, and re-read the files the Map names. The verify
+   command comes from, in order: the handoff's `Verify`, `plan.md`'s `Verify`, then the Step 1 cheat sheet.
+   IF none exists → ask the human for the one command that proves this feature still works. Reality wins over
+   the file. Where they disagree, update the file and say what changed. IF two handoff files in the folder
+   disagree, the newest `Updated:` wins — say which you followed.
 5. Say which feature and thread you resumed. Restate the Map and the next chunk in plain words. Confirm the
    human still wants that direction.
 
@@ -389,8 +392,8 @@ human skip re-reading the plan, so it has to be honest rather than polite.
 1. Summarize everything built across the feature or session.
 2. Queue the session's loose ends in `.duo/lessons.md`. Two kinds go in: the **decisions** whose reason only
    this transcript holds (a `Decisions` line nobody will remember why), and the **lessons**: your
-   candidates, the `Learned` lines from duo-prototype, and the `Keep` items from duo-code-review. Append
-   one line each under `## Open`. Writing a line down is not promoting it; nothing promotes itself.
+   candidates, the `Learned` lines from duo-prototype, and the `Keep` items from duo-code-review. Insert
+   one line each at the top of `## Open`. Writing a line down is not promoting it; nothing promotes itself.
 
    ```markdown
    # Lessons — <project>
@@ -414,12 +417,13 @@ human skip re-reading the plan, so it has to be honest rather than polite.
    line that cannot name its destination is a complaint, not a lesson: cut it or name the file now.
 3. Print the lines you added, numbered, then ask once which to promote. Promote only what the human names.
    A promotion goes through duo-gen-contribution's shape: cited, verbatim where it is a template, into the
-   existing file that owns the concern, not a new file. Move each promoted line to `## Promoted` with the
+   existing file that owns the concern, not a new file. A line without `path:line` or a commit is not
+   evidence enough to promote. Ask for the location first. Move each promoted line to `## Promoted` with the
    date and the file it landed in. IF the human wants to revisit the queue in a later session → print
    `## Open` grouped by the file each line wants.
 
    ```markdown
-   1. <the rule or decision, one line> → <doc or concern to put it in> → <evidence: path:line, or what happened>
+   1. <the rule or decision, one line> → <doc or concern to put it in> → <evidence: path:line or a commit>
    ```
 
 4. For each confirmed promotion: write it into the relevant doc, then **grep for and fix OTHER stale

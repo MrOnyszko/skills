@@ -55,7 +55,7 @@ message came out wrong. Skip both files if they are missing.
 - DO NOT force foreign concepts onto this stack. Map concerns to the project's real vocabulary, merge folders
   that mean one thing here, drop what does not exist (or write "not yet present" in that readme).
 - DO NOT touch code. If reading turns up a real problem, hand it to duo-code-review in one line.
-- DO NOT take patterns, templates, or "the way we do it" from `prototypes/`, or any path git
+- DO NOT take patterns, templates, or "the way we do it" from `.duo/prototypes/`, or any path git
   ignores. That code is a probe or a throwaway: no error handling, no conventions, and often wrong on purpose.
   Only tracked, living code is evidence of how code is written here.
 - DO NOT write outside `contribution/`. The single exception is the Step 5 pointer into AGENTS.md or README,

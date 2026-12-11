@@ -27,7 +27,8 @@ message came out wrong. Skip both files if they are missing.
 
 - DO NOT invent state — everything comes from this conversation, the code, or git.
 - DO NOT paste code or diffs — cite `path:line` instead.
-- DO NOT let it grow past ~70 lines. It is a resume pointer, not documentation.
+- DO NOT let it grow past ~120 lines. It is a resume pointer, not documentation. The next chunk's Plan
+  block is the largest item, so keep every other section short.
 - DO keep the options weighed and the ones rejected — that is the expensive thing to lose.
 - DO NOT create or touch any file other than the handoff file.
 - DO remember this file is **scratch**: it lives under `.duo/`, git never sees it, and the plan is to delete

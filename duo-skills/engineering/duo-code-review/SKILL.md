@@ -61,7 +61,10 @@ message came out wrong. Skip both files if they are missing.
 
 ## Step 2 — Load the standards
 
-1. The duo Step 1 cheat sheet if it exists (verify command, naming, component library, closest analogue).
+1. The project's documented conventions: README, AGENTS.md, CONTRIBUTING.md, `contribution/readme.md`,
+   `contribution/common-mistakes.md`, and the whole concern folder for the area under review. These are the
+   standards the review checks against. IF there is no `contribution/`, use the docs that exist and say what
+   was missing.
 2. IF `.duo/features/<slug>/spec.md` exists: read it. Its *Behaviour*, *State model*, *Interfaces*, *Errors*,
    and *Invariants* are binding on the review.
 3. IF `.duo/features/<slug>/plan.md` exists: *Invariants*, *Boundaries*, *Not doing*. Scope creep hiding in
@@ -80,7 +83,7 @@ Go through these in order; skip what cannot apply, and say so in `Not checked`.
 2. **Correctness**: the failure paths first: empty, missing, wrong type, concurrent, interrupted, partial
    write. Happy paths get written by accident; bugs live in the rest.
 3. **Reuse**: search the tree for an existing helper or pattern doing this. Duplicated logic is a finding.
-4. **Conventions**: naming, layering, imports, error style, file placement, per the cheat sheet.
+4. **Conventions**: naming, layering, imports, error style, file placement, per the project conventions.
 5. **Boundaries and scope**: does it import the wrong direction, touch something from *Not doing*, or cross
    a boundary the plan named?
 6. **Dead weight**: unused code, speculative generality, an abstraction with one implementation, params

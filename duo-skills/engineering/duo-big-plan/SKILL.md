@@ -46,8 +46,10 @@ message came out wrong. Skip both files if they are missing.
   write appends one change-log line. Never silently edit, never rewrite history.
 - DO ask "is the approach still right?" at every milestone close and record the answer, even "yes,
   unchanged". That question is the whole reason the file exists.
-- DO keep the budgets: `plan.md` ≤80 lines, `map.md` one line per chunk, one milestone section ≤40 lines.
+- DO keep the budgets: `plan.md` ≤120 lines, `map.md` one line per chunk, one milestone section ≤40 lines.
   Over budget means SPLIT into another feature folder — not compress the wording.
+- DO keep one invariant list. IF `spec.md` exists, `plan.md` points to its *Invariants* and does not copy
+  them. Two lists drift.
 - DO NOT implement, refactor, or review code in this skill. Plan and record only.
 - DO remember both files live under `.duo/` and are **scratch**: gitignored, deleted when the feature is
   done. The durable layer is `contribution/`. So anything in `plan.md` that will still be
@@ -66,7 +68,8 @@ message came out wrong. Skip both files if they are missing.
 3. Read what already exists before asking anything: `plan.md`, `map.md`, `spec.md` (duo-spec, if written),
    `ls .duo/features/<slug>/`, and
    each `*-handoff.md` (its `Thread:` and `Next chunk` lines). Read the code enough to answer your own
-   questions.
+   questions. IF `spec.md` has `Status: draft` → treat its *Slices* as a proposal, not a commitment, and say
+   so before seeding any Map line.
 
 → Next: `status` → Step 7 · `create` → Step 2 · `update` → Step 6
 
@@ -128,11 +131,13 @@ Milestone gate: <what must pass before a milestone may be called done>
 
 ## Invariants: must hold after every chunk
 
-- <≤6 testable statements, e.g. "no layer imports upward", "the old config format still loads">
+<IF spec.md exists: "See spec.md §Invariants." Do not repeat the list here. ELSE: ≤6 testable statements,
+e.g. "no layer imports upward", "the old config format still loads">
 
 ## Boundaries
 
 <what may depend on what · where new code goes · what must not be touched>
+<IF spec.md exists: "State ownership: see spec §State model.">
 
 ## Milestones
 
@@ -182,8 +187,8 @@ defined in duo's *Format — Map*. Same marks, same meaning, no local variants.
 
 ## M1 — <milestone name>  (done when: <observable outcome>)
 
-- [ ] 1. <chunk title> · <file:line or ?> · thread: <name or unassigned>
-- [ ] 2. <probe the risky thing> · ? · thread: unassigned
+- [ ] 1. <chunk title> · <file:line or path tbd> · <spec §X or none> · thread: <name or unassigned>
+- [ ] 2. <probe the risky thing> · path tbd · <spec §X or none> · thread: unassigned
 
 ## M2 — <milestone name>  (done when: <observable outcome>)
 
@@ -192,8 +197,8 @@ defined in duo's *Format — Map*. Same marks, same meaning, no local variants.
 
 Filling it in:
 
-- One line per chunk, always: `status. title · file:line or (?) · thread`. Longer than that means a Plan
-  block leaked out — move it.
+- One line per chunk, always: `status. title · file:line or path tbd · spec §X or none · thread`.
+  Longer than that means a Plan block leaked out — move it.
 - Number chunks continuously across milestones, so `chunks 1–6` in `plan.md` stays meaningful.
 - Put the probe for each named risk early in its milestone — cheaper to prove than to re-plan. It is an
   ordinary chunk with an ordinary `[x]`, earned the same way as every other line: duo verifies it, the human
@@ -203,9 +208,9 @@ Filling it in:
 - Only M1's chunks are listed at create time. Later milestones keep a placeholder line.
 - Chunks are sized by duo's **Chunk size** rule: small to medium, one reviewable unit each. Do not pre-split
   a milestone into micro-chunks here. A line like "add the import" is not a chunk.
-- IF `spec.md` exists → its *Slices* section seeds M1's lines, and every Map line cites the spec section by
-  name, like `spec §Interfaces`. Sections are named, not numbered, so the citation
-  survives a re-cut.
+- IF `spec.md` exists → its *Slices* section seeds M1's lines, and every Map line names the spec section in
+  its `spec §X` slot, like `spec §Interfaces`. Use `none` when no section applies. Sections are named, not
+  numbered, so the citation survives a re-cut.
 - Dropped chunks stay as `[-] … — dropped: <reason>`. Deleting them loses the reason.
 
 Then report: print both paths, the current milestone with its gate, and the first 3 chunks. Ask for
@@ -230,7 +235,7 @@ on chunk 1.
 3. Update what moved: milestones, risks, sequencing decisions, `Not doing`. Append one change-log line:
    `<date> · <what changed> · <why>`.
 4. IF a thread is finished: offer to delete its handoff file (ask, never silently).
-5. IF `plan.md` is over ~100 lines, or a milestone section over ~40 lines → propose splitting the
+5. IF `plan.md` is over ~120 lines, or a milestone section over ~40 lines → propose splitting the
    overflowing part into its own feature folder with its own `plan.md`.
    ELSE → keep it as is; do not compress wording to fit.
 6. Report: current milestone, done against total, what changed in the file, next chunk.
