@@ -15,6 +15,9 @@ Produce marketing content that builds specific beliefs in a specific prospect at
 - DO NOT write content without stating the one-sentence argument first
 - DO NOT cover a topic — make an argument
 - DO NOT pitch the product in awareness-stage content — lead with the problem
+- DO NOT invent proof. No testimonial, case study, statistic, credential, customer name, or outcome the user
+  did not supply. When the argument needs proof you do not have, write `[PLACEHOLDER: <what is needed>]` and
+  list it under `## Placeholders` in `brief.md`.
 
 ---
 
@@ -83,6 +86,10 @@ Decide which proof elements to use based on the Claim/Proof model:
 
 All three should appear in substantial content. Short formats may compress them, but the claim must always be present.
 
+Use only proof the user supplied or that is verifiable in the inputs. IF a proof element is missing → write
+`[PLACEHOLDER: <what is needed>]` in the content and list it under `## Placeholders` in `brief.md`. Never
+invent a testimonial, case study, statistic, credential, or customer name.
+
 → Next: Step 4
 
 ---
@@ -127,12 +134,12 @@ After writing, identify where ethos, pathos, and logos appear in the piece. Reco
 
 ## Step 7 — Save Output
 
-Save to `{name}-marketing/marketing-content/{stage}/{type}/{name}/` in the current working directory. Each piece gets its own folder with two files. If the directory doesn't exist, create it.
+Save to `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` in the current working directory. Each piece gets its own folder with two files. If the directory doesn't exist, create it.
 
 Structure:
 - `{stage}`: `01-awareness`, `02-consideration`, or `03-decision`
 - `{type}`: the content format (e.g., `email`, `linkedin-post`, `blog-post`, `landing-page`, `ad-copy`, `cold-email`)
-- `{name}`: `{number}-{slug-name}` — a descriptive folder name for the piece (e.g., `01-intro-problem`)
+- `{piece}`: `{number}-{slug-name}`, a descriptive folder name for the piece (e.g., `01-intro-problem`)
 - `index.md`: the content piece itself, clean and ready to publish
 - `brief.md`: the metadata for the piece (format, stage, status, argument, beliefs, proof annotations)
 
@@ -175,6 +182,10 @@ Write both files to the folder determined in Step 7. Use the Write tool. Keep me
 - **Pathos:** [where and how emotional appeal is used]
 - **Logos:** [where and how logic/evidence is used]
 
+## Placeholders
+
+- [what proof is missing and who must supply it] (or "None")
+
 ## Suggested Next Content
 
 [1–2 sentences on the natural follow-up piece to continue moving the prospect forward]
@@ -184,6 +195,6 @@ Write both files to the folder determined in Step 7. Use the Write tool. Keep me
 
 Confirm the output with the user. Then:
 
-> "Marketing Content complete for the [stage] stage targeting [belief(s)]. Output saved to `{name}-marketing/marketing-content/{stage}/{type}/{name}/` (index.md + brief.md). Suggested next steps: (1) produce more content pieces from the plan, (2) refine this piece based on feedback, (3) run a different skill if you need to revisit the belief map or core message."
+> "Marketing Content complete for the [stage] stage targeting [belief(s)]. Output saved to `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` (index.md + brief.md). Suggested next steps: (1) produce more content pieces from the plan, (2) refine this piece based on feedback, (3) run a different skill if you need to revisit the belief map or core message."
 
 Pipeline position: **fifth (last)**. Input expects: core-messaging + existing-beliefs + required-beliefs + content-plan (all recommended).

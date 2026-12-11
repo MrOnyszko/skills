@@ -30,8 +30,12 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+TARGET="${TARGET%/}"
+BACKUP_ROOT="${PI_SKILLS_BACKUP_DIR:-$(dirname "$TARGET")/skills-backup}"
+
 echo "Repo:   $REPO_DIR"
 echo "Target: $TARGET"
+echo "Backup: $BACKUP_ROOT"
 echo "Mode:   $MODE"
 [ "$DRY_RUN" = 1 ] && echo "Dry run: nothing will be written"
 echo
@@ -52,13 +56,16 @@ for name in "${SKILLS[@]}"; do
 
   mkdir -p "$TARGET"
 
-  # Replacing an existing skill: keep one backup, drop older ones.
+  # Replacing an existing skill: keep one backup outside the scanned folder.
   if [ -e "$dest" ] || [ -L "$dest" ]; then
-    if [ -e "${dest}.bak" ] || [ -L "${dest}.bak" ]; then
-      rm -rf "${dest}.bak"
+    mkdir -p "$BACKUP_ROOT"
+    rm -rf "$BACKUP_ROOT/$name"-*
+    backup="$BACKUP_ROOT/$name-$(date +%Y%m%d-%H%M%S)"
+    if [ -e "$backup" ]; then
+      backup="$backup-$$"
     fi
-    mv "$dest" "${dest}.bak"
-    echo "Backed up old $name to $dest.bak"
+    mv "$dest" "$backup"
+    echo "Backed up old $name to $backup"
   fi
 
   if [ "$MODE" = "link" ]; then

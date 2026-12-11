@@ -86,10 +86,12 @@ One check proves the whole trail, or exposes it as theatre.
 
 1. Pick one committed chunk. Prefer the one whose proof looks weakest: a thin test, a suspiciously simple
    assertion, a chunk that passed review first time.
-2. Revert one line of it. Either `git revert --no-commit <sha>`, or edit the line by hand.
-3. Run the gate. It must go red, with a real number of failures.
-4. Restore with `git checkout -- .` and confirm green again.
-5. IF a spot check stays green → the proof is fake. Say it plainly, name the chunk, and stop. Nothing else in
+2. Start from a clean tree. `git status --short` must print nothing.
+3. Edit one line of the chunk by hand. Do not revert the commit; a whole-commit revert is not a one-line
+   check.
+4. Run the gate. It must go red, with a real number of failures.
+5. Restore the line with `git restore -SW .` and confirm green again.
+6. IF a spot check stays green → the proof is fake. Say it plainly, name the chunk, and stop. Nothing else in
    the run counts as evidence.
 
 If the run is one chunk long, the spot check is the only evidence that exists. Run it anyway.

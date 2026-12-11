@@ -69,8 +69,9 @@ Useful flags:
 
 Set `PI_SKILLS_DIR` to change the default target without passing a flag.
 
-If a skill folder already exists in the target, the script moves it to `<name>.bak` first. That way a bad install
-never eats your old copy.
+If a skill folder already exists in the target, the script moves it to a sibling `skills-backup/` folder first,
+as `<name>-<date>`. That way a bad install never eats your old copy, and the backup stays outside the folder Pi
+scans for skills.
 
 After installing, restart your Pi sessions so the new skills show up.
 

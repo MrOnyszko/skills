@@ -52,9 +52,9 @@ Session input: at the start of every session the agent looks for `marketing-sess
 | 2 | Existing Beliefs | `{name}-marketing/02-existing-beliefs.md` |
 | 3 | Required Beliefs | `{name}-marketing/03-required-beliefs.md` |
 | 4 | Content Plan | `{name}-marketing/04-content-plan.md` |
-| 5 | Marketing Content | `{name}-marketing/marketing-content/{stage}/{type}/{name}/` — `index.md` (content) + `brief.md` (metadata) |
+| 5 | Marketing Content | `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` — `index.md` (content) + `brief.md` (metadata) |
 
-`{stage}` is `01-awareness`, `02-consideration`, or `03-decision`; `{type}` is the content format (e.g. `email`, `blog-post`); `{name}` is the piece slug (e.g. `01-intro-problem`). Each piece folder holds `index.md` (the published content) and `brief.md` (the metadata).
+`{stage}` is `01-awareness`, `02-consideration`, or `03-decision`; `{type}` is the content format (e.g. `email`, `blog-post`); `{piece}` is the piece slug (e.g. `01-intro-problem`). Each piece folder holds `index.md` (the published content) and `brief.md` (the metadata).
 
 ---
 

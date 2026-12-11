@@ -33,15 +33,15 @@ message came out wrong. Skip both files if they are missing.
   files the other duo skills own:
 
   ```text
-  .duo/design/<slug>/          duo-design-thinking
-  .duo/features/<slug>/plan.md + map.md   duo-big-plan
-  .duo/features/<slug>/<name>-handoff.md  duo-handoff
-  .duo/features/<slug>/<name>-review.md   duo-code-review (only on an explicit ask)
-  .duo/features/<slug>/<name>-explain.md  duo-show-me (only on an explicit ask)
-  .duo/prototypes/<slug>/      duo-prototype
-  .duo/features/<slug>/spec.md              duo-spec
-  .duo/lessons.md                           duo (open decisions and lessons, Step 6)
-  contribution/              duo-gen-contribution
+  .duo/design/<slug>/                        duo-design-thinking
+  .duo/features/<slug>/spec.md               duo-spec
+  .duo/features/<slug>/plan.md + map.md      duo-big-plan
+  .duo/features/<slug>/<name>-handoff.md     duo-handoff
+  .duo/features/<slug>/<name>-review.md      duo-code-review (only on an explicit ask)
+  .duo/features/<slug>/<name>-explain.md     duo-show-me (only on an explicit ask)
+  .duo/prototypes/<slug>/                    duo-prototype
+  .duo/lessons.md                            duo (open decisions and lessons, Step 6)
+  contribution/                              duo-gen-contribution
   ```
 
   Follow their formats. Never improvise another layout.
@@ -85,13 +85,13 @@ message came out wrong. Skip both files if they are missing.
    ELSE IF several folders match, or one folder holds several `*-handoff.md` files:
    → list each with its `Thread:` and "Where we are" line, and ask which one to continue. Or start a new
      one.
-3. IF `.duo/features/<slug>/plan.md` exists (big mode): also read `plan.md` and `map.md`. Treat *Invariants*
-   as binding on every chunk and *Not doing* as off-limits. Print only the CURRENT milestone's slice of the
-   Map, never the whole feature.
-   IF `.duo/features/<slug>/spec.md` exists (duo-spec wrote it): also read it. Its *Behaviour*, *State
-   model*, *Interfaces*, *Errors*, and *Invariants* are binding on every chunk, its *Known gaps* name what is
-   not enforced yet, and its *Slices* section is the starting Map. Where the spec and the code disagree, the
-   code wins; say so and offer duo-spec update.
+3. Read the feature's long-lived files:
+   - IF `.duo/features/<slug>/plan.md` exists → read `plan.md` and `map.md`. Treat *Invariants* as binding
+     on every chunk and *Not doing* as off-limits. Print only the CURRENT milestone's slice of the Map.
+   - IF `.duo/features/<slug>/spec.md` exists → read it. Its *Behaviour*, *State model*, *Interfaces*,
+     *Errors*, and *Invariants* are binding on every chunk. Its *Slices* section is a seed, not the Map.
+     Where the spec and the code disagree, the code wins; say so and offer duo-spec update.
+   One Map only, in this order: `map.md`, then spec *Slices* as a seed. Say which one you followed.
 4. On resume: run the handoff's verify command, run `git status`, and re-read the files the Map names.
    Reality wins over the file. Where they disagree, update the file and say what changed. IF two handoff
    files in the folder disagree, the newest `Updated:` wins — say which you followed.

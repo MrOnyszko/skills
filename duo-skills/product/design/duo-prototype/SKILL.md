@@ -60,7 +60,9 @@ message came out wrong. Skip both files if they are missing.
    - **Fidelity** — `lo` (grey boxes, real copy) | `mid` (styled, with states) | `hi` (looks shippable)
    - **Device** — phone (375) | desktop (1280) | both
    - **Flow** — click-through | single static screen
-4. Gate: IF the question is answerable in conversation or a text sketch → say so, describe it in 3 lines, and
+4. Gate: IF the request names `duo-dt-prototype` or carries its design doc (`04-design.md`) → that phase
+   has already scoped the question and the screens, so skip this gate and go to Step 2.
+   ELSE IF the question is answerable in conversation or a text sketch → say so, describe it in 3 lines, and
    STOP. IF the ask is several competing ideas to compare with real users, or a polished stakeholder pitch →
    say this needs a proper prototype phase rather than a quick one, and STOP.
    ELSE → Next: Step 2.

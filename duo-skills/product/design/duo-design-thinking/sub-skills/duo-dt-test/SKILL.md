@@ -141,7 +141,13 @@ A clean sheet is usually a sign the tasks were too easy.
 3. Ask the phase question: **"Iterate, loop back, or proceed to Implement?"**
 4. IF the human proceeds despite Critical findings → record the risk in `state.md` under Open questions rather
    than dropping it.
-5. Update `state.md`: `Phase: implement`, artefacts written, open questions.
+5. Update `state.md` for the chosen path:
+   - proceed to Implement → `Phase: implement`, `Iteration` unchanged.
+   - iterate → `Phase: prototype` (improve the design, then test again), bump `Iteration`, and add a
+     `Changed` line.
+   - loop back → `Phase: define` or `ideate`, whichever the findings point at, bump `Iteration`, and add a
+     `Changed` line.
+   In every case: artefacts written, open questions.
 6. Confirm in this shape:
 
    ```text

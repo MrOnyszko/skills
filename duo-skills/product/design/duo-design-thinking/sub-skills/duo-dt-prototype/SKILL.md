@@ -98,7 +98,8 @@ Empty and error states are not optional. The empty state is usually the screen n
 
 ## Step 4 — Build with duo-prototype
 
-1. Ask the human to run `duo-prototype` with this design doc, one screen at a time.
+1. Ask the human to run `duo-prototype` with this design doc, one screen at a time. Say it is a
+   `duo-dt-prototype` handoff, so duo-prototype skips its quick-prototype gate.
 2. Each screen gets opened in a browser before the next is built — same chunk discipline as duo.
 3. IF the design and the HTML drift apart → fix `04-design.md`, not just the HTML. The doc is the spec.
 
