@@ -1,6 +1,6 @@
 ---
 name: duo-marketing
-description: Marketing strategy orchestrator that manages a pipeline of five specialist skills using the Simple Marketing for Smart People framework.
+description: Run a marketing strategy pipeline for a product, from core messaging to content. Use when the user wants to define positioning, map beliefs, plan content, or write marketing material.
 disable-model-invocation: true
 ---
 

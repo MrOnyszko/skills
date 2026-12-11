@@ -65,7 +65,8 @@ Rules:
 - Each belief must precede and support the next
 - Most critical belief goes first
 
-IF fewer than 3 beliefs make sense → ask the user to confirm the product is mature enough to have a meaningful ladder.
+IF fewer than 3 beliefs make sense → ask the user to confirm the product is mature enough to have a meaningful
+ladder. IF not → stop and suggest validating the product with duo-design-thinking before writing marketing.
 
 → Next: Step 4
 

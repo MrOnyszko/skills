@@ -83,7 +83,8 @@ Before writing any content, write the one-sentence argument:
 
 > "This content argues that [specific claim], which means [implication for the prospect]."
 
-IF you cannot complete this sentence → the content has no argument. Sharpen the claim and STOP until you can.
+IF you cannot complete this sentence → the content has no argument. Ask the human to sharpen the claim, or
+sharpen it yourself and show it for approval. STOP until the sentence is clear.
 
 → Next: Step 3
 
@@ -218,7 +219,8 @@ Write both files to the folder determined in Step 7. Use the Write tool. Keep me
 
 **Format:** [content format]
 **Stage:** [Awareness / Consideration / Decision]
-**Status:** [planned / draft / review / published]
+**Status:** planned when the piece is only in the plan; draft when the content exists; review after human
+review; published when live.
 **Argument:** [one-sentence argument statement]
 
 ## Belief(s) This Content Builds
@@ -241,7 +243,11 @@ Write both files to the folder determined in Step 7. Use the Write tool. Keep me
 [1–2 sentences on the natural follow-up piece to continue moving the prospect forward]
 ```
 
-→ Next: Confirm and suggest next skill
+→ Next: Step 9
+
+---
+
+## Step 9 — Confirm and suggest next skill
 
 Confirm the output with the user. Then:
 
