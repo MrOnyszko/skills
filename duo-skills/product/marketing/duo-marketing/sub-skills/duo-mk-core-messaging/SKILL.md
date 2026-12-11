@@ -1,5 +1,5 @@
 ---
-name: core-messaging
+name: duo-mk-core-messaging
 description: Build the central marketing argument, ladder of importance, core claim, and positioning one-liner.
 disable-model-invocation: true
 ---
@@ -159,6 +159,6 @@ Write the output to the file path determined in Step 6. Use the Write tool with 
 
 Confirm the output with the user. Then:
 
-> "Core Messaging complete. Output saved to `{name}-marketing/01-core-messaging.md`. Suggested next step: run skill existing-beliefs to map where prospects currently stand, then skill required-beliefs to map where they need to go, then skill content-plan to map pieces to stages. Run these before skill marketing-content."
+> "Core Messaging complete. Output saved to `{name}-marketing/01-core-messaging.md`. Suggested next step: run skill duo-mk-existing-beliefs to map where prospects currently stand, then skill duo-mk-required-beliefs to map where they need to go, then skill duo-mk-content-plan to map pieces to stages. Run these before skill duo-mk-marketing-content."
 
-Pipeline position: **first**. Output feeds: existing-beliefs, required-beliefs, content-plan, marketing-content.
+Pipeline position: **first**. Output feeds: duo-mk-existing-beliefs, duo-mk-required-beliefs, duo-mk-content-plan, duo-mk-marketing-content.

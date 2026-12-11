@@ -1,5 +1,5 @@
 ---
-name: existing-beliefs
+name: duo-mk-existing-beliefs
 description: Map what prospects currently believe about the problem, category, and alternatives before they encounter the brand.
 disable-model-invocation: true
 ---
@@ -182,6 +182,6 @@ Write the output to the file path determined in Step 7. Use the Write tool with 
 
 Confirm the output with the user. Then:
 
-> "Existing Beliefs complete. Output saved to `{name}-marketing/02-existing-beliefs.md`. This feeds into skill required-beliefs to map the destination beliefs at each journey stage, then skill content-plan to map pieces. Run those before skill marketing-content. Core messaging output also helps — pass it if available."
+> "Existing Beliefs complete. Output saved to `{name}-marketing/02-existing-beliefs.md`. This feeds into skill duo-mk-required-beliefs to map the destination beliefs at each journey stage, then skill duo-mk-content-plan to map pieces. Run those before skill duo-mk-marketing-content. Core messaging output also helps — pass it if available."
 
-Pipeline position: **second**. Output feeds: required-beliefs, content-plan, marketing-content. Input expects: core-messaging (optional but recommended).
+Pipeline position: **second**. Output feeds: duo-mk-required-beliefs, duo-mk-content-plan, duo-mk-marketing-content. Input expects: duo-mk-core-messaging (optional but recommended).

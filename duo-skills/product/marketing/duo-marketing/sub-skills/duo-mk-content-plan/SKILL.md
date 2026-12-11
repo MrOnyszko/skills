@@ -1,5 +1,5 @@
 ---
-name: content-plan
+name: duo-mk-content-plan
 description: Create a content plan mapping pieces to journey stages and required beliefs using core messaging, existing beliefs, and required beliefs.
 disable-model-invocation: true
 ---
@@ -151,7 +151,7 @@ Write the output using this structure:
 ### Piece 1: [Descriptive Name]
 
 - **Format:** [content format]
-- **Targets:** [required belief from required-beliefs output]
+- **Targets:** [required belief from `03-required-beliefs.md`]
 - **Primary Argument:** [one-sentence argument]
 - **Entry Point:** [existing belief or misconception this addresses]
 - **Folder:** `{name}-marketing/marketing-content/01-awareness/{type}/{number}-{slug}/` (holds `index.md` + `brief.md`)
@@ -165,7 +165,7 @@ Write the output using this structure:
 ### Piece 1: [Descriptive Name]
 
 - **Format:** [content format]
-- **Targets:** [required belief from required-beliefs output]
+- **Targets:** [required belief from `03-required-beliefs.md`]
 - **Primary Argument:** [one-sentence argument]
 - **Proof Emphasis:** [ethos / pathos / logos]
 - **Folder:** `{name}-marketing/marketing-content/02-consideration/{type}/{number}-{slug}/` (holds `index.md` + `brief.md`)
@@ -177,7 +177,7 @@ Write the output using this structure:
 ### Piece 1: [Descriptive Name]
 
 - **Format:** [content format]
-- **Targets:** [required belief from required-beliefs output]
+- **Targets:** [required belief from `03-required-beliefs.md`]
 - **Primary Argument:** [one-sentence argument]
 - **Objection Addressed:** [skeptical belief this neutralizes]
 - **Folder:** `{name}-marketing/marketing-content/03-decision/{type}/{number}-{slug}/` (holds `index.md` + `brief.md`)
@@ -213,6 +213,6 @@ Write the output using this structure:
 
 Confirm the output with the user. Then:
 
-> "Content Plan complete. Output saved to `{name}-marketing/04-content-plan.md`. This plan defines [N] pieces across [N] stages. Run skill marketing-content to produce individual pieces — use this plan as your brief for each one."
+> "Content Plan complete. Output saved to `{name}-marketing/04-content-plan.md`. This plan defines [N] pieces across [N] stages. Run skill duo-mk-marketing-content to produce individual pieces — use this plan as your brief for each one."
 
-Pipeline position: **fourth**. Output feeds: marketing-content. Input expects: core-messaging + existing-beliefs + required-beliefs.
+Pipeline position: **fourth**. Output feeds: duo-mk-marketing-content. Input expects: duo-mk-core-messaging + duo-mk-existing-beliefs + duo-mk-required-beliefs.

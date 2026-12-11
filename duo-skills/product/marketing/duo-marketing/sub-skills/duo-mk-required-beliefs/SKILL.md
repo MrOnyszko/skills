@@ -1,5 +1,5 @@
 ---
-name: required-beliefs
+name: duo-mk-required-beliefs
 description: Map what prospects must believe at each journey stage (Awareness, Consideration, Decision) for the product to feel like the obvious choice.
 disable-model-invocation: true
 ---
@@ -35,7 +35,7 @@ Read `marketing-session-input.md` first. Ask only for blanks. Required inputs:
 
 IF the user wants all three stages → run all three sections in full.
 
-IF only some stages are requested → say which stage will have no beliefs, and that content-plan needs every
+IF only some stages are requested → say which stage will have no beliefs, and that duo-mk-content-plan needs every
 stage covered. Ask the human to confirm the gap or run all three.
 
 IF `{name}-marketing/02-existing-beliefs.md` exists → read it. Do not ask the user to share it.
@@ -186,6 +186,6 @@ Required beliefs:
 
 Confirm the output with the user. Then:
 
-> "Required Beliefs complete. Output saved to `{name}-marketing/03-required-beliefs.md`. You now have the full belief map: starting point (Existing Beliefs), destination (Required Beliefs), and foundation (Core Messaging). Run skill content-plan to map content pieces to stages and beliefs, then skill marketing-content to produce pieces that bridge the gap. Pass all three outputs into both."
+> "Required Beliefs complete. Output saved to `{name}-marketing/03-required-beliefs.md`. You now have the full belief map: starting point (Existing Beliefs), destination (Required Beliefs), and foundation (Core Messaging). Run skill duo-mk-content-plan to map content pieces to stages and beliefs, then skill duo-mk-marketing-content to produce pieces that bridge the gap. Pass all three outputs into both."
 
-Pipeline position: **third**. Output feeds: content-plan, marketing-content. Input expects: existing-beliefs (recommended), core-messaging (recommended).
+Pipeline position: **third**. Output feeds: duo-mk-content-plan, duo-mk-marketing-content. Input expects: duo-mk-existing-beliefs (recommended), duo-mk-core-messaging (recommended).

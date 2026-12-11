@@ -43,11 +43,11 @@ when a message came out wrong. Skip both files if they are missing.
 
 | Skill | File | Pipeline Position | Trigger |
 |---|---|---|---|
-| Core Messaging | `sub-skills/core-messaging/SKILL.md` | 1st | User wants to define the central marketing argument |
-| Identify Existing Beliefs | `sub-skills/existing-beliefs/SKILL.md` | 2nd | User wants to map what prospects currently believe |
-| Map Required Beliefs | `sub-skills/required-beliefs/SKILL.md` | 3rd | User wants to know what prospects must believe to buy |
-| Create Content Plan | `sub-skills/content-plan/SKILL.md` | 4th | User wants to map pieces to stages and beliefs |
-| Create Marketing Content | `sub-skills/marketing-content/SKILL.md` | 5th (last) | User wants to produce actual marketing material |
+| Core Messaging | `sub-skills/duo-mk-core-messaging/SKILL.md` | 1st | User wants to define the central marketing argument |
+| Identify Existing Beliefs | `sub-skills/duo-mk-existing-beliefs/SKILL.md` | 2nd | User wants to map what prospects currently believe |
+| Map Required Beliefs | `sub-skills/duo-mk-required-beliefs/SKILL.md` | 3rd | User wants to know what prospects must believe to buy |
+| Create Content Plan | `sub-skills/duo-mk-content-plan/SKILL.md` | 4th | User wants to map pieces to stages and beliefs |
+| Create Marketing Content | `sub-skills/duo-mk-marketing-content/SKILL.md` | 5th (last) | User wants to produce actual marketing material |
 
 ## Output File Index
 
@@ -92,19 +92,19 @@ to every sub-skill.
 Match their intent to the appropriate skill:
 
 IF user wants to define the central marketing argument:
-  → Use `sub-skills/core-messaging/SKILL.md`
+  → Use `sub-skills/duo-mk-core-messaging/SKILL.md`
 
 IF user wants to understand what prospects currently believe:
-  → Use `sub-skills/existing-beliefs/SKILL.md`
+  → Use `sub-skills/duo-mk-existing-beliefs/SKILL.md`
 
 IF user wants to know what prospects must believe to buy:
-  → Use `sub-skills/required-beliefs/SKILL.md`
+  → Use `sub-skills/duo-mk-required-beliefs/SKILL.md`
 
 IF user wants to create a content plan:
-  → Use `sub-skills/content-plan/SKILL.md`
+  → Use `sub-skills/duo-mk-content-plan/SKILL.md`
 
 IF user wants to produce marketing content:
-  → Use `sub-skills/marketing-content/SKILL.md`
+  → Use `sub-skills/duo-mk-marketing-content/SKILL.md`
 
 IF user wants to run the full pipeline:
   → Guide them through skills 1–5 in order.
@@ -129,12 +129,12 @@ The skill file handles all inputs, process steps, output formatting, and handoff
 
 Track outputs between skills. Pass relevant outputs forward:
 
-1. **Core Messaging output** → feeds into existing-beliefs, required-beliefs, content-plan, and marketing-content
-2. **Existing Beliefs output** → feeds into required-beliefs, content-plan, and marketing-content
-3. **Required Beliefs output** → feeds into content-plan and marketing-content
-4. **Content Plan output** → feeds into marketing-content
+1. **Core Messaging output** → feeds into duo-mk-existing-beliefs, duo-mk-required-beliefs, duo-mk-content-plan, and duo-mk-marketing-content
+2. **Existing Beliefs output** → feeds into duo-mk-required-beliefs, duo-mk-content-plan, and duo-mk-marketing-content
+3. **Required Beliefs output** → feeds into duo-mk-content-plan and duo-mk-marketing-content
+4. **Content Plan output** → feeds into duo-mk-marketing-content
 
-When running marketing-content, read the previous outputs at their known paths first. Do not ask the user to
+When running duo-mk-marketing-content, read the previous outputs at their known paths first. Do not ask the user to
 share them.
 
 IF the user skips a skill in the pipeline → note which inputs are missing and proceed only if the user
@@ -147,7 +147,7 @@ confirms. Mark the missing input `(assumption)` in the downstream file.
 ## Step 4 — Apply the skill's checklist
 
 Each sub-skill has its own checklist before it writes a file. That checklist is the gate. Do not apply a
-content checklist to a belief map. The ethos, pathos, and logos check belongs to marketing-content only.
+content checklist to a belief map. The ethos, pathos, and logos check belongs to duo-mk-marketing-content only.
 
 ---
 
@@ -167,11 +167,11 @@ After each skill completes:
 Run skills in this order for best results:
 
 ```
-1. core-messaging      → defines the central argument
-2. existing-beliefs    → maps the starting point
-3. required-beliefs    → maps the destination (run for all 3 stages)
-4. content-plan        → maps pieces to stages and beliefs
-5. marketing-content   → produces content that bridges the gap
+1. duo-mk-core-messaging      → defines the central argument
+2. duo-mk-existing-beliefs    → maps the starting point
+3. duo-mk-required-beliefs    → maps the destination (run for all 3 stages)
+4. duo-mk-content-plan        → maps pieces to stages and beliefs
+5. duo-mk-marketing-content   → produces content that bridges the gap
 ```
 
 Skills 1–4 outputs should be passed as context into Skill 5. Stop after each skill and confirm before

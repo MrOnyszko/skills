@@ -1,5 +1,5 @@
 ---
-name: marketing-content
+name: duo-mk-marketing-content
 description: Produce marketing content using the Claim/Proof model, matched to prospect journey stage.
 disable-model-invocation: true
 ---
@@ -225,8 +225,8 @@ review; published when live.
 
 ## Belief(s) This Content Builds
 
-- [Required belief from skill required-beliefs output]
-- [Required belief from skill required-beliefs output]
+- [Required belief from skill duo-mk-required-beliefs output]
+- [Required belief from skill duo-mk-required-beliefs output]
 
 ## Proof Element Annotations
 
@@ -253,4 +253,4 @@ Confirm the output with the user. Then:
 
 > "Marketing Content complete for the [stage] stage targeting [belief(s)]. Output saved to `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` (index.md + brief.md). Suggested next steps: (1) produce more content pieces from the plan, (2) refine this piece based on feedback, (3) run a different skill if you need to revisit the belief map or core message."
 
-Pipeline position: **fifth (last)**. Input expects: core-messaging + existing-beliefs + required-beliefs + content-plan (all recommended).
+Pipeline position: **fifth (last)**. Input expects: duo-mk-core-messaging + duo-mk-existing-beliefs + duo-mk-required-beliefs + duo-mk-content-plan (all recommended).
