@@ -62,10 +62,10 @@ Real voices beat assumptions. Paste or point to testimonials, support emails, in
 
 Mark what exists and give the path if it is not in the current working directory. The agent reads these before anything downstream.
 
-- [ ] Core messaging — `01-core-messaging.md`
-- [ ] Existing beliefs — `02-existing-beliefs.md`
-- [ ] Required beliefs — `03-required-beliefs.md`
-- [ ] Content plan — `04-content-plan.md`
+- [ ] Core messaging — `{name}-marketing/01-core-messaging.md`
+- [ ] Existing beliefs — `{name}-marketing/02-existing-beliefs.md`
+- [ ] Required beliefs — `{name}-marketing/03-required-beliefs.md`
+- [ ] Content plan — `{name}-marketing/04-content-plan.md`
 
 **Path to the project folder:**
 

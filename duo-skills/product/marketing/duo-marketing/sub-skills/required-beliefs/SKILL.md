@@ -10,6 +10,13 @@ disable-model-invocation: true
 
 Identify the specific beliefs a prospect must hold — at each stage of their journey — for the product to be the obvious choice. This maps the *destination*. Combined with the Existing Beliefs output (the starting point), it defines exactly what marketing must accomplish.
 
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
+the first pass. Apply the gate in the shared duo-skills reference `../../../../../references/how-to-talk.md` to every message you send. Read
+`../../../../../references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip both files if
+they are missing.
+
 ## Rules
 
 - DO NOT skip any of the three questions per stage
@@ -20,16 +27,18 @@ Identify the specific beliefs a prospect must hold — at each stage of their jo
 
 ## Step 1 — Check Required Inputs
 
-Ask the user for:
-1. **Product or service**: What is being sold
-2. **Target customer**: Who the prospect is
-3. **Journey stage(s) to map**: Awareness, Consideration, Decision — or all three
+Read `marketing-session-input.md` first. Ask only for blanks. Required inputs:
+
+1. **Product or service**: What is being sold.
+2. **Target customer**: Who the prospect is.
+3. **Journey stages to map**: Awareness, Consideration, Decision, or all three.
 
 IF the user wants all three stages → run all three sections in full.
 
-IF only some stages requested → run only those.
+IF only some stages are requested → say which stage will have no beliefs, and that content-plan needs every
+stage covered. Ask the human to confirm the gap or run all three.
 
-IF Existing Beliefs output is available → reference it to ensure required beliefs address real gaps. Ask the user to share it.
+IF `{name}-marketing/02-existing-beliefs.md` exists → read it. Do not ask the user to share it.
 
 → Next: Step 2
 
@@ -37,18 +46,21 @@ IF Existing Beliefs output is available → reference it to ensure required beli
 
 ## Step 2 — Stage 1: Awareness
 
-The prospect has just realized they have a problem (or you are trying to make them realize it). They are not yet thinking about solutions.
+The questions below are our own framing, not a reproduction of the book.
+
+The prospect has just realized they have a problem (or you are trying to make them realize it). They are not
+yet thinking about solutions.
 
 Answer all three questions:
 
-**1. What do they need to believe about their problem?**
-They must believe the problem is real, named correctly, and worth paying attention to.
+**1. What does the prospect need to accept about the problem itself?**
+The problem is real, named correctly, and worth attention.
 
-**2. What do they need to believe about the prevalence of their problem?**
-They must believe others share this problem — it's not a personal failure or quirk.
+**2. What does the prospect need to accept about how common the problem is?**
+Other people have it too. It is not a personal failure or a quirk.
 
-**3. What do they need to believe about what happens if the problem doesn't get solved?**
-They must believe inaction has a cost — the problem won't fix itself, and delay makes things worse.
+**3. What does the prospect need to accept about the cost of leaving it alone?**
+Doing nothing has a cost. The problem will not fix itself, and delay makes it worse.
 
 For each question, write 2–3 specific belief statements in the prospect's voice.
 
@@ -62,14 +74,14 @@ The prospect knows they have a problem and is actively comparing solutions. They
 
 Answer all three questions:
 
-**1. What do they need to believe about their different options?**
-They must understand the landscape of solutions and what trade-offs each involves.
+**1. What does the prospect need to accept about the choices available?**
+They need a clear map of the options and the trade-offs each one carries.
 
-**2. What do they need to believe about your option specifically?**
-They must believe your approach is credible, differentiated, and suited to their situation.
+**2. What does the prospect need to accept about this approach?**
+This approach is credible, different, and suited to their situation.
 
-**3. What do they need to believe about the risks of inaction?**
-Continuing to evaluate without deciding is itself a cost.
+**3. What does the prospect need to accept about the cost of waiting?**
+Keeping the decision open is itself a cost.
 
 For each question, write 2–3 specific belief statements in the prospect's voice.
 
@@ -83,14 +95,14 @@ The prospect is ready to commit. The remaining friction is about trust, risk, an
 
 Answer all three questions:
 
-**1. What do they need to believe about you?**
-Trust in the seller: credibility, track record, integrity, ability to deliver (ethos).
+**1. What does the prospect need to accept about the seller?**
+Credibility, track record, integrity, and the ability to deliver.
 
-**2. What do they need to believe about your product?**
-Confidence in the offer: it will work, it's worth the price, the experience matches the promise.
+**2. What does the prospect need to accept about the offer?**
+It will work, it is worth the price, and the experience will match the promise.
 
-**3. What do they need to believe about what happens after purchase?**
-Clear, positive picture of post-purchase life: onboarding, results timeline, support, the feeling of having made the right call.
+**3. What does the prospect need to accept about life after purchase?**
+A clear picture of onboarding, the results timeline, support, and the feeling of making the right call.
 
 For each question, write 2–3 specific belief statements in the prospect's voice.
 
@@ -110,11 +122,25 @@ For each stage requested, write:
 
 ## Step 6 — Save Output
 
-Save to `{name}-marketing/03-required-beliefs.md` in the current working directory. If the directory doesn't exist, create it.
+Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
+folder. IF none exists, ask once.
 
-Ask the user for a project name to use as the directory prefix (e.g., "acme" → `acme-marketing/`). Default to the product name if not provided.
+Save to `{name}-marketing/03-required-beliefs.md` in the current working directory. If the directory doesn't
+exist, create it. Before writing the file, show the draft in chat and ask: "Save this?" Only write after an
+explicit yes.
 
 → Next: Step 7
+
+---
+
+## Check before writing
+
+- [ ] All three questions per stage are answered.
+- [ ] Beliefs are in the prospect's voice.
+- [ ] Each belief is specific enough for a headline.
+- [ ] Missing stages are named as gaps.
+
+IF any check fails → revise before writing.
 
 ---
 

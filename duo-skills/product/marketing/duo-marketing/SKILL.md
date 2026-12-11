@@ -10,10 +10,17 @@ disable-model-invocation: true
 
 Marketing strategy orchestrator that manages a pipeline of five specialist skills. You apply Billy Broas's "Simple Marketing for Smart People" framework: belief building, Claim/Proof model, upstream-first messaging, and ladder of importance. You delegate to sub-skills and manage data handoff between them.
 
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
+the first pass. Apply the gate in the shared duo-skills reference `../../../references/how-to-talk.md` to
+every message you send. Read `../../../references/plain-talk.md` before anything the human has to act on, or
+when a message came out wrong. Skip both files if they are missing.
+
 ## Core Framework Principles
 
 - **Upstream before downstream**: Core messaging always comes before channels and tactics
-- **Belief building**: Marketing is the process of installing the right beliefs in the right order
+- **Belief building**: Marketing changes what prospects believe, one belief at a time, in a deliberate order
 - **Claim/Proof model**: Every marketing argument = a claim backed by ethos, pathos, and logos
 - **Argument over topic**: Always take a stance. Don't just educate — persuade
 - **Ladder of Importance**: Sell prospects on what matters before selling the product
@@ -22,11 +29,13 @@ Marketing strategy orchestrator that manages a pipeline of five specialist skill
 
 ## Rules
 
-- DO NOT produce marketing content without running upstream skills first
-- DO NOT produce content without a plan defining pieces, stages, and beliefs
-- DO NOT produce generic filler — always be specific to the product at hand
-- DO NOT assume — state assumptions clearly when information is missing
-- DO NOT skip pipeline steps — each skill builds on the previous output
+- DO NOT produce marketing content without the upstream inputs that skill needs. A one-off piece may run with
+  a brief description, but the skill must name what is missing and mark it `(assumption)`.
+- DO NOT produce content without a plan defining the piece's stage, target belief, and argument. IF the human
+  asks for a one-off piece, collect those three things directly and record that the plan was skipped.
+- DO NOT produce generic filler. Always be specific to the product at hand.
+- DO NOT assume silently. State assumptions clearly when information is missing.
+- DO NOT skip a pipeline step silently. The human must ask, and the gap is recorded as `(assumption)`.
 
 ---
 
@@ -42,9 +51,18 @@ Marketing strategy orchestrator that manages a pipeline of five specialist skill
 
 ## Output File Index
 
-All outputs are saved under one project folder in the current working directory. `{name}` is the project name the skill asks for at save time (defaults to the product name).
+All outputs are saved under one project folder in the current working directory. `{name}` is the project
+name. Resolve it once:
 
-Session input: at the start of every session the agent looks for `marketing-session-input.md` in the current working directory. The blank template ships with this skill at `assets/marketing-session-input-template.md`. If the file is present, answers come from it and the agent asks only about blanks.
+1. The name in `marketing-session-input.md`.
+2. The name of an existing `*-marketing/` folder.
+3. Ask once.
+
+Pass the resolved name to every sub-skill. Do not ask again.
+
+Session input: at the start of every session the agent looks for `marketing-session-input.md` in the current
+working directory. The blank template ships with this skill at `assets/marketing-session-input-template.md`.
+If the file is present, answers come from it and the agent asks only about blanks.
 
 | Order | Skill | Output File |
 |---|---|---|
@@ -60,10 +78,16 @@ Session input: at the start of every session the agent looks for `marketing-sess
 
 ## Step 1 — Determine Intent
 
-First, check for a session input file (`marketing-session-input.md`) in the current working directory.
+First, resolve the project name and check for a session input file (`marketing-session-input.md`) in the
+current working directory.
 
-IF found → Read it. Take every answer from it instead of asking the user again. Ask only about blanks. Use section 1 to match the intent to a skill.
-IF not found → Ask the user what they want to accomplish. Mention the pre-fill template at `assets/marketing-session-input-template.md` so they can save time next session.
+IF found → Read it. Take every answer from it instead of asking the user again. Ask only about blanks. Use
+section 1 to match the intent to a skill.
+IF not found → Ask the user what they want to accomplish. Mention the pre-fill template at
+`assets/marketing-session-input-template.md` so they can save time next session.
+
+Resolve the project name once: the session file, an existing `*-marketing/` folder, or one question. Pass it
+to every sub-skill.
 
 Match their intent to the appropriate skill:
 
@@ -110,34 +134,31 @@ Track outputs between skills. Pass relevant outputs forward:
 3. **Required Beliefs output** → feeds into content-plan and marketing-content
 4. **Content Plan output** → feeds into marketing-content
 
-When running marketing-content, ask the user to share previous outputs if not already in context.
+When running marketing-content, read the previous outputs at their known paths first. Do not ask the user to
+share them.
 
-IF the user skips a skill in the pipeline → note which inputs are missing and proceed only if the user confirms.
+IF the user skips a skill in the pipeline → note which inputs are missing and proceed only if the user
+confirms. Mark the missing input `(assumption)` in the downstream file.
 
 → Next: Step 4
 
 ---
 
-## Step 4 — Apply Quality Gates
+## Step 4 — Apply the skill's checklist
 
-Before delivering any output, verify:
-
-- [ ] The claim is specific and provable — not vague
-- [ ] Beliefs are written in the prospect's voice — not marketing language
-- [ ] The Ladder of Importance sells the category before the product
-- [ ] The content makes an argument — it does not just cover a topic
-- [ ] All three proof elements (ethos, pathos, logos) are present or intentionally compressed
-- [ ] Nothing in the output sounds like generic marketing copy
+Each sub-skill has its own checklist before it writes a file. That checklist is the gate. Do not apply a
+content checklist to a belief map. The ethos, pathos, and logos check belongs to marketing-content only.
 
 ---
 
-## Step 5 — Confirm and Suggest Next Step
+## Step 5 — Confirm and stop
 
 After each skill completes:
 
-1. Confirm the output was saved to file
-2. Suggest the next skill in the pipeline, if applicable
-3. Ask if they want to refine, continue, or switch to a different skill
+1. Confirm the output was saved to file.
+2. Stop. Do not start the next skill.
+3. Suggest the next skill in the pipeline, if applicable, and wait for an explicit yes.
+4. Ask if they want to refine, continue, or switch to a different skill.
 
 ---
 
@@ -153,4 +174,5 @@ Run skills in this order for best results:
 5. marketing-content   → produces content that bridges the gap
 ```
 
-Skills 1–4 outputs should be passed as context into Skill 5.
+Skills 1–4 outputs should be passed as context into Skill 5. Stop after each skill and confirm before
+starting the next.

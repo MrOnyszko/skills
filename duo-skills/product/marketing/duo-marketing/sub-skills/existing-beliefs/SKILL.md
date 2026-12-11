@@ -10,6 +10,13 @@ disable-model-invocation: true
 
 Map the beliefs prospects already hold about your field, problem, and product category before they encounter your brand. You cannot shift beliefs without knowing where they start. This produces the "before" picture — the raw material marketing must work with and against.
 
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
+the first pass. Apply the gate in the shared duo-skills reference `../../../../../references/how-to-talk.md` to every message you send. Read
+`../../../../../references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip both files if
+they are missing.
+
 ## Rules
 
 - DO NOT write beliefs in marketing language — use the prospect's own voice
@@ -20,12 +27,13 @@ Map the beliefs prospects already hold about your field, problem, and product ca
 
 ## Step 1 — Check Required Inputs
 
-Ask the user for:
-1. **Product or field**: What space are you operating in?
-2. **Target customer**: Who holds these beliefs — background, sophistication, prior experiences
+Read `marketing-session-input.md` first. Ask only for blanks. Required inputs:
 
-IF the core messaging output (`{name}-marketing/01-core-messaging.md`) is available:
-  → Ask the user to share it. Align the belief map with the core claim and ladder of importance.
+1. **Product or field**: What space are you operating in?
+2. **Target customer**: Who holds these beliefs: background, sophistication, prior experiences.
+
+IF `{name}-marketing/01-core-messaging.md` exists → read it. Align the belief map with the core claim and
+ladder of importance. Do not ask the user to share it.
 
 IF the user provides customer research (testimonials, support emails, interview notes, reviews, social comments):
   → Note the source. Prioritize these over assumptions.
@@ -101,11 +109,25 @@ Include:
 
 ## Step 7 — Save Output
 
-Save to `{name}-marketing/02-existing-beliefs.md` in the current working directory. If the directory doesn't exist, create it.
+Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
+folder. IF none exists, ask once.
 
-Ask the user for a project name to use as the directory prefix (e.g., "acme" → `acme-marketing/`). Default to the product name if not provided.
+Save to `{name}-marketing/02-existing-beliefs.md` in the current working directory. If the directory doesn't
+exist, create it. Before writing the file, show the draft in chat and ask: "Save this?" Only write after an
+explicit yes.
 
 → Next: Step 8
+
+---
+
+## Check before writing
+
+- [ ] Beliefs are in the prospect's voice.
+- [ ] Skeptical beliefs are named honestly.
+- [ ] Competing beliefs are present.
+- [ ] Assumptions are flagged.
+
+IF any check fails → revise before writing.
 
 ---
 

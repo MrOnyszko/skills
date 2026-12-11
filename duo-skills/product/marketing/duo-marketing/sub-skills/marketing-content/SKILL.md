@@ -10,6 +10,13 @@ disable-model-invocation: true
 
 Produce marketing content that builds specific beliefs in a specific prospect at a specific journey stage — using the Claim/Proof model. This skill is downstream. It should only be run after core messaging, the belief maps, and the content plan are defined.
 
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
+the first pass. Apply the gate in the shared duo-skills reference `../../../../../references/how-to-talk.md` to every message you send. Read
+`../../../../../references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip both files if
+they are missing.
+
 ## Rules
 
 - DO NOT write content without stating the one-sentence argument first
@@ -23,17 +30,23 @@ Produce marketing content that builds specific beliefs in a specific prospect at
 
 ## Step 1 — Check Required Inputs
 
-Ask the user for all of the following. IF any are missing → state what is needed and STOP.
+Read `marketing-session-input.md` and the earlier outputs at their known paths first. Ask only for blanks.
 
-1. **Core message**: Central argument (from skill core-messaging output) or a brief description
-2. **Target belief(s)**: Which required beliefs this content needs to install (from skill required-beliefs output)
-3. **Prospect journey stage**: Awareness, Consideration, or Decision
-4. **Content format**: One of the supported formats listed below
-5. **Tone**: Voice and register (e.g. professional, conversational, bold, empathetic, educational), always applied on top of the house style in `../../references/content-tone-and-style.md`
+1. **Core message**: from `{name}-marketing/01-core-messaging.md`, or a brief description only when the human
+   explicitly asks for a one-off piece. Mark a brief description `(assumption)`.
+2. **Target belief(s)**: from `{name}-marketing/03-required-beliefs.md`, or the piece's target belief.
+3. **Prospect journey stage**: Awareness, Consideration, or Decision.
+4. **Content format**: one of the supported formats below.
+5. **Tone**: voice and register, applied on top of the house style in
+   `../../references/content-tone-and-style.md`.
 
-IF Existing Beliefs output is available → ask the user to share it to address specific objections or misconceptions.
+IF `{name}-marketing/02-existing-beliefs.md` exists → read it to address specific objections or
+misconceptions. Do not ask the user to share it.
 
-IF Content Plan output (`{name}-marketing/04-content-plan.md`) is available → ask the user to share it and select the piece to produce from the plan (stage, format, target belief, primary argument).
+IF `{name}-marketing/04-content-plan.md` exists → read it and select the piece to produce from the plan. Do
+not ask the user to share it.
+
+Use the words to avoid and compliance constraints from `marketing-session-input.md` if present.
 
 ### Supported Formats
 
@@ -110,6 +123,9 @@ Adjust tone and focus by stage:
 
 Read `../../references/content-tone-and-style.md` (in the duo-marketing bundle's `references/` directory) and apply it: casual conversational voice, simple everyday language, no em-dashes or en-dashes inside sentences, jargon explained on first use, scannable structure with headings, short paragraphs, and bullets.
 
+IF the session file has words to avoid or compliance constraints → apply them. Do not use the listed words,
+claims, or competitor names. Respect the compliance notes.
+
 Produce the complete content piece, properly formatted for the medium.
 
 IF writing a landing page: Headline → Problem agitation → Solution → Proof → Offer → CTA
@@ -134,18 +150,52 @@ After writing, identify where ethos, pathos, and logos appear in the piece. Reco
 
 ## Step 7 — Save Output
 
-Save to `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` in the current working directory. Each piece gets its own folder with two files. If the directory doesn't exist, create it.
+Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
+folder. IF none exists, ask once.
+
+Save to `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` in the current working directory. Each
+piece gets its own folder with two files. If the directory doesn't exist, create it. Before writing the files,
+show the draft in chat and ask: "Save this?" Only write after an explicit yes.
 
 Structure:
 - `{stage}`: `01-awareness`, `02-consideration`, or `03-decision`
-- `{type}`: the content format (e.g., `email`, `linkedin-post`, `blog-post`, `landing-page`, `ad-copy`, `cold-email`)
+- `{type}`: the content format slug from the table below
 - `{piece}`: `{number}-{slug-name}`, a descriptive folder name for the piece (e.g., `01-intro-problem`)
 - `index.md`: the content piece itself, clean and ready to publish
 - `brief.md`: the metadata for the piece (format, stage, status, argument, beliefs, proof annotations)
 
-Ask the user for a project name to use as the directory prefix (e.g., "acme" → `acme-marketing/`). Default to the product name if not provided.
+Format to `{type}` slug:
+
+| Format | `{type}` |
+|---|---|
+| Email sequence | `email` |
+| Blog post / article | `blog-post` |
+| Landing page copy | `landing-page` |
+| Video script | `video` |
+| LinkedIn post | `linkedin-post` |
+| Social media caption | `social-caption` |
+| Ad copy | `ad-copy` |
+| Case study | `case-study` |
+| Testimonial | `testimonial` |
+| Comparison guide | `comparison-guide` |
+| FAQ page | `faq` |
+| Demo script | `demo` |
+| Cold email | `cold-email` |
+| Podcast pitch | `podcast-pitch` |
+| Partnership pitch | `partnership-pitch` |
 
 → Next: Step 8
+
+---
+
+## Check before writing
+
+- [ ] The one-sentence argument is stated.
+- [ ] The piece makes an argument, not a topic summary.
+- [ ] Awareness content leads with the problem.
+- [ ] Proof is supplied or marked `[PLACEHOLDER: ...]`.
+
+IF any check fails → revise before writing.
 
 ---
 

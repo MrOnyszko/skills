@@ -9,37 +9,39 @@ disable-model-invocation: true
 ## Role
 Generate a structured content plan that maps marketing pieces to prospect journey stages, required beliefs, content formats, and primary arguments. This bridges the strategic foundation (core messaging + belief maps) with the execution phase (marketing content).
 
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
+the first pass. Apply the gate in the shared duo-skills reference `../../../../../references/how-to-talk.md` to every message you send. Read
+`../../../../../references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip both files if
+they are missing.
+
 ## Rules
 
 - DO NOT plan content without reading core messaging, existing beliefs, and required beliefs outputs
 - DO NOT skip journey stages — each must have at least one piece
 - DO NOT assign content to stages without identifying which required belief it targets
 - DO NOT list generic content types — each piece needs a specific purpose and argument
+- DO group the required beliefs into 2 to 4 themes. Each piece covers one theme and one or more beliefs.
+  List any belief not covered in a `Gaps` section.
 
 ---
 
-## Step 1 — Check Required Inputs
+## Step 1 — Resolve the project and read the inputs
 
-Ask the user for all of the following. IF any are missing → state what is needed and STOP.
-
-1. **Core messaging output** — file path to `01-core-messaging.md`
-2. **Existing beliefs output** — file path to `02-existing-beliefs.md`
-3. **Required beliefs output** — file path to `03-required-beliefs.md`
-
-Read all three files before proceeding.
-
-IF any file is missing:
-- State which file(s) are needed
-- Tell the user to run the corresponding skill first
-- STOP
+1. Resolve the project name: orchestrator, `marketing-session-input.md`, an existing `*-marketing/` folder,
+   or ask once.
+2. Read `{name}-marketing/01-core-messaging.md`, `{name}-marketing/02-existing-beliefs.md`, and
+   `{name}-marketing/03-required-beliefs.md`.
+3. IF any file is missing → state which file, tell the user to run the corresponding skill first, and STOP.
 
 → Next: Step 2
 
 ---
 
-## Step 2 — Gather Project Name
+## Step 2 — Confirm the project name
 
-Ask the user for the project/product name to use as the directory prefix (e.g., "acme" → `acme-marketing/`). Default to the product name from core messaging if not provided.
+Use the name resolved in Step 1. Do not ask again unless it is missing.
 
 → Next: Step 3
 
@@ -106,15 +108,30 @@ For **Decision**:
 - Trust building → offer clarity → risk reduction
 - Sequence: [piece 1] → [piece 2] → [piece 3]
 
+Number pieces within each stage: `01`, `02`, `03`. The folder name is `{number}-{slug}`.
+
 → Next: Step 7
 
 ---
 
 ## Step 7 — Save Output
 
-Save to `{name}-marketing/04-content-plan.md` in the current working directory. If the directory doesn't exist, create it.
+Save to `{name}-marketing/04-content-plan.md` in the current working directory. If the directory doesn't
+exist, create it. Before writing the file, show the draft in chat and ask: "Save this?" Only write after an
+explicit yes.
 
 → Next: Step 8
+
+---
+
+## Check before writing
+
+- [ ] Every stage has at least one piece, or a named gap.
+- [ ] Every piece targets at least one required belief.
+- [ ] Beliefs are grouped into 2 to 4 themes.
+- [ ] Each piece has a specific purpose and argument.
+
+IF any check fails → revise before writing.
 
 ---
 
@@ -137,7 +154,7 @@ Write the output using this structure:
 - **Targets:** [required belief from required-beliefs output]
 - **Primary Argument:** [one-sentence argument]
 - **Entry Point:** [existing belief or misconception this addresses]
-- **Folder:** `{name}-marketing/marketing-content/01-awareness/{type}/01-name/` (holds `index.md` + `brief.md`)
+- **Folder:** `{name}-marketing/marketing-content/01-awareness/{type}/{number}-{slug}/` (holds `index.md` + `brief.md`)
 
 ### Piece 2: [Descriptive Name]
 
@@ -151,7 +168,7 @@ Write the output using this structure:
 - **Targets:** [required belief from required-beliefs output]
 - **Primary Argument:** [one-sentence argument]
 - **Proof Emphasis:** [ethos / pathos / logos]
-- **Folder:** `{name}-marketing/marketing-content/02-consideration/{type}/01-name/` (holds `index.md` + `brief.md`)
+- **Folder:** `{name}-marketing/marketing-content/02-consideration/{type}/{number}-{slug}/` (holds `index.md` + `brief.md`)
 
 [...more pieces...]
 
@@ -163,7 +180,7 @@ Write the output using this structure:
 - **Targets:** [required belief from required-beliefs output]
 - **Primary Argument:** [one-sentence argument]
 - **Objection Addressed:** [skeptical belief this neutralizes]
-- **Folder:** `{name}-marketing/marketing-content/03-decision/{type}/01-name/` (holds `index.md` + `brief.md`)
+- **Folder:** `{name}-marketing/marketing-content/03-decision/{type}/{number}-{slug}/` (holds `index.md` + `brief.md`)
 
 [...more pieces...]
 

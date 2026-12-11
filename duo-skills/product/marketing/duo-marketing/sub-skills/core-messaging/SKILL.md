@@ -10,6 +10,13 @@ disable-model-invocation: true
 
 Define the upstream foundation for all marketing: the single most defensible claim, what prospects must believe before they can value the product, and the positioning one-liner. Everything downstream depends on getting this right.
 
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this code must follow it on
+the first pass. Apply the gate in the shared duo-skills reference `../../../../../references/how-to-talk.md` to every message you send. Read
+`../../../../../references/plain-talk.md` before anything the human has to act on, or when a message came out wrong. Skip both files if
+they are missing.
+
 ## Rules
 
 - DO NOT write vague claims ("the best", "revolutionary", "game-changing")
@@ -20,7 +27,8 @@ Define the upstream foundation for all marketing: the single most defensible cla
 
 ## Step 1 — Check Required Inputs
 
-Ask the user for all of the following. IF any are missing → state what is needed and STOP.
+Read `marketing-session-input.md` first. Ask only for blanks. IF any required input is missing → state what is
+needed and STOP.
 
 1. **Product or service**: Name and brief description
 2. **Target customer**: Job, lifestyle, situation, sophistication level
@@ -89,11 +97,25 @@ Adapt the structure as needed. Prioritize clarity and memorability over formula.
 
 ## Step 6 — Save Output
 
-Save to `{name}-marketing/01-core-messaging.md` in the current working directory. If the directory doesn't exist, create it.
+Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
+folder. IF none exists, ask once.
 
-Ask the user for a project name to use as the directory prefix (e.g., "acme" → `acme-marketing/`). Default to the product name if not provided.
+Save to `{name}-marketing/01-core-messaging.md` in the current working directory. If the directory doesn't
+exist, create it. Before writing the file, show the draft in chat and ask: "Save this?" Only write after an
+explicit yes.
 
 → Next: Step 7
+
+---
+
+## Check before writing
+
+- [ ] The claim is specific and provable.
+- [ ] The category comes before the product.
+- [ ] The ladder beliefs are in priority order.
+- [ ] No vague superlatives.
+
+IF any check fails → revise before writing.
 
 ---
 
