@@ -11,7 +11,7 @@ re-ask: what the thing does, what it is called, what it returns, what it does wh
 knows it works.
 
 ```text
-duo-design-thinking  what and why  →  duo-prototype  does it look right?  →  duo-spec  the technical truth
+duo-design-thinking  what and why, including its own Prototype phase  →  duo-spec  the technical truth
         →  duo-big-plan  milestones and order (only for a long feature)  →  duo  build it in chunks
 ```
 
@@ -32,9 +32,9 @@ The spec is a summary of what exists, not an invention. Every section names wher
 | `contribution/` | always | the conventions, the module file shape, the commands that must pass. Whole concern folders, not the index alone |
 | the code | always | existing names, the closest analogue to reuse, the real verify command |
 | `README`, `AGENTS.md`, `CONTRIBUTING.md` | always | constraints nobody wrote down twice |
-| `.duo/design/<slug>/` | if present | the persona, the ideas, `06-stories.md`, `06-handoff.md`, the decisions log |
-| `.duo/prototypes/<slug>/` | if present | the settled layout, the `Learned` lines, what was tried and dropped |
-| `.duo/features/<slug>/` | if present | `plan.md`, `map.md`, any `*-handoff.md` |
+| `duo/design/<slug>/` | if present | the persona, the ideas, `06-stories.md`, `06-handoff.md`, the decisions log |
+| `duo/prototypes/<slug>/` | if present | the settled layout, the `Learned` lines, what was tried and dropped |
+| `duo/features/<slug>/` | if present | `plan.md`, `map.md`, any `*-handoff.md` |
 | `git log` on the touched files | the feature touches recent code | what just changed, and why |
 | the shared duo-skills reference `../../references/user-stories.md` | when writing *Behaviour* | the GIVEN / WHEN / THEN shape |
 | the duo-spec reference `references/state-and-invariants.md` | when writing *State model* or *Invariants* | the state table, invariant register, and enforcement ladder |
@@ -51,6 +51,10 @@ message you send. Read `../../references/plain-talk.md` before anything the huma
 message came out wrong. Skip both files if they are missing.
 
 ---
+
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
 
 ## Rules
 
@@ -77,9 +81,10 @@ message came out wrong. Skip both files if they are missing.
 - DO NOT declare the spec agreed until the human has walked it (Step 4). A document nobody read aloud is a
   document full of surprises.
 - DO NOT keep the spec in sync with the code by hand. Code moved → say so and offer `update`. Reality wins.
-- DO NOT write outside `.duo/features/<slug>/`.
-- `spec.md` is **scratch** under `.duo/`: gitignored, deleted when the feature ships. Anything in it that is
-  really a rule of this codebase goes to `contribution/` at duo Step 6, and the line here becomes a pointer.
+- DO NOT write outside `duo/features/<slug>/`.
+- `spec.md` may be **scratch** if `duo/` is gitignored: it can be deleted when the feature ships. Never delete
+  it without an explicit yes. Anything in it that is really a rule of this codebase goes to `contribution/`
+  at duo Step 6, and the line here becomes a pointer.
 - DO NOT cap the length, and DO NOT pad to look thorough. `spec.md` is as long as the feature is real.
   Every line must be acted on by someone: a behaviour line gets tested, a decision gets followed, a risk gets
   probed, a field names who writes it. Cut the lines nobody acts on, whatever the total comes to.
@@ -213,8 +218,8 @@ Pick the exit by the size of the thing:
 - **many sessions or several milestones** → duo-big-plan `create` first. It reads `spec.md`, seeds M1's chunk
   lines from *Slices*, points to the *State model* ownership from *Boundaries*, and keeps the milestones. Do
   not duplicate the slice list in two places: the Map lives in `map.md`, *Slices* is the seed.
-- **A screen still unsettled** → duo-prototype as a detour, then back here with what it settled. Update the
-  affected sections, not the whole file.
+- **A screen still unsettled** → the design-thinking Prototype phase as a detour, then back here with what
+  it settled. Update the affected sections, not the whole file.
 - **The feature turns out to be two features** → split the folder. The tell is not the line count. It is a
   Step 4 the human cannot walk in one sitting, two *Outcome* sections that do not share a user, or *Slices*
   that never reference each other.
@@ -238,9 +243,9 @@ Report after either mode: path, Status, slices agreed against total, open questi
 ## Handing off
 
 - The feature is not agreed as a product decision → duo-design-thinking, then back here.
-- The screen has to be seen to be settled → duo-prototype. It owns "does this work visually"; this skill owns
-  "what the code must do".
+- The screen has to be seen to be settled → the design-thinking Prototype phase. It owns "does this work
+  visually"; this skill owns "what the code must do".
 - Ready to build, small → duo. Long → duo-big-plan, then duo.
 - The spec turned up a rule of the codebase rather than a fact about this feature → a line for the duo Step 6
-  queue in `.duo/lessons.md`, so it can land in `contribution/`. Offer it; never promote it yourself.
+  queue in `duo/lessons.md`, so it can land in `contribution/`. Offer it; never promote it yourself.
 - Two specs describing overlapping work → say so and propose one folder. Two specs is two truths.

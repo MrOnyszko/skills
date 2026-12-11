@@ -27,6 +27,10 @@ Plain words, short sentences, the point first. Apply the gate in the shared duo-
 Assume nobody is reading. Nothing you ask mid-run will be answered, so do not ask. Every question is either
 settled in Step 2 or becomes a stop.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT start work before the contract is approved and rehearsed. Both, in that order.
@@ -44,24 +48,24 @@ settled in Step 2 or becomes a stop.
 - DO NOT take an irreversible action. Stop and hand off.
 - DO NOT claim done without the command and the real number from the run you just did.
 - DO NOT invent a format. The reference files own the shapes.
-- DO NOT create a file other than `.duo/features/<slug>/contract.md` and the code and tests of the chunk.
+- DO NOT create a file other than `duo/features/<slug>/contract.md` and the code and tests of the chunk.
 - DO NOT switch to interactive approval. That is duo, not this skill.
 
 ## Boundaries
 
 This skill does not own these formats. Read the file, follow its shape, never rewrite it:
 
-- spec → duo-spec, `.duo/features/<slug>/spec.md`
+- spec → duo-spec, `duo/features/<slug>/spec.md`
 - plan and map → duo-big-plan, `plan.md` + `map.md`
 - handoff → duo-handoff, `<name>-handoff.md`
-- lessons queue → duo, `.duo/lessons.md`
+- lessons queue → duo, `duo/lessons.md`
 - a human review of a finished diff → duo-code-review
 
 ---
 
 ## Step 1 — Can this run unattended?
 
-1. Resume check: `ls .duo/features/` if it exists.
+1. Resume check: `ls duo/features/` if it exists.
    - IF `contract.md` exists with `Status: approved`, covers this request, and has a recorded `Baseline` →
      resume at Step 4 on the next unchunked line. Run the handoff's verify command first.
    - IF `contract.md` exists but is a draft or has no baseline → Step 2 to finish it, then Step 3.
@@ -91,7 +95,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
    a number.
 4. Present `Not doing`, `Protected paths`, `Budgets`, and the artifact verdict: does this need a spec, a
    design pass, a prototype, or none?
-5. Write `.duo/features/<slug>/contract.md` in the shape from `references/contract.md`.
+5. Write `duo/features/<slug>/contract.md` in the shape from `references/contract.md`.
 6. Ask ONE question: "Run this as written?" with your recommendation on the same line.
 7. IF approved → Step 3.
    IF not → revise once, ask again, then stop.
@@ -176,5 +180,5 @@ Cheapest check first. Stop paying as soon as one fails.
 2. Run the spot check: revert one line of one committed chunk, confirm the gate goes red, restore.
 3. IF a spot check stays green → the proof is fake. Say so, and do not claim the run worked.
 4. IF chunks remain open → write the handoff in duo-handoff's shape and stop.
-5. Queue lessons in `.duo/lessons.md` in duo's shape. Nothing promotes itself.
+5. Queue lessons in `duo/lessons.md` in duo's shape. Nothing promotes itself.
 6. Print the final Map and hand off.

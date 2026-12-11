@@ -3,12 +3,12 @@
 The contract is the run's definition of done. It is the only thing the reviewer and the audit compare the
 code against, so it has to exist before any code does, and it has to be checkable.
 
-`.duo/` is scratch, so this file can be deleted. The durable record of what the run promised is in the commit
+`duo/` is scratch, so this file can be deleted. The durable record of what the run promised is in the commit
 messages (`audit.md`).
 
 ## File shape
 
-`.duo/features/<slug>/contract.md`
+`duo/features/<slug>/contract.md`
 
 ```markdown
 # Contract — <slug>

@@ -1,6 +1,6 @@
 ---
 name: duo-dt-implement
-description: Phase 6 of duo design thinking — package the journey into user stories, a project-anchored handoff, and specs ready for duo to build in chunks.
+description: Phase 6 of duo design thinking — package the journey into user stories and a project-anchored handoff ready for the build pipeline.
 disable-model-invocation: true
 ---
 
@@ -26,6 +26,10 @@ if they are missing.
 
 ---
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../../references/output-root.md`.
+
 ## Rules
 
 - DO describe designs in detail and anchor them in this project: real component names, tokens, routes, state
@@ -35,16 +39,17 @@ if they are missing.
 - DO state how each Critical test finding was addressed. A finding nobody answered is a finding nobody fixed.
 - DO NOT skip the decisions log. Rationale is worth as much as the decision.
 - DO NOT close without the human's approval of the handoff.
-- DO NOT write code here. The approved handoff goes to duo-spec. Then pick the exit by size: one session
-  goes straight to duo; many sessions go through duo-big-plan first. Use duo-spec Step 5's rule.
-- DO remember these artefacts are scratch under `.duo/`. Offer the rules to `contribution/` and the
-  decisions to a doc the human names, before the folder is deleted.
+- DO NOT write code here. The approved handoff leaves this method for the build pipeline. That pipeline
+  owns its own path. Do not embed its rules here.
+- DO remember these artefacts may be scratch if `duo/` is gitignored. Never delete them without an explicit
+  yes. Offer the rules to `contribution/` and the decisions to a doc the human names, before the folder is
+  deleted.
 
 ---
 
 ## Step 1 — Read the whole journey
 
-1. `<slug>`: named in the request. ELSE IF exactly one `.duo/design/*/state.md` exists → use it and say which.
+1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
 2. Read every artefact in order: `00-brief.md`, `01-*`, `02-*`, `03-*`, `04-*`, `05-*`.
 3. Read the project's own conventions (`AGENTS.md`, `contribution/`, the closest existing feature) so every
@@ -60,7 +65,7 @@ if they are missing.
 
 ## Step 2 — Write the user stories
 
-Write `.duo/design/<slug>/06-stories.md`, following `../../../../../references/user-stories.md`: one behaviour per
+Write `duo/design/<slug>/06-stories.md`, following `../../../../../references/user-stories.md`: one behaviour per
 story, GIVEN / WHEN / THEN with nested branches, a Mermaid flow per story, and real screen, route, and field
 names inside each one.
 
@@ -74,7 +79,7 @@ decisions list.
 
 ## Step 3 — Write the handoff
 
-Write `.duo/design/<slug>/06-handoff.md`:
+Write `duo/design/<slug>/06-handoff.md`:
 
 ```markdown
 # Handoff — <slug>
@@ -134,65 +139,25 @@ serves.
 
 ---
 
-## Step 4 — Write the specs
+## Step 4 — Gate and hand off
 
-Write `.duo/design/<slug>/06-specs.md`:
-
-```markdown
-# Specs — <slug>
-
-## Must have
-
-1. **<requirement>** — acceptance criteria, citing USn
-
-## Should have
-
-1. **<requirement>** — <criteria>
-
-## UI states
-
-Default · empty · loading · error · edge cases
-
-## Data model
-
-<entities, relations, enums, persistence>
-
-## Success metrics
-
-- <metric>: <target>
-
-## Risks left
-
-<open implementation risks from Test, named>
-```
-
-Every edge case the tests found belongs here, not in a footnote.
-
-→ Next: Step 5
-
----
-
-## Step 5 — Gate and hand off
-
-1. Show the stories, the handoff, and the specs. Ask the phase question: **"Does this cover everything we
-   decided, and is anything missing or wrong?"**
+1. Show the stories and the handoff. Ask the phase question: **"Does this cover everything we decided, and
+   is anything missing or wrong?"**
 2. IF the human wants changes → fix the artefact that owns them and show it again.
-3. Offer the durable exits, since this folder is scratch:
+3. Offer the durable exits, since the `duo/` folder may be scratch:
    - decisions worth keeping → the doc the human names. Write it only after they name the file, one short
      entry each: the choice, the reason, what was rejected. This is the only write outside
-     `.duo/design/<slug>/`.
-   - rules about how this project is built → `contribution/`, through duo Step 6
-   - `Learned` lines from Prototype → lesson candidates for duo Step 6
+     `duo/design/<slug>/`.
+   - rules about how this project is built → `contribution/`, through the build pipeline's lesson step
+   - `Learned` lines from Prototype → lesson candidates for the build pipeline's lesson step
    Offer them. Never promote them yourself.
 4. Update `state.md`: `Phase: implement`, `Iteration` unchanged, artefacts written, open questions.
 5. Confirm in this shape:
 
    ```text
-   Implement done. Stories, handoff and specs in .duo/design/<slug>/, 9 stories with acceptance criteria.
+   Implement done. Stories and handoff in duo/design/<slug>/, 9 stories with acceptance criteria.
    Three decisions are only in this transcript — name a file for any of them and I will write it.
-   Next: duo-spec create for the technical spec, then duo-big-plan for the milestones, then duo builds it in
-   chunks. Continue?
+   Next: the build pipeline. It owns the technical spec and the path after that. Continue?
    ```
 
-Pipeline position: **sixth, last**. Reads: everything. Feeds: `duo-spec`, then `duo` or `duo-big-plan` by
-size.
+Pipeline position: **sixth, last**. Reads: everything. Feeds: the build pipeline, which decides its own path.

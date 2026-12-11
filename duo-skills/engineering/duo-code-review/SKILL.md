@@ -24,10 +24,14 @@ the first pass. Apply the gate in the shared duo-skills reference `../../referen
 message you send. Read `../../references/plain-talk.md` before anything the human has to act on, or when a
 message came out wrong. Skip both files if they are missing.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT create any file. Findings live in the conversation. Only on an explicit ask, write them to
-  `.duo/features/<slug>/<name>-review.md` (nothing else, no other folder).
+  `duo/features/<slug>/<name>-review.md` (nothing else, no other folder).
 - DO NOT change code during the review. Review, report, ask which to fix, then fix one at a time in duo's
   Step 4/5 loop with the verify command re-run.
 - DO NOT review a diff blind: read the whole touched file, and the code around it, before judging a hunk.
@@ -65,9 +69,9 @@ message came out wrong. Skip both files if they are missing.
    `contribution/common-mistakes.md`, and the whole concern folder for the area under review. These are the
    standards the review checks against. IF there is no `contribution/`, use the docs that exist and say what
    was missing.
-2. IF `.duo/features/<slug>/spec.md` exists: read it. Its *Behaviour*, *State model*, *Interfaces*, *Errors*,
+2. IF `duo/features/<slug>/spec.md` exists: read it. Its *Behaviour*, *State model*, *Interfaces*, *Errors*,
    and *Invariants* are binding on the review.
-3. IF `.duo/features/<slug>/plan.md` exists: *Invariants*, *Boundaries*, *Not doing*. Scope creep hiding in
+3. IF `duo/features/<slug>/plan.md` exists: *Invariants*, *Boundaries*, *Not doing*. Scope creep hiding in
    a diff is the classic big-project failure, so check the diff against *Not doing*.
 4. The chunk's `Done when` lines if they are in the conversation: that is the contract being reviewed.
 5. Recent history of the touched files (`git log --oneline -3 -- <paths>`) for local style.
@@ -146,6 +150,6 @@ duo Step 3.
 4. `Keep` items and any convention you had to look up → offer as lesson candidates for duo Step 6. Never
    promote them yourself.
 5. IF the human asks for the review on disk: write the Step 4 report to
-   `.duo/features/<slug>/<name>-review.md` and print the path. `<slug>` from the feature in play, `<name>`
+   `duo/features/<slug>/<name>-review.md` and print the path. `<slug>` from the feature in play, `<name>`
    from what was reviewed (e.g. `chunk-7`, `pr-42`). IF no feature folder exists for this work, ask where to
    put it rather than inventing a tree. That is the only file this skill may create.

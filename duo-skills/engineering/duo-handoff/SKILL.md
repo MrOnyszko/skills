@@ -1,6 +1,6 @@
 ---
 name: duo-handoff
-description: Save the duo session state to .duo/features/<slug>/<name>-handoff.md so a later session resumes without losing decisions, open options, or the verify command.
+description: Save the duo session state to duo/features/<slug>/<name>-handoff.md so a later session resumes without losing decisions, open options, or the verify command.
 ---
 
 # Duo handoff
@@ -23,6 +23,10 @@ the first pass. Apply the gate in the shared duo-skills reference `../../referen
 message you send. Read `../../references/plain-talk.md` before anything the human has to act on, or when a
 message came out wrong. Skip both files if they are missing.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT invent state — everything comes from this conversation, the code, or git.
@@ -31,8 +35,9 @@ message came out wrong. Skip both files if they are missing.
   block is the largest item, so keep every other section short.
 - DO keep the options weighed and the ones rejected — that is the expensive thing to lose.
 - DO NOT create or touch any file other than the handoff file.
-- DO remember this file is **scratch**: it lives under `.duo/`, git never sees it, and the plan is to delete
-  it when the thread closes. Anything in here that deserves to outlive the session is a rule
+- DO remember this file may be **scratch** if `duo/` is gitignored: it lives under `duo/`, git may never see
+  it, and it may be deleted when the thread closes. Never delete it without an explicit yes. Anything in
+  here that deserves to outlive the session is a rule
   (`contribution/`) or a decision with its reason (a doc the human names). Offer it at wrap up, and do not
   let the only copy of a good reason sit in a file that is scheduled for deletion.
 
@@ -40,7 +45,7 @@ message came out wrong. Skip both files if they are missing.
 
 ## Step 1 — Resolve the folder and file name
 
-The file is `.duo/features/<slug>/<name>-handoff.md`. One folder per feature, one file per open **thread** on
+The file is `duo/features/<slug>/<name>-handoff.md`. One folder per feature, one file per open **thread** on
 it (a chunk, a sub-feature, a bug found on the way), so a feature can hold several.
 
 1. `<slug>`: use the slug given in the request. ELSE derive a short kebab-case one from the feature (e.g.
@@ -49,7 +54,7 @@ it (a chunk, a sub-feature, a bug found on the way), so a feature can hold sever
    handoff is about (e.g. `cli-flag`, `tests`, `retry-bug`) and confirm it in the same line as the slug.
 3. Any other notes in the request fold into whichever section they belong to. That is usually Watch-outs or
    Asks.
-4. List what already exists: `ls .duo/features/*/` and the `*-handoff.md` files inside the folder.
+4. List what already exists: `ls duo/features/*/` and the `*-handoff.md` files inside the folder.
    - IF the current thread is clearly one of them → update that file.
    - ELSE IF the folder has files but none matches this thread → this is a new thread. New file, and say
      which existing ones you saw so the human can redirect you.
@@ -57,7 +62,7 @@ it (a chunk, a sub-feature, a bug found on the way), so a feature can hold sever
 
 ---
 
-## Step 2 — Write `.duo/features/<slug>/<name>-handoff.md`
+## Step 2 — Write `duo/features/<slug>/<name>-handoff.md`
 
 Use this format exactly: same headings, same order. Keep the field names; write `none` rather than dropping a
 section.
@@ -126,8 +131,8 @@ Filling it in:
   IF it disagrees with the code: say so and offer duo-spec update.
 - IF a thread in the folder is finished: offer to delete its file (ask, never silently) rather than let it
   mislead a later session.
-- IF `.gitignore` does not ignore `.duo/`: ASK before adding it. This file is scratch and should be ignored.
-  The durable place (`contribution/`) lives outside `.duo/` precisely so it stays tracked. Never ignore it.
+- IF `.gitignore` does not ignore `duo/`: ASK before adding it. The output may be scratch or tracked, so the
+  human decides. `contribution/` lives outside `duo/` precisely so it stays tracked. Never ignore it.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: duo-dt-ideate
-description: Phase 3 of duo design thinking — diverge on solution options, then shortlist two to four to prototype, under .duo/design/<slug>/.
+description: Phase 3 of duo design thinking — diverge on solution options, then shortlist two to four to prototype, under duo/design/<slug>/.
 disable-model-invocation: true
 ---
 
@@ -25,6 +25,10 @@ if they are missing.
 
 ---
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT judge or filter ideas while generating them. Quantity is the job.
@@ -38,7 +42,7 @@ if they are missing.
 
 ## Step 1 — Read the define artefacts
 
-1. `<slug>`: named in the request. ELSE IF exactly one `.duo/design/*/state.md` exists → use it and say which.
+1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
 2. Read `02-problem.md`, `02-needs.md`, `02-hmw.md`.
 3. IF they are missing → STOP. Name the missing files and offer to run `duo-dt-define` first.
@@ -79,7 +83,7 @@ Then reframe once: "how would you solve this if <one constraint were flipped>?" 
 
 ## Step 4 — Write the dump
 
-Write `.duo/design/<slug>/03-dump.md`:
+Write `duo/design/<slug>/03-dump.md`:
 
 ```markdown
 # Ideas — <slug>
@@ -106,7 +110,7 @@ Nothing filtered, nothing ranked.
 Judge against four criteria, with the human: impact on the Critical needs · how fast it can be prototyped ·
 whether it differs from what exists · whether the human is actually excited by it.
 
-Pick 2–4 that attack **different** needs. Write `.duo/design/<slug>/03-shortlist.md`:
+Pick 2–4 that attack **different** needs. Write `duo/design/<slug>/03-shortlist.md`:
 
 ```markdown
 # Shortlist — <slug>
@@ -139,7 +143,8 @@ their call and shortlist one.
    ```text
    Ideate done. 18 ideas, 3 shortlisted, 6 kept as rejected.
    Shortlist splits across two different needs, which is what I wanted.
-   Next: Prototype — design each screen on paper first, then duo-prototype builds the HTML. Continue?
+   Next: Prototype — design each screen first, then build the prototype in the chosen technology. HTML is
+   the default. Continue?
    ```
 
 4. Only after an explicit yes → update `state.md`: `Phase: prototype`, artefacts written, open questions.

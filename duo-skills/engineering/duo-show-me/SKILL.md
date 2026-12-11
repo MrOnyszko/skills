@@ -24,6 +24,10 @@ the first pass. Apply the gate in the shared duo-skills reference `../../referen
 message you send. Read `../../references/plain-talk.md` before anything the human has to act on, or when a
 message came out wrong. Skip both files if they are missing.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT write or change any project code. No instrumenting with logs, no "small fix while we're here". The
@@ -159,11 +163,11 @@ session instead of editing anything here.
 
 1. Answer one `Deeper` branch per pass, same format, still cited. Stop when the human says stop.
 2. If the answer reveals a real problem, do not fix it — hand it to duo-code-review in one line.
-3. IF the human asks to keep the explanation: write it to `.duo/features/<slug>/<name>-explain.md` (same
+3. IF the human asks to keep the explanation: write it to `duo/features/<slug>/<name>-explain.md` (same
    format, cited) and print the path. IF there is no feature folder for this area, ask where to put it.
-   Nothing else in the project may be written by this skill. Say plainly that this file is **scratch**: it
-   lives under `.duo/`, git never sees it, and it is expected to be deleted. An explanation you want to keep
-   is a document, and a document is a promise to keep it true as the code moves. That trade is the human's to
-   make, not yours to assume.
+   Nothing else in the project may be written by this skill. Say plainly that this file may be **scratch**
+   if `duo/` is gitignored: it lives under `duo/`, git may never see it, and it may be deleted. Never delete
+   it without an explicit yes. An explanation you want to keep is a document, and a document is a promise to
+   keep it true as the code moves. That trade is the human's to make, not yours to assume.
 4. Any gotcha worth remembering → offer it as a one-line `Watch-outs` entry for duo-handoff, or a lesson
    candidate for duo Step 6. Never write those yourself.

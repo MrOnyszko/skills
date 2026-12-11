@@ -1,6 +1,6 @@
 ---
 name: duo-dt-empathize
-description: Phase 1 of duo design thinking — research the people and the problem into an empathy map and insight statements under .duo/design/<slug>/.
+description: Phase 1 of duo design thinking — research the people and the problem into an empathy map and insight statements under duo/design/<slug>/.
 disable-model-invocation: true
 ---
 
@@ -26,6 +26,10 @@ when a message came out wrong. Skip both files if they are missing.
 
 ---
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT invent user needs. Everything comes from what the human tells you, or it is marked `(assumption)`.
@@ -39,11 +43,11 @@ when a message came out wrong. Skip both files if they are missing.
 
 ## Step 1 — Resolve the folder and read what exists
 
-1. `<slug>`: named in the request. ELSE IF exactly one `.duo/design/*/state.md` exists → use it and say which.
+1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask for the name. Confirm it in one line.
-2. IF `.duo/design/<slug>/` does not exist → say so and offer to run `duo-design-thinking` Step 0 for the
+2. IF `duo/design/<slug>/` does not exist → say so and offer to run `duo-design-thinking` Step 0 for the
    brief, or continue with the brief marked `(assumption)`.
-3. Read `.duo/design/<slug>/00-brief.md` and `state.md`.
+3. Read `duo/design/<slug>/00-brief.md` and `state.md`.
 4. IF `01-research.md` already exists → this is an iteration. Say what is already captured and what is still
    unexplored, then continue from there rather than starting over.
 
@@ -72,7 +76,7 @@ What do they complain about?" rather than filling the gap yourself.
 
 ## Step 3 — Write the research notes
 
-Write `.duo/design/<slug>/01-research.md`:
+Write `duo/design/<slug>/01-research.md`:
 
 ```markdown
 # Research — <slug>
@@ -102,7 +106,7 @@ Multiple user types get one section each.
 
 ## Step 4 — Build the empathy map
 
-Write `.duo/design/<slug>/01-empathy-map.md`:
+Write `duo/design/<slug>/01-empathy-map.md`:
 
 ```markdown
 # Empathy map — <slug>
@@ -141,7 +145,7 @@ writing the insights.
 
 ## Step 5 — Extract insights
 
-Write `.duo/design/<slug>/01-insights.md`:
+Write `duo/design/<slug>/01-insights.md`:
 
 ```markdown
 # Insights — <slug>
@@ -166,7 +170,7 @@ emerge → ask "is there a deeper need behind what we discussed?" before accepti
 4. Confirm in this shape:
 
    ```text
-   Empathize done. Three artefacts in .duo/design/<slug>/, 4 insights with evidence attached.
+   Empathize done. Three artefacts in duo/design/<slug>/, 4 insights with evidence attached.
    One gap left: nobody described what happens after the failure.
    Next: Define — it turns these into ranked needs and one problem statement. Continue?
    ```

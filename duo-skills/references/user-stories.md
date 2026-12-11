@@ -1,6 +1,6 @@
 # User stories
 
-`duo-dt-implement` writes `.duo/design/<slug>/06-stories.md` in this shape. Stories are what the build hangs
+`duo-dt-implement` writes `duo/design/<slug>/06-stories.md` in this shape. Stories are what the build hangs
 on: duo's chunk `Done when` lines and duo-code-review's contract check both trace back to them.
 
 ## Document header

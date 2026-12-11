@@ -1,6 +1,6 @@
 # Design brief — <slug>
 
-Fill this in and save it as `.duo/design/<slug>/00-brief.md`. It is what every later phase re-reads, so a
+Fill this in and save it as `duo/design/<slug>/00-brief.md`. It is what every later phase re-reads, so a
 line you leave blank becomes a guess three phases from now. Keep it under 25 lines.
 
 ## Challenge

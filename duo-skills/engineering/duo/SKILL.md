@@ -24,6 +24,10 @@ the first pass. Apply the gate in the shared duo-skills reference `../../referen
 message you send. Read `../../references/plain-talk.md` before anything the human has to act on, or when a
 message came out wrong. Skip both files if they are missing.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT attempt the whole feature in one pass. ONE chunk at a time, sized small or medium by the rules in
@@ -33,27 +37,28 @@ message came out wrong. Skip both files if they are missing.
   files the other duo skills own:
 
   ```text
-  .duo/design/<slug>/                        duo-design-thinking
-  .duo/features/<slug>/spec.md               duo-spec
-  .duo/features/<slug>/plan.md + map.md      duo-big-plan
-  .duo/features/<slug>/<name>-handoff.md     duo-handoff
-  .duo/features/<slug>/<name>-review.md      duo-code-review (only on an explicit ask)
-  .duo/features/<slug>/<name>-explain.md     duo-show-me (only on an explicit ask)
-  .duo/prototypes/<slug>/                    duo-prototype
-  .duo/lessons.md                            duo (open decisions and lessons, Step 6)
+  duo/design/<slug>/                        duo-design-thinking
+  duo/features/<slug>/spec.md               duo-spec
+  duo/features/<slug>/plan.md + map.md      duo-big-plan
+  duo/features/<slug>/<name>-handoff.md     duo-handoff
+  duo/features/<slug>/<name>-review.md      duo-code-review (only on an explicit ask)
+  duo/features/<slug>/<name>-explain.md     duo-show-me (only on an explicit ask)
+  duo/prototypes/<slug>/                    duo-prototype
+  duo/lessons.md                            duo (open decisions and lessons, Step 6)
   contribution/                              duo-gen-contribution
   ```
 
   Follow their formats. Never improvise another layout.
-- `.duo/` is **scratch**: gitignored, safe to lose. The one durable, tracked place is `contribution/`.
-  Nothing crosses from scratch into tracked by itself. It crosses when the human says so, in a commit.
+- `duo/` is the default output root. It may or may not be gitignored; never delete output files without an
+  explicit yes. `contribution/` is the durable, tracked place. Nothing crosses into tracked by itself. It
+  crosses when the human says so, in a commit.
 - `contribution/` belongs to duo-gen-contribution. Duo reads it at Step 1 and writes into it only at
   Step 6, only for a lesson the human approved, and only in that skill's file shape.
 - DO NOT treat a handoff file as truth. It is a resume pointer. On resume, re-verify against the code and
   git state, and let reality win.
 - DO NOT rewrite `plan.md` or `map.md`. Duo reads them, treats *Invariants* as binding on every chunk, and
   ticks only the line of a chunk it has verified. Anything else goes through duo-big-plan update.
-- DO NOT auto-promote lessons into docs or `contribution/`. Queue them in `.duo/lessons.md` at wrap-up
+- DO NOT auto-promote lessons into docs or `contribution/`. Queue them in `duo/lessons.md` at wrap-up
   (Step 6) and let the human choose what crosses.
 - DO NOT invent from scratch when the codebase already has a solution. Search first.
 - DO NOT open a file in `contribution/` in pieces. Once the area you will work in is known, load the whole
@@ -78,17 +83,17 @@ message came out wrong. Skip both files if they are missing.
 
 ## Step 0 — Resume check
 
-1. Check for `.duo/features/` in the project. IF it does not exist → skip to Step 1.
-2. Resolve the feature folder first, then the thread file `.duo/features/<slug>/<name>-handoff.md`.
+1. Check for `duo/features/` in the project. IF it does not exist → skip to Step 1.
+2. Resolve the feature folder first, then the thread file `duo/features/<slug>/<name>-handoff.md`.
    IF the human named the feature or thread (or attached a file), or exactly one matches the request:
    → read it.
    ELSE IF several folders match, or one folder holds several `*-handoff.md` files:
    → list each with its `Thread:` and "Where we are" line, and ask which one to continue. Or start a new
      one.
 3. Read the feature's long-lived files:
-   - IF `.duo/features/<slug>/plan.md` exists → read `plan.md` and `map.md`. Treat *Invariants* as binding
+   - IF `duo/features/<slug>/plan.md` exists → read `plan.md` and `map.md`. Treat *Invariants* as binding
      on every chunk and *Not doing* as off-limits. Print only the CURRENT milestone's slice of the Map.
-   - IF `.duo/features/<slug>/spec.md` exists → read it. IF `Status: agreed`, its *Behaviour*, *State model*,
+   - IF `duo/features/<slug>/spec.md` exists → read it. IF `Status: agreed`, its *Behaviour*, *State model*,
      *Interfaces*, *Errors*, and *Invariants* are binding on every chunk. IF `Status: draft`, treat it as
      advisory: say so, and offer duo-spec to finish it. Its *Slices* section is a seed, not the Map. Where the
      spec and the code disagree, the code wins; say so and offer duo-spec update.
@@ -132,13 +137,13 @@ message came out wrong. Skip both files if they are missing.
 3. IF no documented conventions exist → ASK the human for the cheat sheet (verify command, style, analogue)
    and record it.
    ELSE → proceed with what you found.
-4. Check the file layout once per project and mention it once: `.duo/` ignored, `contribution/` tracked.
+4. Check the file layout once per project and mention it once: `duo/` ignored, `contribution/` tracked.
    IF it is not set up → show this block and ask before touching `.gitignore`:
 
    ```gitignore
-   .duo/
+   duo/
    ```
-5. IF `.duo/lessons.md` exists → note the open count in one line, like *lessons queue: 7 open, oldest 3
+5. IF `duo/lessons.md` exists → note the open count in one line, like *lessons queue: 7 open, oldest 3
    weeks*. Do not read it out and do not act on it here. It gets its air at Step 6.
 
 → Next: Step 2
@@ -172,7 +177,8 @@ message came out wrong. Skip both files if they are missing.
    anything is uncertain.
 3. Present that plan — including what you reused, from a real search — BEFORE doing any work.
 4. IF the plan hinges on something the human cannot settle from words — a layout, a flow, what the screen
-   shows → suggest duo-prototype as a detour. Come back to this chunk with what it settled.
+   shows → suggest the design-thinking Prototype phase as a detour. Come back to this chunk with what it
+   settled.
 5. IF `Risks` names a technical unknown — can this library do X, does the platform allow Y, is it fast
    enough at our size → put a probe chunk in front of this one. The smallest throwaway that answers it:
    code nobody keeps, no tests, no commit. Say what each answer would change. Come back to this chunk with
@@ -326,7 +332,8 @@ Verify: <command> + <manual check>. OK?
    milestone.
 5. Commit the verified chunk, once the human has approved it. **One commit per chunk.** Never two chunks in
    one commit, and never a commit that mixes a chunk with an unrelated tidy-up. The commit is what carries
-   this chunk past the session. `map.md` is scratch and will be deleted, history is not.
+   this chunk past the session. `map.md` may be scratch if the root is gitignored; history is not. Never
+   delete output files without an explicit yes.
 
    ```text
    <the chunk's Map line, as the subject>
@@ -390,9 +397,9 @@ human skip re-reading the plan, so it has to be honest rather than polite.
 ## Step 6 — Wrap up (all slices implemented)
 
 1. Summarize everything built across the feature or session.
-2. Queue the session's loose ends in `.duo/lessons.md`. Two kinds go in: the **decisions** whose reason only
+2. Queue the session's loose ends in `duo/lessons.md`. Two kinds go in: the **decisions** whose reason only
    this transcript holds (a `Decisions` line nobody will remember why), and the **lessons**: your
-   candidates, the `Learned` lines from duo-prototype, and the `Keep` items from duo-code-review. Insert
+   candidates, the `Learned` lines from prototypes, and the `Keep` items from duo-code-review. Insert
    one line each at the top of `## Open`. Writing a line down is not promoting it; nothing promotes itself.
 
    ```markdown
@@ -435,17 +442,18 @@ human skip re-reading the plan, so it has to be honest rather than polite.
    ```markdown
    **Queue**
 
-   - `.duo/lessons.md` — <n> open (<m> added this session), oldest <age>
+   - `duo/lessons.md` — <n> open (<m> added this session), oldest <age>
    - promoted this session: contribution/testing/mutation-testing.md (1 line)
    ```
 
-   Every open line is a promise to promote it or delete it, because `.duo/` is scratch. Anything the human
-   does not ask for is considered deliberately thrown away, and should not be re-raised.
+   Every open line is a promise to promote it or delete it. Never delete output files without an explicit
+   yes. Anything the human does not ask for is considered deliberately thrown away, and should not be
+   re-raised.
 6. Print the final Map with every chunk marked `[x]` — or say which chunks were dropped and why. Name any
    probe chunk that ran but never had its answer written down, rather than leaving it for a later session to
    trip over.
-7. IF handoff files exist for this feature → offer to delete the ones whose thread is finished, and the
-   folder itself once the whole feature is done. Never delete silently.
+7. IF handoff files exist for this feature → offer to delete the ones whose thread is finished, and the folder
+   itself once the whole feature is done. Never delete silently.
 8. Confirm done and hand off. IF chunks remain open and the session is ending → save state with duo-handoff
    before finishing.
 
@@ -457,7 +465,7 @@ human skip re-reading the plan, so it has to be honest rather than polite.
 |---|---|
 | settle what to build and for whom | duo-design-thinking |
 | turn an agreed feature into a technical spec | duo-spec |
-| see and click a screen before coding | duo-prototype |
+| see and click a screen before coding | the design-thinking Prototype phase |
 | plan a feature that spans many sessions | duo-big-plan |
 | explain how existing code works | duo-show-me |
 | a second pair of eyes on a diff | duo-code-review |

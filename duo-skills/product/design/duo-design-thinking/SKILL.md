@@ -1,18 +1,17 @@
 ---
 name: duo-design-thinking
-description: Work a product problem through before building — six gated phases under .duo/design/<slug>/, each phase owned by its own sub-skill.
+description: Work a product problem through before building — six gated phases under duo/design/<slug>/, each phase owned by its own sub-skill.
 disable-model-invocation: true
 ---
 
 # Duo design thinking
 
 Think a product problem through before anyone builds it, and leave the thinking behind as small readable
-artefacts. This is the front door of the duo family:
+artefacts. This is the product method that feeds the build pipeline:
 
 ```text
-duo-design-thinking  what and why  →  duo-prototype  does it work?  →  duo-spec  the technical spec
-        →  duo-big-plan  how, in what order  →  duo  build in chunks
-        →  duo-handoff · duo-code-review · duo-big-plan update
+duo-design-thinking  what and why, including its own Prototype and Test phases
+        →  the build pipeline, which decides its own path
 ```
 
 The request arrives after these instructions. Tokens in it: a `slug` (kebab-case, e.g. `onboarding`), a phase
@@ -35,14 +34,14 @@ message came out wrong. Skip both files if they are missing.
 ## The six phases
 
 Each phase is its own skill. Run them in order the first time; run any one alone when the human asks for just
-that phase. Every phase writes into `.duo/design/<slug>/` and reads what the phases before it wrote.
+that phase. Every phase writes into `duo/design/<slug>/` and reads what the phases before it wrote.
 
 | Phase | Skill | File | Trigger | Writes |
 |---|---|---|---|---|
 | 1 Empathize | `duo-dt-empathize` | `sub-skills/duo-dt-empathize/SKILL.md` | Understand the people and the problem | `01-research.md`, `01-empathy-map.md`, `01-insights.md` |
 | 2 Define | `duo-dt-define` | `sub-skills/duo-dt-define/SKILL.md` | Turn research into needs, a problem statement, HMWs | `02-needs.md`, `02-problem.md`, `02-hmw.md` |
 | 3 Ideate | `duo-dt-ideate` | `sub-skills/duo-dt-ideate/SKILL.md` | Generate options and shortlist 2–4 | `03-dump.md`, `03-shortlist.md` |
-| 4 Prototype | `duo-dt-prototype` | `sub-skills/duo-dt-prototype/SKILL.md` | Design and build a clickable version | `04-design.md`, `04-readme.md` (+ duo-prototype owns the HTML) |
+| 4 Prototype | `duo-dt-prototype` | `sub-skills/duo-dt-prototype/SKILL.md` | Design and build the prototype in the chosen technology | `04-design.md`, `04-readme.md`, `04-prototype/` |
 | 5 Test | `duo-dt-test` | `sub-skills/duo-dt-test/SKILL.md` | Put it in front of real people | `05-plan.md`, `05-results.md` |
 | 6 Implement | `duo-dt-implement` | `sub-skills/duo-dt-implement/SKILL.md` | Package the journey for building | `06-stories.md`, `06-handoff.md` |
 
@@ -51,6 +50,10 @@ stories. `template.md` is the fill-in brief for a new folder. `examples/example-
 folder.
 
 ---
+
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../references/output-root.md`.
 
 ## Rules
 
@@ -65,14 +68,15 @@ folder.
   <what> — <why>` line. A loop back without a bump is a silent rewrite.
 - DO NOT search-free: look for existing solutions in the project, the product, and the market before
   inventing. Reuse over invent, as in duo.
-- DO NOT touch `src/` and DO NOT write outside `.duo/design/<slug>/`, except for a doc the human names for a
-  decision, and `contribution/` through duo Step 6. Prototype HTML belongs to duo-prototype; production code
-  belongs to duo.
+- DO NOT touch `src/` and DO NOT write outside `duo/design/<slug>/`, except for a doc the human names for a
+  decision, and `contribution/` through the build pipeline's lesson step. The prototype lives inside the
+  design folder. Production code belongs to the build pipeline.
 - DO keep every artefact ≤40 lines — one screen to read. Over budget means split the artefact or the phase is
   done talking.
-- These artefacts are **scratch**: gitignored, expected to be deleted once the feature ships. What is worth
-  keeping leaves through `contribution/` (a rule) or a doc the human names (a decision and its reason). Say
-  so at the Implement gate rather than letting the reasoning die in the folder.
+- The `duo/` artefacts may be **scratch** if the folder is gitignored: they are expected to be deleted. Never
+  delete them without an explicit yes. What is worth keeping leaves through `contribution/` (a rule) or a doc
+  the human names (a decision and its reason). Say so at the Implement gate rather than letting the reasoning
+  die in the folder.
 
 ---
 
@@ -81,7 +85,7 @@ folder.
 1. Read the request for a slug, a phase name (`empathize`, `define`, `ideate`, `prototype`, `test`,
    `implement`), `fast`, or `status`.
 2. IF `status` → Step 3.
-3. IF `.duo/design/<slug>/state.md` exists → print phase, iteration, and open questions, then ask: continue
+3. IF `duo/design/<slug>/state.md` exists → print phase, iteration, and open questions, then ask: continue
    there, or start fresh. IF the old `.dt/<slug>/` exists instead → read it, offer to continue from those
    artefacts, and write the new `state.md` once. Never write to `.dt/` again.
 4. IF a phase is named → check its inputs exist. IF they do → read that phase's sub-skill and follow it.
@@ -100,7 +104,7 @@ folder.
 
 ## Step 1 — Brief the folder
 
-1. Confirm `<slug>` in one line, then `mkdir -p .duo/design/<slug>`.
+1. Confirm `<slug>` in one line, then `mkdir -p duo/design/<slug>`.
 2. Ask in one message, using `template.md`: the challenge in a sentence · who it is for · the current
    situation · what success looks like · constraints · brand and tone.
 3. Ask once: "Have you already done any of this?" Research, sketches, feedback threads, a half-built
@@ -177,9 +181,10 @@ Prototype and Implement both check against this. It lives here so both phases re
 
 - The problem is really "which product, for whom" and it is still open → this skill is the right place; start
   at Empathize.
-- A screen to see and click → duo-prototype builds the HTML; `duo-dt-prototype` decides what it must prove.
-- Approved handoff → duo-spec `create` for the technical spec. Then use duo-spec Step 5's size rule: one
-  session goes straight to duo; many sessions go through duo-big-plan first.
-- Stopping mid-pipeline → duo-handoff. `state.md` keeps the place, the handoff keeps the reasoning.
-- Decisions and `Learned` lines → duo Step 6. Rules go to `contribution/`, decisions to the doc the human
-  names. Offer them; never promote them yourself.
+- A screen to see and click → `duo-dt-prototype` designs it, then builds the prototype in the chosen
+  technology. HTML is the default.
+- Approved handoff → hand the artefacts to the build pipeline. It owns the technical spec and the path after
+  that. Do not embed its rules here.
+- Stopping mid-pipeline → `state.md` keeps the place. Write a handoff file only if the human asks.
+- Decisions and `Learned` lines → offer them to the build pipeline's lesson step. Rules go to
+  `contribution/`, decisions to the doc the human names. Offer them; never promote them yourself.

@@ -24,6 +24,10 @@ when a message came out wrong. Skip both files if they are missing.
 
 ---
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT skip the written plan. Testing without a plan produces vague feedback.
@@ -38,10 +42,11 @@ when a message came out wrong. Skip both files if they are missing.
 
 ## Step 1 — Read what is being tested
 
-1. `<slug>`: named in the request. ELSE IF exactly one `.duo/design/*/state.md` exists → use it and say which.
+1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
-2. Read `02-problem.md`, `02-needs.md`, `04-design.md`, `04-readme.md`, and open the prototype files.
-3. IF there is no prototype → STOP. Name what is missing and offer to run `duo-dt-prototype` first. IF
+2. Read `02-problem.md`, `02-needs.md`, `04-design.md`, `04-readme.md`, and open the files in
+   `04-prototype/`.
+3. IF `04-prototype/` is missing → STOP. Name what is missing and offer to run `duo-dt-prototype` first. IF
    `state.md` marks Prototype `skipped` → say it was skipped on purpose, and offer to build it or record the
    gap.
 4. Note what each screen was meant to prove. Those are the things this phase must check.
@@ -52,7 +57,7 @@ when a message came out wrong. Skip both files if they are missing.
 
 ## Step 2 — Write the plan
 
-Write `.duo/design/<slug>/05-plan.md` before testing anything:
+Write `duo/design/<slug>/05-plan.md` before testing anything:
 
 ```markdown
 # Test plan — <slug>
@@ -103,7 +108,7 @@ walkthrough with every finding tagged `(assumption)`. Ask once, do not soften it
 
 ## Step 4 — Write the results
 
-Write `.duo/design/<slug>/05-results.md` from the notes the human brought back:
+Write `duo/design/<slug>/05-results.md` from the notes the human brought back:
 
 ```markdown
 # Test results — <slug>

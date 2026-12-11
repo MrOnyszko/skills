@@ -22,29 +22,38 @@ contract.
 7. Handoffs are suggestions. Name the next skill, but do not require it.
 8. An internal pipeline may be tightly coupled, but it uses one session file instead of re-asking the human.
 9. A skill outside `duo-skills/`, such as `create-skill`, is standalone. It must not depend on this bundle.
+10. Design-thinking and duo-prototype are independent. Engineering may read design-thinking artefacts.
+    Design-thinking must not depend on engineering or duo-prototype.
 
 ## Direction
 
 ```text
-product/design      ->  engineering
-product/marketing       independent pipeline
-experimental/duo-agent  ->  engineering (read only)
-create-skill            standalone
+product/design (design-thinking)  ->  engineering (artefacts only)
+product/design (duo-prototype)        standalone
+product/marketing                     independent pipeline
+experimental/duo-agent                ->  engineering (read only)
+create-skill                          standalone
 ```
+
+## Output root
+
+Default `duo/`. The human can name another root, or `duo.config.md` can set `Output root:`. Replace `duo/`
+with that root in every path. The root may or may not be gitignored; never delete output files without an
+explicit yes. `contribution/` is separate and always tracked.
 
 ## File ownership
 
 | File or folder | Owner | Readers |
 |---|---|---|
-| `.duo/design/<slug>/` | duo-design-thinking and its sub-skills | duo-spec (`06-*` only), the human |
-| `.duo/prototypes/<slug>/` | duo-prototype | duo-design-thinking, duo-spec |
-| `.duo/features/<slug>/spec.md` | duo-spec | duo-big-plan, duo, duo-code-review, duo-agent |
-| `.duo/features/<slug>/plan.md` + `map.md` | duo-big-plan | duo, duo-handoff, duo-agent |
-| `.duo/features/<slug>/<name>-handoff.md` | duo-handoff | duo, duo-code-review, duo-agent |
-| `.duo/features/<slug>/<name>-review.md` | duo-code-review | the human, on request |
-| `.duo/features/<slug>/<name>-explain.md` | duo-show-me | the human, on request |
-| `.duo/features/<slug>/contract.md` | duo-agent (experimental) | duo-agent only |
-| `.duo/lessons.md` | duo | duo, duo-gen-contribution |
+| `duo/design/<slug>/` | duo-design-thinking and its sub-skills | duo-spec (`06-*` only), the human |
+| `duo/prototypes/<slug>/` | duo-prototype | the human |
+| `duo/features/<slug>/spec.md` | duo-spec | duo-big-plan, duo, duo-code-review, duo-agent |
+| `duo/features/<slug>/plan.md` + `map.md` | duo-big-plan | duo, duo-handoff, duo-agent |
+| `duo/features/<slug>/<name>-handoff.md` | duo-handoff | duo, duo-code-review, duo-agent |
+| `duo/features/<slug>/<name>-review.md` | duo-code-review | the human, on request |
+| `duo/features/<slug>/<name>-explain.md` | duo-show-me | the human, on request |
+| `duo/features/<slug>/contract.md` | duo-agent (experimental) | duo-agent only |
+| `duo/lessons.md` | duo | duo, duo-gen-contribution |
 | `contribution/` | duo-gen-contribution | every skill that builds or reviews |
 | `{name}-marketing/` | duo-marketing and its sub-skills | the marketing pipeline |
 | `marketing-session-input.md` | the human | duo-marketing and its sub-skills |
@@ -57,9 +66,9 @@ create-skill            standalone
 - Does this copy a shared reference into a skill? If yes, keep it short and optional.
 - Does this name another skill? If yes, make it a suggestion, not a requirement.
 
-## Open ownership questions
+## Ownership notes
 
-- `06-specs.md`: keep it in design-thinking, or move its content to duo-spec? (D5)
-- `04-design.md` vs `_design.md`: design-thinking owns `04-design.md`. duo-prototype reads it, and keeps
-  `_design.md` only as its own scratch. (D2)
+- Design-thinking owns `duo/design/<slug>/`, including `04-design.md` and `04-prototype/`.
+- Duo-prototype owns `duo/prototypes/<slug>/`, including `_design.md` and `_tokens.md`. It is standalone.
+- `06-specs.md` is dropped. The technical spec belongs to duo-spec.
 - State rules: duo carries a short inline rule. The full reference stays in duo-spec. (C3)

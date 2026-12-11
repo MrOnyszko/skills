@@ -1,6 +1,6 @@
 ---
 name: duo-prototype
-description: Throwaway HTML prototypes — one self-contained index.html, one screen at a time, with a question it must answer. Writes only inside .duo/prototypes/.
+description: Throwaway HTML prototypes — one self-contained index.html, one screen at a time, with a question it must answer. Writes only inside duo/prototypes/.
 disable-model-invocation: true
 ---
 
@@ -24,10 +24,14 @@ the first pass. Apply the gate in the shared duo-skills reference `../../../refe
 message you send. Read `../../../references/plain-talk.md` before anything the human has to act on, or when a
 message came out wrong. Skip both files if they are missing.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT touch `src/`, app files, package manifests, or anything real. A prototype lives only under
-  `.duo/prototypes/`. Lifting prototype code into the app is a separate, explicit decision.
+  `duo/prototypes/`. Lifting prototype code into the app is a separate, explicit decision.
 - DO NOT use lorem ipsum, `foo`, `bar`, `John Doe`, or `1234`. Real strings, plausible names, real currency
   and date formats. Fake words hide real layout problems — this is the number one prototype failure.
 - DO NOT build the happy path only. Every screen gets its empty state, and anything that can fail gets an
@@ -38,7 +42,7 @@ message came out wrong. Skip both files if they are missing.
   (Tailwind, Chart.js, an icon set) only when the human asks — then say so in the `Stack` line. Icons are
   inline SVG or emoji; images are CSS gradients or SVG shapes unless real assets are provided.
 - DO NOT invent a parallel visual style: read the project's real tokens, colours, type, and spacing first and
-  reuse them. If the project has none, reuse `.duo/prototypes/_tokens.md` (create it once) so prototypes do
+  reuse them. If the project has none, reuse `duo/prototypes/_tokens.md` (create it once) so prototypes do
   not each pick a new palette.
 - DO state fidelity and `Not proven` every time you report. A prototype misleads when a viewer thinks it
   proves more than it does.
@@ -50,9 +54,9 @@ message came out wrong. Skip both files if they are missing.
 
 ## Files
 
-- `.duo/prototypes/_tokens.md`: shared palette, type, and spacing. Create once per project.
-- `.duo/prototypes/<slug>/index.html`: the clickable prototype.
-- `.duo/prototypes/<slug>/_design.md`: the design decisions, 40 lines or fewer.
+- `duo/prototypes/_tokens.md`: shared palette, type, and spacing. Create once per project.
+- `duo/prototypes/<slug>/index.html`: the clickable prototype.
+- `duo/prototypes/<slug>/_design.md`: the design decisions, 40 lines or fewer.
 
 ---
 
@@ -67,11 +71,9 @@ message came out wrong. Skip both files if they are missing.
    - **Fidelity** — `lo` (grey boxes, real copy) | `mid` (styled, with states) | `hi` (looks shippable)
    - **Device** — phone (375) | desktop (1440) | both
    - **Flow** — click-through | single static screen
-4. Gate: IF the request names `duo-dt-prototype` or carries its design doc (`04-design.md`) → that phase
-   has already scoped the question and the screens, so skip this gate and go to Step 2.
-   ELSE IF the question is answerable in conversation or a text sketch → say so, describe it in 3 lines, and
-   STOP. IF the ask is several competing ideas to compare with real users, or a polished stakeholder pitch →
-   say this needs a proper prototype phase rather than a quick one, and STOP.
+4. Gate: IF the question is answerable in conversation or a text sketch → say so, describe it in 3 lines,
+   and STOP. IF the ask is several competing ideas to compare with real users, or a polished stakeholder
+   pitch → say this needs a proper prototype phase rather than a quick one, and STOP.
    ELSE → Next: Step 2.
 
 → Next: `decide` → Step 6 · ELSE Step 2
@@ -83,10 +85,10 @@ message came out wrong. Skip both files if they are missing.
 1. Look for the project's real style: design tokens, theme file, CSS variables, component library docs, or
    the screens of the running app. Record colour, type face and scale, spacing unit, radius, and one
    component you are copying.
-2. IF none exists → write or read `.duo/prototypes/_tokens.md`: one accent plus neutrals, a 1.25 type scale
+2. IF none exists → write or read `duo/prototypes/_tokens.md`: one accent plus neutrals, a 1.25 type scale
    (12/15/19/24/30), an 8px spacing scale (4/8/12/16/24/32/48), radii, one shadow. Reuse it in every
    prototype so the family looks related.
-3. Write or update `.duo/prototypes/<slug>/_design.md` (≤40 lines): the question, the tokens, layout, states,
+3. Write or update `duo/prototypes/<slug>/_design.md` (≤40 lines): the question, the tokens, layout, states,
    and any decision the HTML alone does not explain. Read it first if it exists. Update it when a decision
    changes; never let it drift from the HTML.
 4. `lo` fidelity: neutral greys plus one accent, system font, no decoration. Do not spend fidelity on a
@@ -195,8 +197,8 @@ addEventListener('hashchange', render);   // #/screen — back/forward works, sc
 The human's eyes are the verify command. Your job is to make looking cheap: one command to open, a nav that
 reaches every screen, no build step.
 
-1. Open it: `open .duo/prototypes/<slug>/index.html`, or
-   `python3 -m http.server 8080 -d .duo/prototypes/<slug>` when you use `localStorage` (it is unreliable on
+1. Open it: `open duo/prototypes/<slug>/index.html`, or
+   `python3 -m http.server 8080 -d duo/prototypes/<slug>` when you use `localStorage` (it is unreliable on
    `file://` in some browsers).
 2. Self-check before showing: every screen reachable from the nav · readable at 375 and 1440 · no console
    errors · zero lorem or placeholder strings · keyboard `Tab` reaches every control with a visible focus

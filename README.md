@@ -40,6 +40,9 @@ Skills are grouped by the kind of work they do.
 The folders are `product/design/`, `product/marketing/`, `engineering/`, and `experimental/`. Design and
 marketing keep their phase skills in a `sub-skills/` folder inside each orchestrator.
 
+Design-thinking and duo-prototype are independent skills. Engineering may read design-thinking artefacts.
+Design-thinking does not depend on engineering or duo-prototype.
+
 `duo-skills/references/` holds shared notes on tone, plain language, and user story shape. `duo-spec` keeps
 its own `references/state-and-invariants.md` for state model and invariant design.
 
@@ -91,6 +94,22 @@ does not load from plain words, so the slash command is the reliable way in.
 
 Only `duo-big-plan`, `duo-handoff`, and `create-skill` are model-invokable. The model can load those when the
 task matches their descriptions.
+
+## Output root
+
+By default, duo writes to `duo/`. Add `duo/` to `.gitignore` if you want the output scratch. To keep it
+tracked, leave it out of `.gitignore`.
+
+To choose another root, add a `duo.config.md` at the workspace root:
+
+```markdown
+# Duo config
+
+Output root: docs/duo
+```
+
+The human can also name a root in the request, which wins over the config file. Never delete output files
+without an explicit yes. `contribution/` is separate and always tracked.
 
 ## Add your own skill
 

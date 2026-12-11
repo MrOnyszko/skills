@@ -1,6 +1,6 @@
 ---
 name: duo-dt-define
-description: Phase 2 of duo design thinking — turn empathy research into ranked needs, one problem statement, and How Might We questions under .duo/design/<slug>/.
+description: Phase 2 of duo design thinking — turn empathy research into ranked needs, one problem statement, and How Might We questions under duo/design/<slug>/.
 disable-model-invocation: true
 ---
 
@@ -24,6 +24,10 @@ when a message came out wrong. Skip both files if they are missing.
 
 ---
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT write a need without citing the empathy line behind it. No evidence → no need.
@@ -37,7 +41,7 @@ when a message came out wrong. Skip both files if they are missing.
 
 ## Step 1 — Read the empathy artefacts
 
-1. `<slug>`: named in the request. ELSE IF exactly one `.duo/design/*/state.md` exists → use it and say which.
+1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
 2. Read `00-brief.md`, `01-research.md`, `01-empathy-map.md`, `01-insights.md`.
 3. IF any of the three empathy files is missing or empty → STOP. Name the missing file and offer: run
@@ -52,7 +56,7 @@ when a message came out wrong. Skip both files if they are missing.
 
 Write each need as `[user] needs <need> because <evidence>`, then tier them.
 
-Write `.duo/design/<slug>/02-needs.md`:
+Write `duo/design/<slug>/02-needs.md`:
 
 ```markdown
 # Needs — <slug>
@@ -88,7 +92,7 @@ One paragraph, nothing else, in this shape:
 <criteria>.
 ```
 
-Write it to `.duo/design/<slug>/02-problem.md`. IF it runs past four sentences → cut it. Shorter is stronger.
+Write it to `duo/design/<slug>/02-problem.md`. IF it runs past four sentences → cut it. Shorter is stronger.
 
 → Next: Step 4
 
@@ -96,7 +100,7 @@ Write it to `.duo/design/<slug>/02-problem.md`. IF it runs past four sentences �
 
 ## Step 4 — Generate HMW questions
 
-Write `.duo/design/<slug>/02-hmw.md`, ≥5 questions across all three tiers:
+Write `duo/design/<slug>/02-hmw.md`, ≥5 questions across all three tiers:
 
 ```markdown
 # How might we — <slug>

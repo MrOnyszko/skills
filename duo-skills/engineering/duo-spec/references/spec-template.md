@@ -7,7 +7,7 @@ Use this shape for `spec.md`. Keep the field names. Write `none` rather than dro
 
 Updated: <YYYY-MM-DD>
 Status: draft
-Sources: <what you actually read — contribution/<concern>, path:line, .duo/design/<slug>/06-stories.md, …>
+Sources: <what you actually read — contribution/<concern>, path:line, duo/design/<slug>/06-stories.md, …>
 Analogue: <path:line — the working thing this copies>
 Reviewer: <name, or "not walked yet">
 

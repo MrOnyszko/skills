@@ -3,7 +3,7 @@
 Two things live here: the commit proof block, written during the run, and the end audit, printed once at the
 end.
 
-The commit messages are the audit trail. `.duo/` is scratch and will be deleted; git history is not. If the
+The commit messages are the audit trail. `duo/` is scratch and will be deleted; git history is not. If the
 human only has twenty minutes at the end, they spend it reading commits. That is why the proof block matters
 more than any single chunk.
 
@@ -114,7 +114,7 @@ options and the ones rejected, and the reviewer's findings quoted. Do not paste 
 
 ## Lessons
 
-Queue them at the end in `.duo/lessons.md`, in duo's shape. One line each:
+Queue them at the end in `duo/lessons.md`, in duo's shape. One line each:
 `date · kind · where it came from · the line → where it wants to go`.
 
 Candidates from a run:

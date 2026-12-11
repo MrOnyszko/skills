@@ -1,6 +1,6 @@
 ---
 name: duo-big-plan
-description: Write and maintain .duo/features/<slug>/plan.md and map.md so many sessions keep the same direction on a big feature.
+description: Write and maintain duo/features/<slug>/plan.md and map.md so many sessions keep the same direction on a big feature.
 ---
 
 # Duo big plan
@@ -34,6 +34,10 @@ the first pass. Apply the gate in the shared duo-skills reference `../../referen
 message you send. Read `../../references/plain-talk.md` before anything the human has to act on, or when a
 message came out wrong. Skip both files if they are missing.
 
+## Output root
+
+The human's path, else `duo.config.md`, else `duo/` (default). See `../../references/output-root.md`.
+
 ## Rules
 
 - DO NOT create these files for small work. Run the Gate (Step 2) first and write nothing if it fails.
@@ -51,8 +55,9 @@ message came out wrong. Skip both files if they are missing.
 - DO keep one invariant list. IF `spec.md` exists, `plan.md` points to its *Invariants* and does not copy
   them. Two lists drift.
 - DO NOT implement, refactor, or review code in this skill. Plan and record only.
-- DO remember both files live under `.duo/` and are **scratch**: gitignored, deleted when the feature is
-  done. The durable layer is `contribution/`. So anything in `plan.md` that will still be
+- DO remember both files live under the output root. `duo/` may be gitignored, so the files may be scratch.
+  Never delete them without an explicit yes. The other durable layer is `contribution/`. So anything in
+  `plan.md` that will still be
   true in a year is not really plan material. An *Invariant* that is really a rule of the codebase goes to
   `contribution/`, and the line here becomes a pointer to it. A *Sequencing decision* whose reason has to
   outlive this folder goes into a doc the human names, and the line here becomes a pointer to that.
@@ -66,7 +71,7 @@ message came out wrong. Skip both files if they are missing.
 2. Mode: `create`, `update`, or `status` if the request names one. IF not given: `plan.md` exists →
    `update`, ELSE → `create`.
 3. Read what already exists before asking anything: `plan.md`, `map.md`, `spec.md` (duo-spec, if written),
-   `ls .duo/features/<slug>/`, and
+   `ls duo/features/<slug>/`, and
    each `*-handoff.md` (its `Thread:` and `Next chunk` lines). Read the code enough to answer your own
    questions. IF `spec.md` has `Status: draft` → treat its *Slices* as a proposal, not a commitment, and say
    so before seeding any Map line.
@@ -166,9 +171,9 @@ Filling it in:
 - Any risk without a cheap probe is a guess. Either name the probe (an early chunk that ends in a throwaway
   experiment, deleted afterwards, nothing committed) or move it to `Not doing` / drop it.
 - A *Sequencing decisions* line stays one line: the choice, the reason in a clause, the rejected
-  alternative. `plan.md` is scratch, so a reason that must survive the feature goes into a doc the human
-  names, and this line points at the doc. Two copies of the same rationale means one of them will be the
-  stale one.
+  alternative. `plan.md` may be scratch if the root is gitignored, so a reason that must survive the feature
+  goes into a doc the human names, and this line points at the doc. Two copies of the same rationale means
+  one of them will be the stale one.
 - Later milestones stay unnamed beyond their `done when` until they become current (Step 5.4).
 
 ---
