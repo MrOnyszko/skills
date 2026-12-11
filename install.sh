@@ -23,7 +23,13 @@ usage() { sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//'; }
 while [ $# -gt 0 ]; do
   case "$1" in
     --link)    MODE="link"; shift ;;
-    --target)  TARGET="$2"; shift 2 ;;
+    --target)
+      if [ $# -lt 2 ]; then
+        echo "--target needs a folder" >&2
+        usage
+        exit 1
+      fi
+      TARGET="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage; exit 1 ;;
@@ -73,6 +79,9 @@ for name in "${SKILLS[@]}"; do
     echo "Linked $name -> $src"
   else
     cp -R "$src" "$dest"
+    find "$dest" -name '.DS_Store' -delete
+    find "$dest" -type d -name '.duo' -prune -exec rm -rf {} +
+    rm -rf "$dest/duo"
     echo "Copied $name -> $dest"
   fi
 done

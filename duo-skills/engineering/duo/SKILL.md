@@ -155,7 +155,8 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 1. Rephrase the request in your own words and confirm you understood it.
 2. IF the scope is clear → do not over-ask. Identify the first slice worth its own review: one unit that is
    runnable when it ends.
-   ELSE → ask a few probing questions, all at once, to disambiguate.
+   ELSE → ask one probing question, the one that unblocks the scope. Put the rest under `Decisions` with your
+   recommendation.
 3. Confirm the direction before planning.
 4. IF the ambiguity is about *what is worth building* (who it is for, which problem to solve) rather than
    how → suggest duo-design-thinking. `fast` mode is enough for small internal work. Then come back here.
