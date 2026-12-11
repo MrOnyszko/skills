@@ -86,18 +86,21 @@ Go through these in order; skip what cannot apply, and say so in `Not checked`.
 1. **Contract**: does it deliver each `Done when` line? Anything claimed but absent?
 2. **Correctness**: the failure paths first: empty, missing, wrong type, concurrent, interrupted, partial
    write. Happy paths get written by accident; bugs live in the rest.
-3. **Reuse**: search the tree for an existing helper or pattern doing this. Duplicated logic is a finding.
-4. **Conventions**: naming, layering, imports, error style, file placement, per the project conventions.
-5. **Boundaries and scope**: does it import the wrong direction, touch something from *Not doing*, or cross
+3. **State**: IF the diff adds or changes state (a status enum, a boolean that gates a branch, a nullable
+   field used as a mode, a counter, or a lifecycle timestamp) → who is the one writer, what guards the write,
+   and which test goes red if the guard is removed? A state change without those three is a finding.
+4. **Reuse**: search the tree for an existing helper or pattern doing this. Duplicated logic is a finding.
+5. **Conventions**: naming, layering, imports, error style, file placement, per the project conventions.
+6. **Boundaries and scope**: does it import the wrong direction, touch something from *Not doing*, or cross
    a boundary the plan named?
-6. **Dead weight**: unused code, speculative generality, an abstraction with one implementation, params
+7. **Dead weight**: unused code, speculative generality, an abstraction with one implementation, params
    nobody passes.
-7. **Tests**: do they check behaviour or just mirror the implementation? Would they fail if the code broke?
+8. **Tests**: do they check behaviour or just mirror the implementation? Would they fail if the code broke?
    Flaky, slow, or asserting nothing?
-8. **Readability**: could a new reader follow it in one pass? Names that lie, clever tricks, a missing
+9. **Readability**: could a new reader follow it in one pass? Names that lie, clever tricks, a missing
    reason for a non-obvious choice.
-9. **Stale copies**: grep for other places that state the old rule, name, or path the diff invalidates.
-10. **Only if in scope**: secrets and unvalidated input, and any obvious hot-path cost. Say so if you skip.
+10. **Stale copies**: grep for other places that state the old rule, name, or path the diff invalidates.
+11. **Only if in scope**: secrets and unvalidated input, and any obvious hot-path cost. Say so if you skip.
 
 ---
 

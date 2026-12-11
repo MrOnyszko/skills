@@ -125,6 +125,7 @@ Only when the diff touches the territory. Each is a separate agent with the same
 | auth, session, permissions, tokens | can an unauthorised caller reach this? |
 | user input, file paths, URLs, SQL, HTML | is it validated and escaped at the boundary? |
 | data model, migration, stored format | does old data still read? |
+| state machine, status enum, mode flag, nullable-as-mode, counter | who is the one writer, what guards the write, and which test goes red if the guard is removed? |
 | public API, CLI flag, wire format | does a caller break? |
 | threads, queues, retries, timers | what happens on double delivery or interruption? |
 | secrets, keys, env files, logging | does anything sensitive reach a log or a commit? |

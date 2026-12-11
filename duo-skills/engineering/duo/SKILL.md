@@ -196,6 +196,10 @@ A chunk is one unit the human can review, run, and commit in one sitting. Small 
 medium when a whole behaviour has to move at once. Small for its own sake is not a virtue: a chunk too small
 to run is two reviews instead of one.
 
+A chunk that adds or changes state always gets the full plan, even if it touches one file. State means a
+status enum, a boolean that gates a branch, a nullable field used as a mode, a counter, or a timestamp that
+implies a lifecycle.
+
 **Go small** (1 file, minutes, Micro plan) when:
 
 - the change is a fix, a rename, a copy edit, or a config value
