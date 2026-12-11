@@ -6,8 +6,9 @@ Each skill is a folder with a `SKILL.md` file that tells the model how to do one
 ## What is a skill
 
 A skill is a small instruction pack. It has a name, a one line description ("what it does and when to use it"),
-and a body of steps. Pi shows the name and description to the model. The model loads the full file only when the
-task matches, so skills stay cheap until you need them.
+and a body of steps. Pi shows the name and description to the model. Most skills here set
+`disable-model-invocation: true`, so the model cannot load them on its own; call those by name with
+`/skill:<name>`. Skills without the flag load when the task matches, so they stay cheap until you need them.
 
 Think of it like a recipe card taped to the kitchen wall: you only read the card when you're actually cooking that dish.
 
@@ -77,14 +78,19 @@ After installing, restart your Pi sessions so the new skills show up.
 
 ## Use
 
-Ask for the task in plain words. Pi matches your request against the skill descriptions and loads the right one.
-For example:
+Call a skill by name with the slash command, then give it the request:
 
-- "plan this feature before coding" → loads `duo`
-- "build this unattended" → loads `duo-agent`
-- "review this diff" → loads `duo-code-review`
-- "make a prototype of this screen" → loads `duo-prototype`
-- "create a skill for release notes" → loads `create-skill`
+- `/skill:duo plan this feature before coding`
+- `/skill:duo-spec write the technical spec for ctx-segment`
+- `/skill:duo-code-review review this diff`
+- `/skill:duo-prototype make a prototype of this screen`
+- `/skill:create-skill create a skill for release notes`
+
+The request can go on the same line or in your next message. A skill with `disable-model-invocation: true`
+does not load from plain words, so the slash command is the reliable way in.
+
+Only `duo-big-plan`, `duo-handoff`, and `create-skill` are model-invokable. The model can load those when the
+task matches their descriptions.
 
 ## Add your own skill
 
