@@ -36,7 +36,9 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 - DO NOT start work before the contract is approved and rehearsed. Both, in that order.
 - DO NOT ask a question mid-run. Decide if the action is reversible, stop if it is not, and write the
   decision down.
-- DO NOT change the contract during the run. If the work needs different scope, stop and write a handoff.
+- DO NOT change the contract's scope during the run. The Map, Decisions, and Plans sections are append-only.
+  `Done when`, `Files`, `Not doing`, and `Verify` are frozen. If the scope must change, stop and write a
+  handoff.
 - DO NOT edit a protected path: the gate script, CI config, or an existing test assertion. Adding a test is
   fine. Weakening one is a stop.
 - DO NOT let a test go green by deleting an assertion, adding `.skip`, catching and swallowing, or mocking
@@ -48,7 +50,11 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 - DO NOT take an irreversible action. Stop and hand off.
 - DO NOT claim done without the command and the real number from the run you just did.
 - DO NOT invent a format. The reference files own the shapes.
-- DO NOT create a file other than `duo/features/<slug>/contract.md` and the code and tests of the chunk.
+- DO NOT create a file other than:
+  - `duo/features/<slug>/contract.md`
+  - the code and tests of the chunk
+  - the handoff file when the run stops or ends
+  - `duo/lessons.md` when queuing lessons
 - DO NOT switch to interactive approval. That is duo, not this skill.
 
 ## Boundaries
@@ -67,7 +73,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
 
 1. Resume check: `ls duo/features/` if it exists.
    - IF `contract.md` exists with `Status: approved`, covers this request, and has a recorded `Baseline` →
-     resume at Step 4 on the next unchunked line. Run the handoff's verify command first.
+     resume at Step 4 on the first `[ ]` Map line. Run the contract's `## Verify` command first.
    - IF `contract.md` exists but is a draft or has no baseline → Step 2 to finish it, then Step 3.
    - IF `plan.md` or `spec.md` exists → read it. *Invariants*, *State model*, and *Not doing* are binding.
      IF `spec.md` has `Status: draft` → stop and point to duo-spec. A draft spec is advisory, not binding.
@@ -78,7 +84,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
    - IF on the default branch → make a branch. It is reversible, so make it and record it.
 3. Gate: find the verify command in README, AGENTS.md, CI config, package scripts, or Makefile. Run it once.
    - IF it runs → record the outcome for the baseline.
-   - IF there is none → the first chunk is "build the gate". The run still needs a contract.
+   - IF there is none → stop and offer duo. Do not build a gate unattended.
 4. Checkability: for each behaviour the request implies, ask "what command proves it?".
    - IF the answer is "a person looking at it" → mark that line a human check and say the run stops there.
 5. IF any precondition fails → print the failing check, stop, and offer duo instead.
@@ -95,6 +101,8 @@ This skill does not own these formats. Read the file, follow its shape, never re
    a number.
 4. Present `Not doing`, `Protected paths`, `Budgets`, and the artifact verdict: does this need a spec, a
    design pass, a prototype, or none?
+   IF the verdict is not "none" → stop. Point to the skill that owns it (duo-spec, duo-design-thinking, or
+   duo-prototype) and do not write a contract.
 5. Write `duo/features/<slug>/contract.md` in the shape from `references/contract.md`.
 6. Ask ONE question: "Run this as written?" with your recommendation on the same line.
 7. IF approved → Step 3.
@@ -124,7 +132,8 @@ This skill does not own these formats. Read the file, follow its shape, never re
 Loop this, Step 5, and Step 6 once per Map line.
 
 1. State the chunk in one line: number, name, size. Sizing rules are in `references/chunks.md`.
-2. Read every file the chunk touches to its last line. Search the tree for an existing solution first.
+2. Read the chunk's `contribution/<concern>/` folder in full, if it exists. Then read every file the chunk
+   touches to its last line. Search the tree for an existing solution first.
 3. Write the failing test first, when the chunk changes behaviour. Run it, and quote the red.
    IF the chunk is a rename, a config value, or a tidy with no behaviour → skip the red test and say why in
    the plan. Do not invent a test just to have one.
@@ -150,8 +159,9 @@ Cheapest check first. Stop paying as soon as one fails.
 4. Blind reviewer: spawn a separate agent with fresh context. Give it only the diff, the claimed contract
    lines, and the gate output. It returns PASS, REJECT, or UNCERTAIN, with `path:line`.
 5. Specialists: only when the diff touches their territory. Triggers are in `references/review.md`.
-6. IF a mechanical check fails, or the reviewer rejects → fix one thing at a time in Step 4, re-run the gate,
-   re-review. Two rounds maximum, then stop.
+6. IF a scope or protected-path check fails → stop and write the handoff. Do not retry.
+   IF a gate or test-integrity check fails, or the reviewer rejects → fix one thing at a time in Step 4,
+   re-run the gate, re-review. Two rounds maximum, then stop.
 7. IF the reviewer is UNCERTAIN → stop and write the handoff. A human decides.
 
 → Next: Step 6
@@ -165,7 +175,8 @@ Cheapest check first. Stop paying as soon as one fails.
    verbatim.
 3. Re-run the gate on the now-clean tree. IF the failure set grew → the change depended on uncommitted
    junk. Revert the commit and stop.
-4. Mark the Map line `[x]` in `contract.md`, and add any `Decision` line.
+4. Mark the Map line `[x]` in `contract.md`. IF `map.md` exists, tick the matching line there too. Add any
+   `Decision` line.
 5. Print the Result block from `references/chunks.md`.
 6. IF Map lines remain → Step 4. ELSE → Step 7.
 

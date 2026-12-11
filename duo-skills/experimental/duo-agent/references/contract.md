@@ -3,8 +3,8 @@
 The contract is the run's definition of done. It is the only thing the reviewer and the audit compare the
 code against, so it has to exist before any code does, and it has to be checkable.
 
-`duo/` is scratch, so this file can be deleted. The durable record of what the run promised is in the commit
-messages (`audit.md`).
+`duo/` is the default output root. It may be scratch or tracked. Never delete the contract without asking.
+The durable record of what the run promised is in the commit messages (`audit.md`).
 
 ## File shape
 
@@ -13,7 +13,7 @@ messages (`audit.md`).
 ```markdown
 # Contract: <slug>
 
-Status: approved <YYYY-MM-DD> · branch: <name> · level: commit unattended, human audits at end
+Status: draft | approved <YYYY-MM-DD> · branch: <name> · level: commit unattended, human audits at end
 
 ## Verify
 
@@ -63,6 +63,10 @@ Run on `<sha>` before any change:
 ## Decisions
 
 - <YYYY-MM-DD> · chunk N · <what I decided alone> · <why> · reversible: yes
+
+## Plans
+
+<append one Plan block per chunk, in the shape from chunks.md>
 ```
 
 ## Kinds of check

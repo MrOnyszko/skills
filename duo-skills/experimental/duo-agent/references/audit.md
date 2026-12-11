@@ -105,9 +105,9 @@ Stop reasons, each with its own line in the audit:
 - a budget tripped (attempts, rounds, files)
 - an irreversible action was needed
 - a protected path had to change
-- the reviewer stayed UNCERTAIN for two rounds
+- the reviewer was UNCERTAIN on the first verdict
 - the contract needed to change
-- the gate could not be built
+- the gate was missing or could not run
 
 Write the handoff in duo-handoff's shape. It needs: what is done, what is next, the verify command, the open
 options and the ones rejected, and the reviewer's findings quoted. Do not paste code.

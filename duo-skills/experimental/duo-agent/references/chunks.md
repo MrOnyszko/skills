@@ -65,6 +65,7 @@ One sentence, under 20 words. The user-visible outcome of this chunk.
 
 - new: `path`, what goes here
 - edit: `path:123`, what changes there
+- read: `contribution/<concern>/` (<n> files, whole), the unit is the folder, never one file from it
 - read: `path`, what had to be understood to change this safely
 
 **Approach**
@@ -92,7 +93,7 @@ Three lines, same field names. Use the full format the moment a path gets shorte
 ```markdown
 Plan N/M (small), Goal: <one line>.
 
-Files: `path:line`, `path:line`. Reuse: <the pattern, at path:line>.
+Files: `path:line`, `path:line`. Read: `contribution/<concern>/`. Reuse: <the pattern, at path:line>.
 
 Verify: `<command>` → <expected number>.
 ```
