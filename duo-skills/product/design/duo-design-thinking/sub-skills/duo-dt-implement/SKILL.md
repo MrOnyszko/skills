@@ -35,7 +35,8 @@ if they are missing.
 - DO state how each Critical test finding was addressed. A finding nobody answered is a finding nobody fixed.
 - DO NOT skip the decisions log. Rationale is worth as much as the decision.
 - DO NOT close without the human's approval of the handoff.
-- DO NOT write code here. Approved handoff goes to duo-spec, then duo-big-plan, then duo, chunk by chunk.
+- DO NOT write code here. The approved handoff goes to duo-spec. Then pick the exit by size: one session
+  goes straight to duo; many sessions go through duo-big-plan first. Use duo-spec Step 5's rule.
 - DO remember these artefacts are scratch under `.duo/`. Offer the rules to `contribution/` and the
   decisions to a doc the human names, before the folder is deleted.
 
@@ -177,8 +178,9 @@ Every edge case the tests found belongs here, not in a footnote.
    decided, and is anything missing or wrong?"**
 2. IF the human wants changes → fix the artefact that owns them and show it again.
 3. Offer the durable exits, since this folder is scratch:
-   - decisions worth keeping → the doc the human names, one short entry each: the choice, the reason, what
-     was rejected
+   - decisions worth keeping → the doc the human names. Write it only after they name the file, one short
+     entry each: the choice, the reason, what was rejected. This is the only write outside
+     `.duo/design/<slug>/`.
    - rules about how this project is built → `contribution/`, through duo Step 6
    - `Learned` lines from Prototype → lesson candidates for duo Step 6
    Offer them. Never promote them yourself.
@@ -192,4 +194,5 @@ Every edge case the tests found belongs here, not in a footnote.
    chunks. Continue?
    ```
 
-Pipeline position: **sixth, last**. Reads: everything. Feeds: `duo-spec`, `duo-big-plan`, then `duo`.
+Pipeline position: **sixth, last**. Reads: everything. Feeds: `duo-spec`, then `duo` or `duo-big-plan` by
+size.

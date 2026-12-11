@@ -132,14 +132,16 @@ their call and shortlist one.
 
 1. Show the shortlist and the count of ideas generated. Ask the phase question: **"Which of these do we
    build?"** — the human chooses what proceeds.
-2. Ask: "Anything from Define we should revisit?" IF yes → go back and fix the artefact that owns it.
-3. Update `state.md`: `Phase: prototype`, artefacts written, open questions.
-4. Confirm in this shape:
+2. Ask: "Anything from Define we should revisit?" IF yes → go back, fix the artefact that owns it, bump
+   `iteration` in `state.md`, and append `Changed: <date> — <what> — <why>`.
+3. Confirm in this shape:
 
    ```text
    Ideate done. 18 ideas, 3 shortlisted, 6 kept as rejected.
    Shortlist splits across two different needs, which is what I wanted.
    Next: Prototype — design each screen on paper first, then duo-prototype builds the HTML. Continue?
    ```
+
+4. Only after an explicit yes → update `state.md`: `Phase: prototype`, artefacts written, open questions.
 
 Pipeline position: **third**. Reads: `02-*`. Feeds: `duo-dt-prototype`.

@@ -92,7 +92,9 @@ Write `.duo/design/<slug>/04-design.md`:
 
 Empty and error states are not optional. The empty state is usually the screen nobody had thought about.
 
-→ Next: Step 4
+4. Show `04-design.md` and ask: "Is this flow right? OK to build?" Do not build until the human says yes.
+
+→ Next: Step 4 (only after an explicit yes)
 
 ---
 
@@ -123,15 +125,16 @@ Links: <the duo-prototype paths>
 1. Every screen opens, the nav reaches it, and it answers its question. Then ask the phase question: **"Does
    this answer what it was meant to?"**
 2. Ask: "Anything from Ideate or Define we should revisit?" IF yes → go back, bump `iteration`, and record
-   `changed: <what> — <why>`.
+   `Changed: <date> — <what> — <why>`.
 3. Collect the `Learned` lines duo-prototype returns. They are the only durable output of a throwaway file.
-4. Update `state.md`: `Phase: test`, artefacts written, open questions.
-5. Confirm in this shape:
+4. Confirm in this shape:
 
    ```text
    Prototype done. 3 screens in .duo/prototypes/<slug>/, one question each.
    Learned: the empty state is where people got lost.
    Next: Test — that means other people clicking it, not you. Continue?
    ```
+
+5. Only after an explicit yes → update `state.md`: `Phase: test`, artefacts written, open questions.
 
 Pipeline position: **fourth**. Reads: `03-*`. Feeds: `duo-dt-test`. HTML lives with `duo-prototype`.

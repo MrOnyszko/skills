@@ -49,5 +49,5 @@ The folder is `.duo/`, so it is scratch. Three things left before it was deleted
   first-run task chosen over the feature tour.
 - `Learned` lines from the prototype went to duo Step 6 as lesson candidates.
 
-Everything else was deleted with the folder, deliberately, and `06-stories.md` was copied into the first
-duo chunk's plan before that happened.
+Everything else was deleted with the folder, deliberately. `06-stories.md` and `06-handoff.md` went to
+duo-spec, and the build followed duo-spec Step 5's size rule.

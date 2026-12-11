@@ -48,17 +48,24 @@ message came out wrong. Skip both files if they are missing.
   means split into another prototype, or build it for real — not squeeze the wording.
 - DO start the file with `<!-- PROTOTYPE — throwaway, not production code -->`.
 
+## Files
+
+- `.duo/prototypes/_tokens.md`: shared palette, type, and spacing. Create once per project.
+- `.duo/prototypes/<slug>/index.html`: the clickable prototype.
+- `.duo/prototypes/<slug>/_design.md`: the design decisions, 40 lines or fewer.
+
 ---
 
 ## Step 1 — Scope, and the Gate
 
 1. Mode: `create`, `iterate`, or `decide` from the request. Default `create`.
+   IF mode is `decide` → Step 6 now. Do not ask the Step 1 questions.
 2. `<slug>`: a kebab-case name for what is being tried (e.g. `settings-redesign`). Confirm in one line.
 3. Ask in ONE message, skipping anything already answered:
    - **Question** — the one thing this must answer ("can a first-timer find import?")
    - **Screens** — which screens, in what order
    - **Fidelity** — `lo` (grey boxes, real copy) | `mid` (styled, with states) | `hi` (looks shippable)
-   - **Device** — phone (375) | desktop (1280) | both
+   - **Device** — phone (375) | desktop (1440) | both
    - **Flow** — click-through | single static screen
 4. Gate: IF the request names `duo-dt-prototype` or carries its design doc (`04-design.md`) → that phase
    has already scoped the question and the screens, so skip this gate and go to Step 2.
@@ -79,8 +86,9 @@ message came out wrong. Skip both files if they are missing.
 2. IF none exists → write or read `.duo/prototypes/_tokens.md`: one accent plus neutrals, a 1.25 type scale
    (12/15/19/24/30), an 8px spacing scale (4/8/12/16/24/32/48), radii, one shadow. Reuse it in every
    prototype so the family looks related.
-3. IF `.duo/prototypes/<slug>/_design.md` exists → read it and keep to it. Update it when you change a
-   decision; never let it drift from the HTML.
+3. Write or update `.duo/prototypes/<slug>/_design.md` (≤40 lines): the question, the tokens, layout, states,
+   and any decision the HTML alone does not explain. Read it first if it exists. Update it when a decision
+   changes; never let it drift from the HTML.
 4. `lo` fidelity: neutral greys plus one accent, system font, no decoration. Do not spend fidelity on a
    question about flow.
 
@@ -162,6 +170,8 @@ What a visitor understands in 3 seconds.
 - nav reaches it
 - readable at 375px and 1440px
 - console clean
+
+OK to build this screen?
 ```
 
 Then build it. Structure `index.html`: `<style>` with the tokens as `:root` variables → nav → one `<section>`

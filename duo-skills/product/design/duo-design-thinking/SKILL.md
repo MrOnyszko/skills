@@ -61,10 +61,13 @@ folder.
   before writing anything.
 - DO NOT skip "is there anything from earlier phases we should revisit?" — iteration is the default, and a
   change goes back into the artefact it belongs to, not a new note somewhere else.
+- DO bump `iteration` in `state.md` on every loop back to an earlier phase, and append a `Changed: <date> —
+  <what> — <why>` line. A loop back without a bump is a silent rewrite.
 - DO NOT search-free: look for existing solutions in the project, the product, and the market before
   inventing. Reuse over invent, as in duo.
-- DO NOT touch `src/` and DO NOT write outside `.duo/design/<slug>/`. Prototype HTML belongs to
-  duo-prototype; production code belongs to duo.
+- DO NOT touch `src/` and DO NOT write outside `.duo/design/<slug>/`, except for a doc the human names for a
+  decision, and `contribution/` through duo Step 6. Prototype HTML belongs to duo-prototype; production code
+  belongs to duo.
 - DO keep every artefact ≤40 lines — one screen to read. Over budget means split the artefact or the phase is
   done talking.
 - These artefacts are **scratch**: gitignored, expected to be deleted once the feature ships. What is worth
@@ -84,12 +87,12 @@ folder.
 4. IF a phase is named → check its inputs exist. IF they do → read that phase's sub-skill and follow it.
    IF not → say which artefacts are missing and offer: run the missing phase properly, or proceed with the gap
    marked `(assumption)`.
-5. IF `fast` → run Empathize and Define back-to-back from what is already known, tag every unverified line
-   `(assumption)`, and warn in one line: *no real users consulted — these are hypotheses to test.* Prototype
-   and Test cannot be fast-tracked; skip them honestly instead.
+5. IF `fast` → write `00-brief.md` from what is known, then run Empathize and Define back-to-back, tagging
+   every unverified line `(assumption)`. Warn in one line: no real users consulted, these are hypotheses to
+   test. The phase gates still apply: show each result and wait for a yes. Prototype and Test cannot be
+   fast-tracked; mark them `skipped` in `state.md`, never invent results, and never treat a skipped phase as
+   evidence.
 6. ELSE (new) → Step 1.
-7. Also ask once: "have you already done any of this?" — research, sketches, feedback threads, a half-built
-   screen. Fast-track the phases that are genuinely done and record why.
 
 → Next: Step 1 (new) or Step 2 (the loop)
 
@@ -100,8 +103,11 @@ folder.
 1. Confirm `<slug>` in one line, then `mkdir -p .duo/design/<slug>`.
 2. Ask in one message, using `template.md`: the challenge in a sentence · who it is for · the current
    situation · what success looks like · constraints · brand and tone.
-3. Write `00-brief.md` (≤25 lines) and `state.md` (format below).
-4. Confirm the brief before Empathize. A wrong brief wastes all six phases.
+3. Ask once: "Have you already done any of this?" Research, sketches, feedback threads, a half-built
+   screen. Put the real answers in the template's *Already done* section, so those phases fast-track instead
+   of re-derive.
+4. Write `00-brief.md` (≤25 lines) and `state.md` (format below).
+5. Confirm the brief before Empathize. A wrong brief wastes all six phases.
 
 → Next: Step 2, the loop, starting at Empathize
 
@@ -113,11 +119,9 @@ folder.
 2. Read that phase's sub-skill and follow its steps. Do the thinking **in the conversation first** — show the
    reasoning, do not silently produce a file.
 3. The sub-skill writes its artefacts in the exact formats it gives.
-4. **Gate:** the sub-skill asks its phase question. Only move on after an explicit yes.
-5. Ask: "Anything from earlier phases we should revisit?" IF yes → go back, bump `iteration` in `state.md`,
-   update the artefact that owns the change, and append one line: `changed: <what> — <why>`.
-6. Update `state.md`: phase, iteration, artefacts written, open questions. Then name the next phase in one
-   line and ask to continue.
+4. The sub-skill owns the gate: its phase question, its revisit question, and its continue question. Only
+   move on after an explicit yes. Do not repeat those questions here.
+5. After the sub-skill's `state.md` update → name the next phase in one line.
 
 → Next: the following phase in Step 2, or Step 3 for status
 
@@ -134,9 +138,13 @@ Updated: <date>
 Brief: <one line>
 Success: <one line>
 Written: <artefacts that exist, one per line>
+Skipped: <phases skipped on purpose, or "none">
 Open questions: <what is still unknown>
 Changed: <date> — <what> — <why>
+Changed: <date> — <what> — <why>
 ```
+
+`Changed` is append-only: one line per loop back, newest first.
 
 ---
 
@@ -170,8 +178,8 @@ Prototype and Implement both check against this. It lives here so both phases re
 - The problem is really "which product, for whom" and it is still open → this skill is the right place; start
   at Empathize.
 - A screen to see and click → duo-prototype builds the HTML; `duo-dt-prototype` decides what it must prove.
-- Approved handoff → duo-spec `create` for the technical spec, then duo-big-plan `create` for the approach
-  and milestones, then duo chunk by chunk. A feature that fits one session skips both.
+- Approved handoff → duo-spec `create` for the technical spec. Then use duo-spec Step 5's size rule: one
+  session goes straight to duo; many sessions go through duo-big-plan first.
 - Stopping mid-pipeline → duo-handoff. `state.md` keeps the place, the handoff keeps the reasoning.
 - Decisions and `Learned` lines → duo Step 6. Rules go to `contribution/`, decisions to the doc the human
   names. Offer them; never promote them yourself.

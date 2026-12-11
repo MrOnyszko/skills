@@ -127,13 +127,14 @@ offline?", "what if a child set it up?"), not by rewording what you already have
    problem?"**
 2. IF the human rejects the statement → rewrite it from their words, then ask again. Do not move on.
 3. Ask: "Anything from Empathize we should revisit?" IF yes → go back, fix the artefact that owns the change,
-   bump `iteration` in `state.md`, and append `changed: <what> — <why>`.
-4. Update `state.md`: `Phase: ideate`, artefacts written, open questions.
-5. Confirm in this shape:
+   bump `iteration` in `state.md`, and append `Changed: <date> — <what> — <why>`.
+4. Confirm in this shape:
 
    ```text
    Define done. Two Critical needs, one problem statement, seven HMW questions across three tiers.
    Next: Ideate — diverge on options, then shortlist two or three to prototype. Continue?
    ```
+
+5. Only after an explicit yes → update `state.md`: `Phase: ideate`, artefacts written, open questions.
 
 Pipeline position: **second**. Reads: `01-*`. Feeds: `duo-dt-ideate`.

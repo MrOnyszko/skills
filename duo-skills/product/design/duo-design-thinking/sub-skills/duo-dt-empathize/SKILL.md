@@ -161,14 +161,16 @@ emerge → ask "is there a deeper need behind what we discussed?" before accepti
 1. Show the empathy map and the insights. Ask the phase question: **"Did I get this right — what did I
    mishear?"**
 2. IF the human identifies a gap → return to Step 2, explore it, and update the artefact that owns it.
-3. Ask: "Anything from the brief we should revisit?" IF yes → fix `00-brief.md` and say so.
-4. Update `state.md`: `Phase: define`, artefacts written, open questions.
-5. Confirm in this shape:
+3. Ask: "Anything from the brief we should revisit?" IF yes → fix `00-brief.md`, bump `iteration` in
+   `state.md`, and append `Changed: <date> — <what> — <why>`.
+4. Confirm in this shape:
 
    ```text
    Empathize done. Three artefacts in .duo/design/<slug>/, 4 insights with evidence attached.
    One gap left: nobody described what happens after the failure.
    Next: Define — it turns these into ranked needs and one problem statement. Continue?
    ```
+
+5. Only after an explicit yes → update `state.md`: `Phase: define`, artefacts written, open questions.
 
 Pipeline position: **first**. Reads: `00-brief.md`. Feeds: `duo-dt-define`.

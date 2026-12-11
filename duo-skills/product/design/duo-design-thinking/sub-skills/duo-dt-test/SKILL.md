@@ -41,7 +41,9 @@ when a message came out wrong. Skip both files if they are missing.
 1. `<slug>`: named in the request. ELSE IF exactly one `.duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
 2. Read `02-problem.md`, `02-needs.md`, `04-design.md`, `04-readme.md`, and open the prototype files.
-3. IF there is no prototype → STOP. Name what is missing and offer to run `duo-dt-prototype` first.
+3. IF there is no prototype → STOP. Name what is missing and offer to run `duo-dt-prototype` first. IF
+   `state.md` marks Prototype `skipped` → say it was skipped on purpose, and offer to build it or record the
+   gap.
 4. Note what each screen was meant to prove. Those are the things this phase must check.
 
 → Next: Step 2
@@ -84,12 +86,16 @@ walkthrough with every finding tagged `(assumption)`. Ask once, do not soften it
 
 ---
 
-## Step 3 — Run it in silence
+## Step 3 — Give the human a test script
 
-1. Give the task. Then say nothing. No hints, no explanations, no reassurance.
-2. Note where they looked, where they hesitated, and their exact words.
-3. Let one person finish a task before asking anything. Your interruption becomes their answer.
-4. Record per prototype as it happens, not from memory afterwards.
+1. Write the test script in one short block the human can read from:
+   - the opening line, so every session starts the same way
+   - the task, in plain words
+   - the reply to a request for help: "I can't answer that. Do what you would do."
+   - what to note: where they looked, where they hesitated, their exact words
+   - when to stop: after one task, before asking the questions
+2. Ask the human to run the script with 2 to 4 participants and bring back the notes.
+3. Do not run the session yourself. In Step 4, turn the human's notes into `05-results.md`.
 
 → Next: Step 4
 
@@ -97,7 +103,7 @@ walkthrough with every finding tagged `(assumption)`. Ask once, do not soften it
 
 ## Step 4 — Write the results
 
-Write `.duo/design/<slug>/05-results.md`:
+Write `.duo/design/<slug>/05-results.md` from the notes the human brought back:
 
 ```markdown
 # Test results — <slug>
