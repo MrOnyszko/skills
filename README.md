@@ -20,19 +20,24 @@ Think of it like a recipe card taped to the kitchen wall: you only read the card
 
 ### Inside `duo-skills/`
 
-| Skill | What it does |
-|---|---|
-| `duo` | The main workflow: plan first, then build in small human reviewed chunks. |
-| `duo-agent` | Builds a feature unattended: contract first, mechanical gate, reviewer agents, end audit. |
-| `duo-big-plan` | Holds the plan and map for a large feature across many sessions. |
-| `duo-spec` | Writes the technical spec: behaviour, data, state model, interfaces, errors, invariants, tests, slices. |
-| `duo-code-review` | Reviews code in small passes, with a verdict and ranked findings. |
-| `duo-design-thinking` | Runs a product problem through six gated design phases. |
-| `duo-prototype` | Builds throwaway HTML prototypes, one question and one screen at a time. |
-| `duo-handoff` | Saves session state so the next session picks up where you stopped. |
-| `duo-marketing` | Runs a marketing pipeline through five specialist sub-skills. |
-| `duo-show-me` | Explains something by showing it, not by describing it. |
-| `duo-gen-contribution` | Turns a change into a clean contribution write-up. |
+Skills are grouped by the kind of work they do.
+
+| Group | Skill | What it does |
+|---|---|---|
+| design | `duo-design-thinking` | Runs a product problem through six gated design phases. |
+| design | `duo-prototype` | Builds throwaway HTML prototypes, one question and one screen at a time. |
+| marketing | `duo-marketing` | Runs a marketing pipeline through five specialist sub-skills. |
+| engineering | `duo-spec` | Writes the technical spec: behaviour, data, state model, interfaces, errors, invariants, tests, slices. |
+| engineering | `duo-big-plan` | Holds the plan and map for a large feature across many sessions. |
+| engineering | `duo` | The main workflow: plan first, then build in small human reviewed chunks. |
+| engineering | `duo-handoff` | Saves session state so the next session picks up where you stopped. |
+| engineering | `duo-code-review` | Reviews code in small passes, with a verdict and ranked findings. |
+| engineering | `duo-gen-contribution` | Turns a change into a clean contribution write-up. |
+| engineering | `duo-show-me` | Explains something by showing it, not by describing it. |
+| experimental | `duo-agent` | Builds a feature unattended: contract first, mechanical gate, reviewer agents, end audit. |
+
+The folders are `product/design/`, `product/marketing/`, `engineering/`, and `experimental/`. Design and
+marketing keep their phase skills in a `sub-skills/` folder inside each orchestrator.
 
 `duo-skills/references/` holds shared notes on tone, plain language, and user story shape. `duo-spec` keeps
 its own `references/state-and-invariants.md` for state model and invariant design.
