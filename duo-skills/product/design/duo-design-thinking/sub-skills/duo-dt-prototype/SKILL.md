@@ -149,4 +149,5 @@ Technology: <HTML, React, Figma, paper, etc.>
 
 5. Only after an explicit yes → update `state.md`: `Phase: test`, artefacts written, open questions.
 
-Pipeline position: **fourth**. Reads: `03-*`. Feeds: `duo-dt-test`. The prototype lives in `04-prototype/`.
+Pipeline position: **fourth**. Reads: `00-brief.md`, `02-needs.md`, `03-*`. Feeds: `duo-dt-test`. The
+prototype lives in `04-prototype/`.

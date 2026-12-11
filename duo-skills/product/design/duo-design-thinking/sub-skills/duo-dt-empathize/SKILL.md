@@ -34,8 +34,8 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 - DO NOT invent user needs. Everything comes from what the human tells you, or it is marked `(assumption)`.
 - DO NOT write an interpretation as a fact. Tag `(obs)` for what was seen, `(infer)` for what you concluded.
-- DO NOT move to synthesis until all six empathy dimensions have entries. An empty one means you did not ask
-  enough, not that it is empty.
+- DO NOT move to synthesis until all six empathy dimensions have entries: Says, Does, Thinks, Feels, Pains,
+  Gains. An empty one means you did not ask enough, not that it is empty.
 - DO NOT lead the witness. Ask what they did last time, not whether they liked the feature.
 - DO NOT paraphrase a quote silently. Words you paraphrase are words you changed.
 
@@ -45,7 +45,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask for the name. Confirm it in one line.
-2. IF `duo/design/<slug>/` does not exist → say so and offer to run `duo-design-thinking` Step 0 for the
+2. IF `duo/design/<slug>/` does not exist → say so and offer to run `duo-design-thinking` Step 1 for the
    brief, or continue with the brief marked `(assumption)`.
 3. Read `duo/design/<slug>/00-brief.md` and `state.md`.
 4. IF `01-research.md` already exists → this is an iteration. Say what is already captured and what is still

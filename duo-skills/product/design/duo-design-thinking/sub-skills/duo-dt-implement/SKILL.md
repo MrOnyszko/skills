@@ -41,6 +41,8 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 - DO NOT close without the human's approval of the handoff.
 - DO NOT write code here. The approved handoff leaves this method for the build pipeline. That pipeline
   owns its own path. Do not embed its rules here.
+- DO keep `06-stories.md` and `06-handoff.md` under 100 lines each. Phase 6 is exempt from the phase 1 to 5
+  cap.
 - DO remember these artefacts may be scratch if `duo/` is gitignored. Never delete them without an explicit
   yes. Offer the rules to `contribution/` and the decisions to a doc the human names, before the folder is
   deleted.
@@ -151,13 +153,15 @@ serves.
    - rules about how this project is built → `contribution/`, through the build pipeline's lesson step
    - `Learned` lines from Prototype → lesson candidates for the build pipeline's lesson step
    Offer them. Never promote them yourself.
-4. Update `state.md`: `Phase: implement`, `Iteration` unchanged, artefacts written, open questions.
-5. Confirm in this shape:
+4. Confirm in this shape:
 
    ```text
    Implement done. Stories and handoff in duo/design/<slug>/, 9 stories with acceptance criteria.
    Three decisions are only in this transcript — name a file for any of them and I will write it.
    Next: the build pipeline. It owns the technical spec and the path after that. Continue?
    ```
+
+5. Only after an explicit yes → update `state.md`: `Phase: done`, `Iteration` unchanged, artefacts written,
+   open questions.
 
 Pipeline position: **sixth, last**. Reads: everything. Feeds: the build pipeline, which decides its own path.

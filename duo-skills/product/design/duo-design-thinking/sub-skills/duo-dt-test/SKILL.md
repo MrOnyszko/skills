@@ -44,12 +44,13 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
-2. Read `02-problem.md`, `02-needs.md`, `04-design.md`, `04-readme.md`, and open the files in
+2. Re-read `00-brief.md`, `state.md`, and the artefacts this phase builds on.
+3. Read `02-problem.md`, `02-needs.md`, `04-design.md`, `04-readme.md`, and open the files in
    `04-prototype/`.
-3. IF `04-prototype/` is missing → STOP. Name what is missing and offer to run `duo-dt-prototype` first. IF
+4. IF `04-prototype/` is missing → STOP. Name what is missing and offer to run `duo-dt-prototype` first. IF
    `state.md` marks Prototype `skipped` → say it was skipped on purpose, and offer to build it or record the
    gap.
-4. Note what each screen was meant to prove. Those are the things this phase must check.
+5. Note what each screen was meant to prove. Those are the things this phase must check.
 
 → Next: Step 2
 
@@ -167,4 +168,5 @@ A clean sheet is usually a sign the tasks were too easy.
    Loop back?
    ```
 
-Pipeline position: **fifth**. Reads: `04-*`. Feeds: `duo-dt-implement`, or a loop back to Prototype/Define.
+Pipeline position: **fifth**. Reads: `02-problem.md`, `02-needs.md`, `04-*`. Feeds: `duo-dt-implement`, or a
+loop back to Prototype/Define.

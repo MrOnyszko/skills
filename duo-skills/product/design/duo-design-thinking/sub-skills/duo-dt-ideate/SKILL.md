@@ -44,8 +44,9 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
-2. Read `02-problem.md`, `02-needs.md`, `02-hmw.md`.
-3. IF they are missing → STOP. Name the missing files and offer to run `duo-dt-define` first.
+2. Re-read `00-brief.md`, `state.md`, and the artefacts this phase builds on.
+3. Read `02-problem.md`, `02-needs.md`, `02-hmw.md`.
+4. IF they are missing → STOP. Name the missing files and offer to run `duo-dt-define` first.
 
 → Next: Step 2
 

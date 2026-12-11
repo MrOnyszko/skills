@@ -29,7 +29,7 @@ Reviewer: <name, or "not walked yet">
 - **B2** …
 - **B3** Given <legal state> · When <illegal event> · Then rejected with <named error>, state unchanged
 
-(cite the story it came from when one exists: `← 06-stories.md S3`. Every B line starts from a state named
+(cite the story it came from when one exists: `← 06-stories.md US1`. Every B line starts from a state named
 in *State model*, or the feature is stateless.)
 
 ## Data

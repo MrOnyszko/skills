@@ -27,8 +27,8 @@ Changed: 2026-03-11 — added a skip path to the tour — 2 of 3 testers could n
 | Empathize | `01-insights.md` | They need to do something real in the first minute — tension: the tour is where the account gets configured |
 | Define | `02-problem.md` | A new user is trying to reach their first real entry but the tour stands in the way |
 | Define | `02-needs.md` | 2 Critical, 3 Important, 1 Nice-to-have |
-| Ideate | `03-dump.md` | 18 ideas; 4 kept as rejected |
-| Ideate | `03-shortlist.md` | Progressive first task · skip-to-task with a later tour · import from email |
+| Ideate | `03-dump.md` | 18 ideas |
+| Ideate | `03-shortlist.md` | 3 shortlisted; 4 rejected. Progressive first task · skip-to-task with a later tour · import from email |
 | Prototype | `04-design.md` | 3 screens, exact tokens, real copy, empty and error states |
 | Test | `05-results.md` | n=3, 2 Critical, both about the empty state |
 | Implement | `06-stories.md` | 9 stories with acceptance criteria, 1 data-model story |

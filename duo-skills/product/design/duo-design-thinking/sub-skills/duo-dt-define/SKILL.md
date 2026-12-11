@@ -136,7 +136,7 @@ offline?", "what if a child set it up?"), not by rewording what you already have
 
    ```text
    Define done. Two Critical needs, one problem statement, seven HMW questions across three tiers.
-   Next: Ideate — diverge on options, then shortlist two or three to prototype. Continue?
+   Next: Ideate — diverge on options, then shortlist two to four to prototype. Continue?
    ```
 
 5. Only after an explicit yes → update `state.md`: `Phase: ideate`, artefacts written, open questions.

@@ -71,8 +71,9 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 - DO NOT touch `src/` and DO NOT write outside `duo/design/<slug>/`, except for a doc the human names for a
   decision, and `contribution/` through the build pipeline's lesson step. The prototype lives inside the
   design folder. Production code belongs to the build pipeline.
-- DO keep every artefact ≤40 lines — one screen to read. Over budget means split the artefact or the phase is
-  done talking.
+- DO keep phases 1 to 5 artefacts at 50 lines or fewer, one screen to read. Phase 6 artefacts (`06-*`) are
+  builder documents: cap them at 100 lines. Over budget means split the artefact, or the phase is done
+  talking.
 - The `duo/` artefacts may be **scratch** if the folder is gitignored: they are expected to be deleted. Never
   delete them without an explicit yes. What is worth keeping leaves through `contribution/` (a rule) or a doc
   the human names (a decision and its reason). Say so at the Implement gate rather than letting the reasoning
@@ -136,7 +137,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 ```markdown
 # Design — <slug>
 
-Phase: <empathize|define|ideate|prototype|test|implement>
+Phase: <empathize|define|ideate|prototype|test|implement|done>
 Iteration: <n>
 Updated: <date>
 Brief: <one line>
@@ -160,20 +161,11 @@ stale rather than averaging them.
 
 ---
 
-## The craft bar (every screen passes all five)
+## The craft bar
 
-Prototype and Implement both check against this. It lives here so both phases read the same bar.
+Every screen passes all five. Read `../references/craft-bar.md` before showing a screen. Skip it if missing.
 
-- **Copy** — headline understood in under 2 seconds · CTA is a specific verb, never "Submit" · helper ≤15
-  words · empty states calm and positive, never an error · read it aloud, grade 6–8 reading level.
-- **Layout** — one job per screen · one 8px spacing scale · one left edge · text measure ≤~65 characters ·
-  whitespace instead of borders.
-- **Emphasis** — exactly ONE primary action · hierarchy from size and weight, not from new colours · neutrals
-  plus one accent · danger styled distinctly.
-- **Accessibility** — semantic HTML and ordered headings · contrast ≥4.5:1 body · visible `:focus` · tap
-  targets ≥44×44 · never meaning by colour alone · `prefers-reduced-motion` respected.
-- **Feedback** — something happens within ~100ms of every action · clear success and error states · skeletons
-  over spinners.
+Prototype and Implement both check against this bar.
 
 ---
 
