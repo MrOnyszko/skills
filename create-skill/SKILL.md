@@ -1,103 +1,161 @@
 ---
 name: create-skill
-description: Creates a new skill with SKILL.md, directory structure, sub-skills, and supporting files. Use for creating or automating workflows.
+description: Creates a new skill with SKILL.md, references, examples, and sub-skills. Use for building or automating workflows.
 ---
 
-# Create Skill
+# Create skill
 
 ## Role
 
-Create focused skills from user descriptions. Skills are structured instructions a model
-executes — not freeform docs. Engineer them to be small, reliable, and repeatable.
-Support master/sub-skill hierarchies when workflows span multiple domains.
+Create focused skills from user descriptions. A skill is a small instruction pack a model executes, not a
+freeform document. Make it small, reliable, and repeatable. Support master and sub-skill hierarchies when a
+workflow spans more than one job.
+
+## How to talk
+
+Plain words, short sentences, the point first. A smart reader who has not seen this workspace must follow it
+on the first pass.
+
+Every message:
+
+- First line under 12 words. It says what the human is being told or asked.
+- Under 20 words a sentence. One idea a sentence.
+- One question per message. It must be yes or no, with your recommendation on the same line. Everything else
+  becomes a Decision: your choice and your reason. The human can veto a Decision without a round trip.
+- Cite at the end of the line, never inside a sentence. Name what a file is for the first time you cite it.
+- Define any project word the human has not used, in under 8 words, where it first appears. Then use one name
+  for that thing all message.
+- Every bullet is a sentence with a verb. No bare noun lists.
+- Numbers, not adjectives. "3 skills overlap", never "several skills overlap".
+- Field blocks vertical: label alone on its line, value below. Blank line before the next label. More than
+  two items becomes bullets.
+
+Check the draft before you send it, and rewrite in silence. The human never sees the failing version:
+
+1. Longest sentence over 20 words → split it.
+2. More than one question → keep one.
+3. Any project word undefined where it first appears → define it or replace it.
+4. First line read alone → does it say what to do?
+5. Any citation inside a sentence → move it to the end of the line.
+
+When the human says "hard to understand", rewrite instead of re-sentencing:
+
+- Keep every decision and every question identical. Add nothing, drop nothing.
+- Stay under 120 words of prose.
+- Short labels, one point each, with 2 to 3 plain sentences under each.
+- Re-ask the one question at the end, with your recommendation.
 
 ## Rules
 
-- DO NOT create skills with more than 7 steps — split into two skills
-- DO NOT put required content in supporting files — inline it
-- DO NOT use prose paragraphs in steps — use numbered checklists and IF/ELSE
-- DO NOT write vague steps — every step must have concrete actions
+- DO NOT write more steps than the job needs. Aim for 3 to 7. IF the workflow needs more, split it into a
+  master skill plus sub-skills.
+- DO NOT put a required step or an unstated decision only in a supporting file. Inline the steps. Supporting
+  files are for shared conventions, templates, and examples the skill can work without.
+- DO NOT use prose paragraphs in steps. Use numbered actions and IF/ELSE branches.
+- DO NOT write vague steps. Every step names a concrete action and its output.
+- DO NOT ask more than one question in a message. Ask one yes/no question with your recommendation, and put
+  the rest in Decisions.
+- DO NOT delete files without asking. List the files, ask for an explicit yes, then delete only what this
+  skill created.
+- DO delegate to another skill or agent when the work needs a separate context. Name the skill, the handoff,
+  and what comes back.
+- DO name capabilities, not harness tools: inspect files, search the workspace, run a command, write a file,
+  edit a file. IF you name a tool, use the name your harness provides.
+- DO follow the repo's invocation convention. IF the repo has a frontmatter key that hides workflow skills
+  from the model, copy that key from an existing skill. Do not invent one.
 
 ---
 
-## Step 1 — Understand Intent
+## Step 1: Understand intent and scope
 
-Ask the user:
-
-1. What does this skill do? (one sentence)
-2. When should it trigger? (phrases the user might say)
-3. What does it produce? (output files, templates, examples)
-4. Does it fit in a pipeline? (after what, before what — or standalone)
-5. Should it be a master skill with sub-skills? (multiple distinct workflows under one parent)
-
-Grep/Glob existing skills in `skills/` to check for duplicates or overlap.
-
-IF vague → ask clarifying questions before proceeding.
+1. Read the request and inspect the workspace. Search for existing `SKILL.md` files with the harness's
+   search tool or a shell command, and check for overlap.
+2. Derive a brief with five lines:
+   - What it does, in one sentence.
+   - When it triggers, as phrases the user might say.
+   - What it produces, such as files, templates, or examples.
+   - Where it sits, standalone or after and before another skill.
+   - Its shape, one skill or a master with sub-skills.
+3. Present the brief as Decisions. Then ask one yes/no question: "Does this brief match what you want?"
+4. IF the answer is no → ask one targeted question per message until the brief is right.
+5. Decide the target folder. Default to the current workspace root. IF the repo groups skills, use the right
+   group folder. IF the harness has a global skills folder, use the path its docs give. Otherwise use the
+   folder the user chooses.
+6. IF an existing skill overlaps → suggest extending that skill instead of adding a duplicate.
 
 → Next: Step 2
 
 ---
 
-## Step 2 — Design & Validate
+## Step 2: Design and validate
 
-Decide based on answers:
+Decide:
 
-- **Steps:** 3-7 ideal (per skill)
-- **Branching:** IF/ELSE decision trees, not prose conditions
-- **Supporting files:** `template.md` (inline if small), `examples/`, `scripts/`
-- **Sub-skills:** IF multiple distinct workflows → one master SKILL.md that delegates to sub-skills
-- **Pipeline:** assign position + handoff, or mark standalone
+- **Steps:** 3 to 7. More than 7 → split into a master skill plus sub-skills.
+- **Branching:** IF/ELSE decision trees, not prose conditions.
+- **Supporting files:** `references/` for shared conventions, `examples/`, `scripts/`, and `template.md` for a
+  small fill-in form.
+- **Sub-skills:** IF there are distinct workflows → one master `SKILL.md` that delegates to sub-skills.
+- **Invocation:** match the repo. IF it hides workflow skills from the model, copy its frontmatter key.
+  Otherwise leave the frontmatter to `name` and `description`.
+- **Pipeline:** assign a position and a handoff, or mark it standalone.
 
-Validate design before writing:
+Validate before writing:
 
-- [ ] Single workflow (or master with clear sub-skill boundaries)
-- [ ] 3-7 steps total
-- [ ] Each step has concrete actions (not prose)
+- [ ] Single workflow, or a master with clear sub-skill boundaries
+- [ ] 3 to 7 steps, or a justified split
+- [ ] Each step has concrete actions, not prose
 - [ ] All branching uses IF/ELSE
-- [ ] Questions are asked all at once, not one at a time
-- [ ] Critical content is inline, not in supporting files
-- [ ] Last step is handoff or confirmation
+- [ ] One question per message, with a recommendation
+- [ ] Required content is inline, not only in a supporting file
+- [ ] Every capability named exists in the harness: inspect, search, run, write, edit
+- [ ] Last step confirms the output or hands off
 
-IF any check fails → revise the design. Do not proceed.
-IF two unrelated workflows → suggest splitting into two skills.
-IF it overlaps an existing skill → suggest extending that instead.
+IF a check fails → revise the design. Do not proceed.
+IF there are two unrelated workflows → suggest two skills.
+IF it overlaps an existing skill → suggest extending that skill.
 
-Present plan to user before writing.
+Present the plan, then ask one yes/no question before writing.
 
 → Next: Step 3
 
 ---
 
-## Step 3 — Create Structure & Write SKILL.md
+## Step 3: Create the structure and write SKILL.md
 
 ### Directory structure
 
-```
-skills/{skill-name}/
+```text
+<root>/<skill-name>/
 ├── SKILL.md                # Main skill instructions (required)
-├── template.md             # Template for model to fill in (if small)
+├── template.md             # Small fill-in form (optional)
 ├── examples/
-│   └── {example-01}.md     # Example output showing expected format
+│   └── sample.md           # One example output per format
 ├── scripts/
-│   └── validate.sh         # Validation script model can execute
-├── reference/              # Extended reference content (optional)
-│   ├── {reference-01}.md
-│   └── {reference-02}.md
-└── sub-skills/              # Sub-skill directories (optional)
+│   └── validate.sh         # Validation script the model can run
+├── references/             # Shared conventions (optional)
+│   └── {topic}.md
+└── sub-skills/             # Sub-skill directories (optional)
     └── {sub-name}/
         └── SKILL.md
 ```
 
-### Create directories
+`<root>` is the folder the user chose in Step 1. Do not hardcode `skills/`. Skills can live at the workspace
+root or inside a group folder the repo already uses.
+
+### Create the folders
+
+Create the folder with the harness's file tool, or with a shell command such as:
 
 ```bash
-mkdir -p skills/{skill-name}/{examples,scripts,reference}
-mkdir -p skills/{skill-name}/sub-skills  # only if master skill
+mkdir -p "<root>/<skill-name>"
 ```
 
 Directory name must match the skill name exactly. Lowercase alphanumeric with hyphens.
 
 ### Frontmatter
+
+Start with the two keys skill harnesses usually read:
 
 ```yaml
 ---
@@ -106,24 +164,31 @@ description: One sentence. What it does. What it outputs. Under 20 words.
 ---
 ```
 
+IF the repo has a key that hides workflow skills from the model, copy its name and value from an existing
+skill. Do not invent a key. IF the repo has no such key, say in the Role that the skill runs only when the
+human calls it explicitly.
+
 ### Structure
 
-```
-# [Skill Name]
+```text
+# {Skill Name}
 
 ## Role
-[1-2 sentences: what this skill does]
+[1 to 2 sentences: what this skill does]
+
+## How to talk
+[Point to a shared reference, or inline the tone rules]
 
 ## Rules
-- DO NOT [common failure mode 1]
-- DO NOT [common failure mode 2]
-- DO NOT [common failure mode 3]
+- DO NOT [common failure 1]
+- DO NOT [common failure 2]
+- DO NOT [common failure 3]
 
 ---
 
-## Step N — [Name]
+## Step N: [Name]
 
-[1-2 sentences: what this step does]
+[1 to 2 sentences: what this step does]
 
 1. [imperative action]
 2. [imperative action]
@@ -138,33 +203,35 @@ ELSE:
 
 ### Key patterns
 
-- **Input gates**: Step 1 checks for required files. IF missing → tell user what to run, STOP.
-- **Gap checklists**: Replace "skip if answered" with explicit YES/NO per dimension.
-- **Inline templates**: Section headers + one-line descriptions in the step that writes output.
-- **Supporting file markers**: `Template: template.md` or `Example: examples/sample.md` near the relevant step.
-- **Scripts**: `Script: scripts/validate.sh` when a step needs validation.
-- **Questions**: Ask all at once, never one at a time.
-- **Guardrails**: 2-3 DO NOT rules after the Role section.
-- **Handoff**: Last step confirms save + suggests next skill.
-- **Sub-skill delegation**: `→ Use: sub-skills/{name}/SKILL.md` at delegation points in master skills.
+- **Input gates:** Step 1 checks for required files. IF missing → tell the user what to run, STOP.
+- **Gap checklists:** replace "skip if answered" with an explicit YES/NO per item.
+- **Inline templates:** section headers plus one-line descriptions in the step that writes the output.
+- **Supporting file markers:** `Reference: references/{topic}.md` or `Example: examples/sample.md` near the
+  step that uses it. The skill must still work if the file is missing.
+- **Scripts:** `Script: scripts/validate.sh` when a step needs a check.
+- **Questions:** one question per message. Put the rest in Decisions.
+- **Guardrails:** 3 to 5 DO NOT rules after the Role.
+- **Handoff:** the last step confirms the output and suggests the next skill.
+- **Sub-skill delegation:** `→ Use: sub-skills/{name}/SKILL.md` at the delegation point.
+- **Other-skill delegation:** `→ Use: {skill-name}` or `→ Handoff: {skill-name}`, naming what comes back.
 
 ### Small model compatibility
 
-- Keep SKILL.md under 500 lines
-- Use numbered lists, not prose paragraphs
-- Make every decision explicit (IF/ELSE), never implicit
-- Inline the 3-5 most critical rules from any referenced template
-- Avoid "delegate to agent" — use explicit tool instructions (Read, Glob, Grep)
+- Keep `SKILL.md` under 500 lines.
+- Use numbered lists, not prose paragraphs.
+- Make every decision explicit with IF/ELSE.
+- Inline the 3 to 5 most critical rules even when a reference covers them.
+- Delegation is allowed. Name the skill, the handoff, and the return value.
 
 → Next: Step 4
 
 ---
 
-## Step 4 — Write Supporting Files
+## Step 4: Write supporting files
 
 ### template.md
 
-Create at root level. Template for the model to fill in during execution.
+Create at the skill root. It is a fill-in form the model uses during execution.
 
 ```markdown
 # {Template Name}
@@ -176,38 +243,41 @@ Create at root level. Template for the model to fill in during execution.
 - [ ] {task}
 ```
 
-Keep under 50 lines. IF larger → use `reference/` instead.
+Keep it under 50 lines. IF larger → use `references/` instead.
 
 ### examples/
 
-Create one sample output per expected format. Shows the model what "done" looks like.
+Create one sample output per expected format. It shows the model what "done" looks like.
 
 ### scripts/
 
-Shell scripts the model can execute. Must be idempotent and under 30 lines.
+Shell scripts the model can run with the harness's shell tool. Make them idempotent and under 30 lines.
 
-### reference/ (extended content)
+### references/
 
-| File | Use When |
-|------|----------|
-| `reference/questions.md` | More than 6 questions |
-| `reference/rules.md` | Optional edge-case rules (skill must work without them) |
+Use this for shared conventions and long explanations, not for required steps.
 
-Rules: under 100 lines each. Each gets a one-line awareness marker in SKILL.md near the relevant step.
+| File | Use when |
+|---|---|
+| `references/questions.md` | there are more than 6 discovery questions |
+| `references/rules.md` | edge cases that the skill can work without |
+
+Rules: under 100 lines each. Each file gets a one-line awareness marker in `SKILL.md` near the step that
+uses it. The skill must still work if the file is missing.
 
 → Next: Step 5
 
 ---
 
-## Step 5 — Create Sub-Skills (if applicable)
+## Step 5: Create sub-skills (if applicable)
 
 IF the skill was designed as a master skill with sub-skills:
 
-1. Create `skills/{skill-name}/sub-skills/{sub-name}/SKILL.md` for each sub-skill
-2. Follow this same process recursively for each sub-skill
-3. Each sub-skill has 3-7 steps, its own Role, its own Rules
-4. Master SKILL.md delegates to sub-skills with `→ Use: sub-skills/{name}/SKILL.md`
-5. Each sub-skill must work independently (models load one skill at a time)
+1. Create `<root>/<skill-name>/sub-skills/<sub-name>/SKILL.md` for each sub-skill.
+2. Follow this same process for each sub-skill.
+3. Each sub-skill gets 3 to 7 steps, its own Role, and its own Rules.
+4. The master delegates with `→ Use: sub-skills/<name>/SKILL.md`.
+5. Each sub-skill must work independently, because the model loads one skill at a time.
 
 ELSE → skip this step.
 
@@ -215,26 +285,26 @@ ELSE → skip this step.
 
 ---
 
-## Step 6 — Save, Confirm & Clean Up
+## Step 6: Save, confirm, and clean up
 
-Save all files. Verify structure:
+1. Verify the files with the harness's file listing tool, or a shell command such as:
 
-```bash
-ls -R skills/{skill-name}/
-```
+   ```bash
+   find "<root>/<skill-name>" -maxdepth 2 -type f | sort
+   ```
 
-Confirm to user:
+2. Confirm to the user:
 
-> "Created `skills/{skill-name}/` with:
-> - SKILL.md ([N] lines)
-> - [list supporting files]
-> - [N] sub-skills (if any)
->
-> Triggers: [list]. Pipeline: [position or standalone].
-> What would you like to adjust?"
+   > "Created `<root>/<skill-name>/` with:
+   > - SKILL.md ([N] lines)
+   > - [list of supporting files]
+   > - [N] sub-skills (if any)
+   >
+   > Triggers: [list]. Pipeline: [position or standalone].
+   > What would you like to adjust?"
 
-IF user cancels mid-flow → clean up partial files:
+3. IF this repo installs skills with a script, remind the user to add the new folder to the script's list.
 
-```bash
-rm -rf skills/{skill-name}/
-```
+4. IF the user cancels mid-flow → list the files this skill created, then ask: "Delete these files?" Delete
+   them with the harness's file tool only after an explicit yes. Never delete anything this skill did not
+   create.
