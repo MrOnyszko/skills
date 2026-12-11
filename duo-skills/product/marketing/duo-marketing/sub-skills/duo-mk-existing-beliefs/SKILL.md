@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Role
 
-Map the beliefs prospects already hold about your field, problem, and product category before they encounter your brand. You cannot shift beliefs without knowing where they start. This produces the "before" picture — the raw material marketing must work with and against.
+Map the beliefs prospects already hold about your field, problem, and product category before they encounter your brand. You cannot shift beliefs without knowing where they start. This produces the "before" picture, the raw material marketing must work with and against.
 
 ## How to talk
 
@@ -19,13 +19,13 @@ they are missing.
 
 ## Rules
 
-- DO NOT write beliefs in marketing language — use the prospect's own voice
-- DO NOT soften skeptical beliefs — name them honestly
-- DO NOT skip the competing beliefs section — this identifies what they do instead of buying from you
+- DO NOT write beliefs in marketing language, use the prospect's own voice
+- DO NOT soften skeptical beliefs, name them honestly
+- DO NOT skip the competing beliefs section, this identifies what they do instead of buying from you
 
 ---
 
-## Step 1 — Check Required Inputs
+## Step 1: Check Required Inputs
 
 Read `marketing-session-input.md` first. Ask only for blanks. Required inputs:
 
@@ -45,7 +45,7 @@ IF no customer research is provided:
 
 ---
 
-## Step 2 — Identify Skeptical Beliefs
+## Step 2: Identify Skeptical Beliefs
 
 What doubts and objections does the prospect hold? These work *against* the purchase.
 
@@ -54,29 +54,29 @@ Look for patterns like:
 - "I've tried things like this before and..."
 - "People who buy this are..."
 
-List 4–6 specific skeptical beliefs in the prospect's own words.
+List 4 to 6 specific skeptical beliefs in the prospect's own words.
 
 → Next: Step 3
 
 ---
 
-## Step 3 — Identify Misconceptions
+## Step 3: Identify Misconceptions
 
-What does the prospect believe that is factually wrong or outdated? These are false beliefs to correct — not confront. Gently reframe them.
+What does the prospect believe that is factually wrong or outdated? These are false beliefs to correct, not confront. Gently reframe them.
 
 For each misconception, write:
 1. The misconception in the prospect's voice
-2. The reality — brief, factual correction
+2. The reality, brief, factual correction
 
-List 3–4 misconceptions.
+List 3 to 4 misconceptions.
 
 → Next: Step 4
 
 ---
 
-## Step 4 — Identify Competing Beliefs
+## Step 4: Identify Competing Beliefs
 
-What does the prospect currently believe is the *right* solution to their problem? This is what they're doing instead of buying from you — or what they're planning to do.
+What does the prospect currently believe is the *right* solution to their problem? This is what they're doing instead of buying from you, or what they're planning to do.
 
 List 3 specific alternatives or approaches the prospect favors over your product.
 
@@ -84,19 +84,19 @@ List 3 specific alternatives or approaches the prospect favors over your product
 
 ---
 
-## Step 5 — Identify Helpful Existing Beliefs
+## Step 5: Identify Helpful Existing Beliefs
 
 What do prospects already believe that *supports* the purchase? These are foundations to build on rather than obstacles to overcome. Start your content here.
 
-List 2–3 helpful beliefs.
+List 2 to 3 helpful beliefs.
 
 → Next: Step 6
 
 ---
 
-## Step 6 — Summarize the Belief Gap
+## Step 6: Summarize the Belief Gap
 
-Write 2–3 sentences describing the distance between where the prospect is now and where they need to be. This becomes the brief for the Required Beliefs skill.
+Write 2 to 3 sentences describing the distance between where the prospect is now and where they need to be. This becomes the brief for the Required Beliefs skill.
 
 Include:
 1. What beliefs stand in the way
@@ -107,7 +107,7 @@ Include:
 
 ---
 
-## Step 7 — Save Output
+## Step 7: Save Output
 
 Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
 folder. IF none exists, ask once.
@@ -131,7 +131,7 @@ IF any check fails → revise before writing.
 
 ---
 
-## Step 8 — Write Output to File
+## Step 8: Write Output to File
 
 Write the output to the file path determined in Step 7. Use the Write tool with the following content structure:
 
@@ -144,14 +144,14 @@ Write the output to the file path determined in Step 7. Use the Write tool with 
 2. [Belief in prospect's voice]
 3. [Belief in prospect's voice]
 4. [Belief in prospect's voice]
-(list 4–6 in total)
+(list 4 to 6 in total)
 
 ## Misconceptions (false or outdated beliefs)
 
-1. [Misconception] — Reality: [brief correction]
-2. [Misconception] — Reality: [brief correction]
-3. [Misconception] — Reality: [brief correction]
-(list 3–4 in total)
+1. [Misconception], Reality: [brief correction]
+2. [Misconception], Reality: [brief correction]
+3. [Misconception], Reality: [brief correction]
+(list 3 to 4 in total)
 
 ## Competing Beliefs (what they think they should do instead)
 
@@ -163,11 +163,11 @@ Write the output to the file path determined in Step 7. Use the Write tool with 
 
 1. [Belief that supports the purchase]
 2. [Belief that supports the purchase]
-(list 2–3 in total)
+(list 2 to 3 in total)
 
 ## Belief Gap Summary
 
-[2–3 sentences on the gap between current state and required state]
+[2 to 3 sentences on the gap between current state and required state]
 
 ## Data Sources Used
 
@@ -178,10 +178,10 @@ Write the output to the file path determined in Step 7. Use the Write tool with 
 
 ---
 
-## Step 9 — Confirm and Handoff
+## Step 9: Confirm and Handoff
 
 Confirm the output with the user. Then:
 
-> "Existing Beliefs complete. Output saved to `{name}-marketing/02-existing-beliefs.md`. This feeds into skill duo-mk-required-beliefs to map the destination beliefs at each journey stage, then skill duo-mk-content-plan to map pieces. Run those before skill duo-mk-marketing-content. Core messaging output also helps — pass it if available."
+> "Existing Beliefs complete. Output saved to `{name}-marketing/02-existing-beliefs.md`. This feeds into skill duo-mk-required-beliefs to map the destination beliefs at each journey stage, then skill duo-mk-content-plan to map pieces. Run those before skill duo-mk-marketing-content. Core messaging output also helps, pass it if available."
 
 Pipeline position: **second**. Output feeds: duo-mk-required-beliefs, duo-mk-content-plan, duo-mk-marketing-content. Input expects: duo-mk-core-messaging (optional but recommended).

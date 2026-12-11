@@ -1,12 +1,12 @@
 ---
 name: duo-gen-contribution
-description: Generate or refresh an agent-facing contribution/ from a project's real code — verified patterns, verbatim templates, exact wiring order. Writes only inside contribution/.
+description: Generate or refresh an agent-facing contribution/ from a project's real code. Verified patterns, verbatim templates, exact wiring order. Writes only inside contribution/.
 disable-model-invocation: true
 ---
 
 # Duo gen contribution
 
-Turn a project's actual code into `contribution/` — the agent-facing layer that says **how code in this
+Turn a project's actual code into `contribution/`, the agent-facing layer that says **how code in this
 project is written**: verified patterns, copy-paste templates, exact commands, the full ordered wiring
 sequence, and the traps that recur here. So any agent can write correct, idiomatic code without guessing and
 without re-deriving the same lesson every session.
@@ -35,14 +35,14 @@ message came out wrong. Skip both files if they are missing.
 
 ## Rules
 
-- DO NOT write a file before the Step 2 tree is approved. Discovery and plan first — same discipline as duo.
+- DO NOT write a file before the Step 2 tree is approved. Discovery and plan first, same discipline as duo.
 - DO document only what exists. No invented commands, folders, or rules; no speculative TODO or "future"
   sections. Every claim traces to a real file (`path:line`) or a command you saw written down. No location →
   no rule.
 - DO use **verbatim** templates copied from a named reference implementation, with minimal `{X}` placeholders.
   Pseudo-code is not a template. Every artefact file names its reference; an empty reference cell is not
   allowed.
-- DO show the **full ordered wiring sequence** — every place an artefact must be registered (DI or bootstrap,
+- DO show the **full ordered wiring sequence**, every place an artefact must be registered (DI or bootstrap,
   barrels and exports, route tables, migrations, i18n keys, test registration). Missing-one-step is the number
   one agent failure and the number one doc failure.
 - DO run read-only checks needed to confirm a claim. DO NOT run anything that writes, costs, or deploys:
@@ -51,7 +51,7 @@ message came out wrong. Skip both files if they are missing.
 - DO refresh in place. Never regenerate from scratch: keep file names and headings stable so links and muscle
   memory survive, and change only what the code says has changed.
 - DO NOT overwrite a better existing doc set. `contribution/` is the agent-facing layer that *links* to README,
-  `docs/`, and CONTRIBUTING. It does not replace them, and it never copies a doc — it points at one.
+  `docs/`, and CONTRIBUTING. It does not replace them, and it never copies a doc. It points at one.
 - DO NOT force foreign concepts onto this stack. Map concerns to the project's real vocabulary, merge folders
   that mean one thing here, drop what does not exist (or write "not yet present" in that readme).
 - DO NOT touch code. If reading turns up a real problem, hand it to duo-code-review in one line.
@@ -61,14 +61,14 @@ message came out wrong. Skip both files if they are missing.
 - DO NOT write outside `contribution/`. The single exception is the Step 5 pointer into AGENTS.md or README,
   and only after the human says yes.
 - DO keep the budgets: index ≤60 lines, concern `readme.md` ≤40, artefact file ≤80, `common-mistakes.md` ≤40
-  lines, one file = one concern. Over budget means the concern is too big — SPLIT it, do not squeeze the prose.
+  lines, one file = one concern. Over budget means the concern is too big. Split it; do not squeeze the prose.
 - DO one concern per pass and get eyes on it before the next. The whole tree is never one chunk.
 - DO write for a fresh agent with no memory of this code's history. Define every term, and put the citation at
   the end of the line rather than inside the sentence that makes the claim.
 
 ---
 
-## Step 0 — Target, mode, what already exists
+## Step 0: Target, mode, what already exists
 
 1. Target dir: from the request, defaulting to the project root. Confirm it in one line. IF it holds no code
    (docs and config only) → say so and stop.
@@ -84,7 +84,7 @@ message came out wrong. Skip both files if they are missing.
 
 ---
 
-## Step 1 — Discovery: map the real codebase
+## Step 1: Discovery, map the real codebase
 
 1. Read the repo's own agent instructions, README, and top-level docs.
 2. Detect the stack: languages, frameworks, package manager, build system, lint and format, test runners, code
@@ -104,7 +104,7 @@ message came out wrong. Skip both files if they are missing.
 Report before planning:
 
 ```markdown
-## Discovery — <project>
+## Discovery: <project>
 
 **Stack**
 
@@ -132,7 +132,7 @@ Report before planning:
 
 **Traps found**
 
-<3–6, each with `path:line` or a commit>
+<3 to 6, each with `path:line` or a commit>
 
 **Concerns to write**
 
@@ -140,7 +140,7 @@ Report before planning:
 
 **Not here**
 
-<concepts absent from this stack — dropped, or "not yet present">
+<concepts absent from this stack, dropped, or "not yet present">
 ```
 
 IF the closest analogue or the verify command is unclear → ASK (all questions at once) rather than guess. duo
@@ -150,10 +150,10 @@ cannot run without a verify command.
 
 ---
 
-## Step 2 — Plan the tree, get approval, then write one concern at a time
+## Step 2: Plan the tree, get approval, then write one concern at a time
 
 1. Propose the tree: which files, one purpose line each, and the reference implementation behind each. **Any
-   row without a real reference path is cut from the plan** — that concern is not documented yet.
+   row without a real reference path is cut from the plan**. That concern is not documented yet.
 2. Root files, always (create only what the stack has):
 
    | File | Must contain |
@@ -168,7 +168,7 @@ cannot run without a verify command.
    | `<concern>/readme.md` | `Load before coding:` file list, `File · Purpose · Reference implementation` table, rules overview |
    | `<concern>/<artifact>.md` | Location, verbatim template, full wiring, key rules, traps |
 
-3. Concern mapping — fit the generic concern to **this** stack, use its own vocabulary, only create folders
+3. Concern mapping: fit the generic concern to **this** stack, use its own vocabulary, only create folders
    whose concept actually exists:
 
    | Generic concern | Fit to the actual stack |
@@ -184,10 +184,10 @@ cannot run without a verify command.
    | testing | unit, integration, and e2e conventions, fixtures, how tests get registered |
 
 4. Print the **Map** and the write order: root index first, then one concern per chunk, then
-   `common-mistakes.md` last — it is written from what you actually learned. Ask for approval of the tree.
+   `common-mistakes.md` last. It is written from what you actually learned. Ask for approval of the tree.
 
 ```markdown
-**Map** — contribution/ for <project>  ([x] verified · [>] in progress · [ ] next · [-] dropped · (?) needs a plan)
+**Map**, contribution/ for <project>  ([x] verified · [>] in progress · [ ] next · [-] dropped · (?) needs a plan)
 
 - [>] 0. index + architecture + commands
 - [ ] 1. state/ (2 artefacts · refs: `path`, `path`)
@@ -195,14 +195,14 @@ cannot run without a verify command.
 - [ ] 3. common-mistakes + troubleshooting (from the traps found above)
 ```
 
-The same five marks as duo's *Format — Map*, nothing local. Here `(?)` means a concern the project does not
+The same five marks as duo's *Format, Map*, nothing local. Here `(?)` means a concern the project does not
 have yet: a real gap in the tree, not a task you skipped.
 
 → Next: Step 3 (chunk by chunk)
 
 ---
 
-## Step 3 — Write a chunk
+## Step 3: Write a chunk
 
 Re-run the discovery search before each chunk. REUSE an existing file or concept over creating a new one.
 
@@ -244,48 +244,48 @@ to be read together. Any one of them alone lets you write code that compiles and
 
 - Read the index + `common-mistakes.md` before each slice.
 - Read a concern as a unit: the whole folder, every file, start to finish. One file alone misses the wiring.
-- Never code from general knowledge or "remembered" patterns — mirror the closest real example.
+- Never code from general knowledge or "remembered" patterns, mirror the closest real example.
 - Search this tree before inventing a new pattern, helper, or folder.
 - Run the real verify command before calling it done: `<command>`.
 - A confirmed lesson goes into the `<concern>/` file that owns it, so it outlives the session.
 ```
 
-**Per-concern `readme.md`** — opens with a `Load before coding:` line naming every file in the folder, in the
+**Per-concern `readme.md`**, opens with a `Load before coding:` line naming every file in the folder, in the
 order to read them, so the reader never has to guess the set. Then a `File · Purpose · Reference
-implementation` table with real paths, a 3–6 bullet "Rules (overview)" list (each cited or pointing at the
+implementation` table with real paths, a 3 to 6 bullet "Rules (overview)" list (each cited or pointing at the
 file that holds it), and a "Not here" line naming where the neighbouring thing lives.
 
-**Per-artefact file** — the same tight shape every time:
+**Per-artefact file**, the same tight shape every time:
 
 ```markdown
-# <Artefact> — <what it is, one line>
+# <Artefact>: <what it is, one line>
 
 Location: `<real path pattern, e.g. lib/features/<feature>/domain/<name>_repository.dart>`
-Reference: `path:line` — the richest real example; read it before copying this
+Reference: `path:line`, the richest real example; read it before copying this
 Verified: <YYYY-MM-DD> @ <short SHA>
 
 ## Template
 
 <verbatim from the reference, minimal {Placeholders}, usable as-is>
 
-## Wiring — in this order, every step required
+## Wiring: in this order, every step required
 
-1. create `…` — <what goes in it>
-2. edit `path:line` — register in <barrel / DI / route table / migration / test suite>
+1. create `…`, <what goes in it>
+2. edit `path:line`, register in <barrel / DI / route table / migration / test suite>
 3. …
 
 (Missing one step is the usual silent failure: <the symptom you get>.)
 
 ## Key rules
 
-- <rule> — why it matters — `path:line`
+- <rule>, why it matters, `path:line`
 
 ## Traps (this codebase, not the framework)
 
-- <1–3 recurring failures, with the symptom an agent will see and what fixes it>
+- <1 to 3 recurring failures, with the symptom an agent will see and what fixes it>
 ```
 
-**`common-mistakes.md`** — one line each, ≤~15, and only mistakes that have actually happened **here** (cite a
+**`common-mistakes.md`**, one line each, ≤~15, and only mistakes that have actually happened **here** (cite a
 path or commit). No generic advice. An agent must be able to check each line before it codes.
 
 ```markdown
@@ -296,22 +296,22 @@ path or commit). No generic advice. An agent must be able to check each line bef
 
 ---
 
-## Step 4 — Verify the chunk before starting the next
+## Step 4: Verify the chunk before starting the next
 
 Reality wins over the draft. Per chunk:
 
 1. Open **every** `path:line` you cited. If the line no longer says that, fix or delete the claim.
-2. Diff every template against its reference file — only `{Placeholders}` may differ.
+2. Diff every template against its reference file, only `{Placeholders}` may differ.
 3. Grep every command back into the file that declares it (`package.json:12`, `Makefile:8`). Keep the spelling
    byte-for-byte; mark the ones you did not run.
 4. Cross-check each wiring list: take the reference implementation and search for every place it is registered.
-   If it appears somewhere the list does not mention, the list was wrong — fix the list.
+   If it appears somewhere the list does not mention, the list was wrong, fix the list.
 5. Resolve every relative link and every path mentioned in the tree.
 6. Anything you could not verify: **delete it**, or mark it `(unverified)` and name it in `Unsourced`. Never
    leave an unverified claim silent.
 
 ```markdown
-## Result — contribution chunk N/M: <concern>
+## Result: contribution chunk N/M · <concern>
 
 **Wrote**
 
@@ -335,7 +335,7 @@ Reality wins over the draft. Per chunk:
 
 **Next**
 
-<concern N+1> — one line — OK to continue?
+<concern N+1>, one line, OK to continue?
 ```
 
 IF more concerns remain → next chunk (Step 3). IF the human stops → report what is written and what is still
@@ -343,7 +343,7 @@ open, then stop. ELSE → Step 5.
 
 ---
 
-## Step 5 — Close the loop
+## Step 5: Close the loop
 
 1. **Acceptance test.** Pick a realistic new artefact that is *not* a reference implementation. Using only
    `contribution/` and the repo, write out its full file list and wiring order, then grep each entry against
@@ -353,9 +353,9 @@ open, then stop. ELSE → Step 5.
 2. **Index completeness.** Every file in the tree appears in a table; every table row points at a file that
    exists; no orphan files, no dead links.
 3. **Stale copies.** For every rule you wrote that contradicts existing docs, grep for the other copies of the
-   old guidance and fix them (duo Step 6 rule) — or link instead of restating, and delete the duplicate.
+   old guidance and fix them (duo Step 6 rule), or link instead of restating, and delete the duplicate.
 4. **Idempotence.** Say plainly what a second run would change. The honest answer on a fresh tree is "nothing".
-5. **Pointer** — offer to add 2–3 lines to AGENTS.md or README ("read `contribution/readme.md` +
+5. **Pointer**, offer to add 2 to 3 lines to AGENTS.md or README ("read `contribution/readme.md` +
    `common-mistakes.md` before writing code; mirror the reference implementation"). ASK first; it is the only
    write outside `contribution/`.
 6. **Hand back to duo.** Print the cheat-sheet lines duo Step 1 wants: stack, package manager, naming, verify
@@ -365,23 +365,23 @@ open, then stop. ELSE → Step 5.
 
 ---
 
-## Step 6 — `refresh`, `audit`, `status`
+## Step 6: `refresh`, `audit`, `status`
 
-**`refresh`** (default when the tree exists) — update what changed, never regenerate:
+**`refresh`** (default when the tree exists), update what changed, never regenerate:
 
 1. Find what moved since the `Refreshed:` line in `readme.md`: `git log --oneline <sha>..`, new or renamed files
    per concern, changed command lists in manifests.
 2. Per file: open the reference implementation. Drifted → update the template and its `Verified:` line.
    Reference moved or deleted → find the new richest example; IF none exists → flag it, do not invent one.
 3. New real pattern with ≥2 examples and no file → propose it, write it only after approval.
-4. Never delete a rule because it is inconvenient. Delete only what the code disproves — and say so, with the
+4. Never delete a rule because it is inconvenient. Delete only what the code disproves, and say so, with the
    evidence.
 5. Report: updated, unchanged, removed with reason, proposed new, plus the new `Refreshed:` line.
 
-**`audit`** — read-only, ≤20 lines, writes nothing:
+**`audit`**, read-only, ≤20 lines, writes nothing:
 
 ```markdown
-## contribution audit — <target>
+## contribution audit: <target>
 
 **Tree**
 
@@ -389,24 +389,24 @@ open, then stop. ELSE → Step 5.
 
 **STALE**
 
-- `file.md` — cites `path:line`, which now says <what it says>
+- `file.md`, cites `path:line`, which now says <what it says>
 
 **DRIFT**
 
-- `file.md` — template differs from `path:line` in <n> places
+- `file.md`, template differs from `path:line` in <n> places
 
 **MISSING**
 
-- <concern or artefact> — <n> real examples, no file
+- <concern or artefact>, <n> real examples, no file
 
 **DEAD**
 
-- `file.md` — concept gone since <commit>
+- `file.md`, concept gone since <commit>
 
 **Score**
 
 <n>/<m> claims verified · <k> need a refresh run
 ```
 
-**`status`** — ≤10 lines, writes nothing: files, last `Refreshed:` and SHA, commands still `(not run)`, concerns
+**`status`**, ≤10 lines, writes nothing: files, last `Refreshed:` and SHA, commands still `(not run)`, concerns
 marked "not yet present", unverified items, the next slice to write.

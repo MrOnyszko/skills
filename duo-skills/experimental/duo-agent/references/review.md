@@ -88,7 +88,7 @@ Answer in this order. Cite path:line for every answer. No suggestions to rewrite
    stumble on.
 
 Verdict: PASS | REJECT | UNCERTAIN
-Findings: at most 5, worst first, each as `SEVERITY — what is wrong — why it matters [path:line]`.
+Findings: at most 5, worst first, each as `SEVERITY · what is wrong · why it matters [path:line]`.
 Severity: BLOCK | SHOULD | QUESTION.
 ```
 

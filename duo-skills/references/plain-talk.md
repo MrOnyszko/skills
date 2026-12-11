@@ -24,7 +24,7 @@ Draft in this order, and do not skip the first step:
 3. Only then the blocks, one line per item.
 
 Dense output comes from drafting the reasoning first and shipping it. The reasoning is yours; the human
-gets the conclusion. If you cannot write step 1, you have not finished the work yet — go read more.
+gets the conclusion. If you cannot write step 1, you have not finished the work yet, go read more.
 
 ## The five checks
 
@@ -34,7 +34,7 @@ Run these on your draft before it goes out. Rewrite silently. The human never se
    brackets, colons) splits even if it is under 20.
 2. **Questions.** Count question marks. More than one, keep one and drop the rest into Decisions with your
    answer attached.
-3. **Project words.** Circle every noun that names a thing in this codebase — a class, a getter, a flag, a
+3. **Project words.** Circle every noun that names a thing in this codebase, a class, a getter, a flag, a
    test type, a chunk id. Each one must be plain English, a word the human used first, or defined in under
    8 words where it first appears. Anything else: replace it.
 4. **First line alone.** Read only the first line, with nothing else in front of you. Does it say what the
@@ -70,7 +70,7 @@ first appears.
   "the fatal screen".
 
 Session shorthand is the expensive one. It is a name you invented and the human never agreed to. Either
-introduce it once, out loud — "I will call the recording the take" — or say what it means every time.
+introduce it once, out loud, "I will call the recording the take", or say what it means every time.
 Never use it as if it were already shared.
 
 One name per thing, for the whole message. If you must connect a screen label to a code name, do it once:
@@ -86,7 +86,7 @@ you are proposing it, reporting it, or warning about it.
 
 ```text
 Bad:   Files: the aux states, the mutation jsons.
-Good: Files: two files change — the state extension loses both getters, and the mutation cases that
+Good: Files: two files change, the state extension loses both getters, and the mutation cases that
        targeted them go with them.
 ```
 
@@ -109,7 +109,7 @@ A question must be yes or no, with your recommendation on the same line:
 
 ```text
 Ask
-The new file goes beside its sibling in add/, not in widgets/. I say yes — widgets/ holds only the
+The new file goes beside its sibling in add/, not in widgets/. I say yes, widgets/ holds only the
 app bar.
 ```
 
@@ -145,7 +145,7 @@ Do not re-sentence the same structure. Rewrite, and keep these fixed:
 - Every decision identical. Every question identical. Nothing dropped, nothing added.
 - All citations move to a footer list.
 - Under 120 words of prose.
-- Short labels, one point each, then 2–3 plain sentences under each.
+- Short labels, one point each, then 2 to 3 plain sentences under each.
 - Re-ask the one question at the end, with your recommendation.
 
 If the second version is also unclear, the problem is not wording. Something in the reasoning is tangled.

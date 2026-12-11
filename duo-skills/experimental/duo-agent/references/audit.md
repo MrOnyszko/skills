@@ -40,7 +40,7 @@ Rules:
 Printed in this order, because this is the order a human checks.
 
 ```markdown
-## Audit — <slug>
+## Audit: <slug>
 
 **Run**
 

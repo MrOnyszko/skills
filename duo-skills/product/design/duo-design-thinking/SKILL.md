@@ -1,6 +1,6 @@
 ---
 name: duo-design-thinking
-description: Work a product problem through before building — six gated phases under duo/design/<slug>/, each phase owned by its own sub-skill.
+description: Work a product problem through before building. Six gated phases under duo/design/<slug>/, each phase owned by its own sub-skill.
 disable-model-invocation: true
 ---
 
@@ -40,7 +40,7 @@ that phase. Every phase writes into `duo/design/<slug>/` and reads what the phas
 |---|---|---|---|---|
 | 1 Empathize | `duo-dt-empathize` | `sub-skills/duo-dt-empathize/SKILL.md` | Understand the people and the problem | `01-research.md`, `01-empathy-map.md`, `01-insights.md` |
 | 2 Define | `duo-dt-define` | `sub-skills/duo-dt-define/SKILL.md` | Turn research into needs, a problem statement, HMWs | `02-needs.md`, `02-problem.md`, `02-hmw.md` |
-| 3 Ideate | `duo-dt-ideate` | `sub-skills/duo-dt-ideate/SKILL.md` | Generate options and shortlist 2–4 | `03-dump.md`, `03-shortlist.md` |
+| 3 Ideate | `duo-dt-ideate` | `sub-skills/duo-dt-ideate/SKILL.md` | Generate options and shortlist 2 to 4 | `03-dump.md`, `03-shortlist.md` |
 | 4 Prototype | `duo-dt-prototype` | `sub-skills/duo-dt-prototype/SKILL.md` | Design and build the prototype in the chosen technology | `04-design.md`, `04-readme.md`, `04-prototype/` |
 | 5 Test | `duo-dt-test` | `sub-skills/duo-dt-test/SKILL.md` | Put it in front of real people | `05-plan.md`, `05-results.md` |
 | 6 Implement | `duo-dt-implement` | `sub-skills/duo-dt-implement/SKILL.md` | Package the journey for building | `06-stories.md`, `06-handoff.md` |
@@ -58,14 +58,14 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 ## Rules
 
 - DO NOT invent user needs. Everything comes from what users said or did, or it is marked `(assumption)`.
-- DO NOT let an inference read like a fact — tag `(obs)` for what was seen, `(infer)` for what you concluded.
+- DO NOT let an inference read like a fact, tag `(obs)` for what was seen, `(infer)` for what you concluded.
 - DO NOT cross a phase gate without the human's approval. Gates are the method, not ceremony.
-- DO NOT trust your memory of earlier phases — re-read `00-brief.md` and the artefacts this phase builds on
+- DO NOT trust your memory of earlier phases, re-read `00-brief.md` and the artefacts this phase builds on
   before writing anything.
-- DO NOT skip "is there anything from earlier phases we should revisit?" — iteration is the default, and a
+- DO NOT skip "is there anything from earlier phases we should revisit?", iteration is the default, and a
   change goes back into the artefact it belongs to, not a new note somewhere else.
-- DO bump `iteration` in `state.md` on every loop back to an earlier phase, and append a `Changed: <date> —
-  <what> — <why>` line. A loop back without a bump is a silent rewrite.
+- DO bump `iteration` in `state.md` on every loop back to an earlier phase, and append a
+  `Changed: <date> · <what> · <why>` line. A loop back without a bump is a silent rewrite.
 - DO NOT search-free: look for existing solutions in the project, the product, and the market before
   inventing. Reuse over invent, as in duo.
 - DO NOT touch `src/` and DO NOT write outside `duo/design/<slug>/`, except for a doc the human names for a
@@ -81,7 +81,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 
 ---
 
-## Step 0 — Start, resume, fast-track, or report
+## Step 0: Start, resume, fast-track, or report
 
 1. Read the request for a slug, a phase name (`empathize`, `define`, `ideate`, `prototype`, `test`,
    `implement`), `fast`, or `status`.
@@ -103,7 +103,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 
 ---
 
-## Step 1 — Brief the folder
+## Step 1: Brief the folder
 
 1. Confirm `<slug>` in one line, then `mkdir -p duo/design/<slug>`.
 2. Ask in one message, using `template.md`: the challenge in a sentence · who it is for · the current
@@ -118,10 +118,10 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 
 ---
 
-## Step 2 — The loop, one pass per phase
+## Step 2: The loop, one pass per phase
 
 1. Re-read `state.md`, `00-brief.md`, and the artefacts this phase builds on.
-2. Read that phase's sub-skill and follow its steps. Do the thinking **in the conversation first** — show the
+2. Read that phase's sub-skill and follow its steps. Do the thinking **in the conversation first**, show the
    reasoning, do not silently produce a file.
 3. The sub-skill writes its artefacts in the exact formats it gives.
 4. The sub-skill owns the gate: its phase question, its revisit question, and its continue question. Only
@@ -135,7 +135,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 ## state.md
 
 ```markdown
-# Design — <slug>
+# Design: <slug>
 
 Phase: <empathize|define|ideate|prototype|test|implement|done>
 Iteration: <n>
@@ -145,15 +145,15 @@ Success: <one line>
 Written: <artefacts that exist, one per line>
 Skipped: <phases skipped on purpose, or "none">
 Open questions: <what is still unknown>
-Changed: <date> — <what> — <why>
-Changed: <date> — <what> — <why>
+Changed: <date> · <what> · <why>
+Changed: <date> · <what> · <why>
 ```
 
 `Changed` is append-only: one line per loop back, newest first.
 
 ---
 
-## Step 3 — Status (read only, ≤12 lines)
+## Step 3: Status (read only, ≤12 lines)
 
 Read `state.md` and the artefact list. Print: phase and iteration · what is written · open questions · what is
 blocking the next gate · the one next move. Write nothing. If an artefact contradicts another, say which one is

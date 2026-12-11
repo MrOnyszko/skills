@@ -3,17 +3,17 @@
 Use this shape for `spec.md`. Keep the field names. Write `none` rather than dropping a field.
 
 ```markdown
-# Spec — <slug>
+# Spec: <slug>
 
 Updated: <YYYY-MM-DD>
 Status: draft
-Sources: <what you actually read — contribution/<concern>, path:line, duo/design/<slug>/06-stories.md, …>
-Analogue: <path:line — the working thing this copies>
+Sources: <what you actually read: contribution/<concern>, path:line, duo/design/<slug>/06-stories.md, …>
+Analogue: <path:line, the working thing this copies>
 Reviewer: <name, or "not walked yet">
 
 ## Problem
 
-<2–4 sentences. Who, what hurts, why now. Their words where you have them.>
+<2 to 4 sentences. Who, what hurts, why now. Their words where you have them.>
 
 ## Outcome
 
@@ -97,9 +97,9 @@ test.
 
 ## Files
 
-- new: `path` — what goes here
-- edit: `path:line` — what changes there
-- read: `path` — what must be understood before touching it
+- new: `path`, what goes here
+- edit: `path:line`, what changes there
+- read: `path`, what must be understood before touching it
 
 ## Tests
 
@@ -115,8 +115,8 @@ Feature verify: <command> → <the number you expect>
 
 ## Slices
 
-Legend: [x] verified · [>] in progress · [ ] next · [-] dropped · (?) needs a plan — the shared legend from
-duo's *Format — Map*. `?` on a slice means its contract is still missing, so it is not buildable yet.
+Legend: [x] verified · [>] in progress · [ ] next · [-] dropped · (?) needs a plan, the shared legend from
+duo's *Format, Map*. `?` on a slice means its contract is still missing, so it is not buildable yet.
 
 - [ ] 1. <slice title> · `path:line` · spec §<Section name> · <small|medium>
 - [ ] 2. …

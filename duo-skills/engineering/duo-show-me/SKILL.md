@@ -1,6 +1,6 @@
 ---
 name: duo-show-me
-description: Explain how something in THIS project actually works — entry point, the thread through the code, cited at path:line. Reads only.
+description: Explain how something in THIS project actually works. Entry point, the thread through the code, cited at path:line. Reads only.
 disable-model-invocation: true
 ---
 
@@ -33,14 +33,14 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 - DO NOT write or change any project code. No instrumenting with logs, no "small fix while we're here". The
   only file this skill may write is the explain file in Step 5, and only when asked. Improvements go to
   duo-code-review, changes go to duo.
-- DO NOT explain the framework in general — the library docs already exist. Every claim must point at a file
+- DO NOT explain the framework in general, the library docs already exist. Every claim must point at a file
   in this repo, or be tagged `(inferred)`.
 - DO cite `path:line` for every behavioural claim. No location, no claim. Put the citation at the end of the
   line, not inside the sentence that makes the claim.
 - DO NOT guess the shape of the flow. If you did not read it, say `(inferred)` or `not read`. An honest gap
   beats a confident wrong answer.
 - DO follow the data, not the file names. What comes in, what shape it takes, where it lands, who reads it.
-- DO quote the smallest piece of code that answers the question — ≤15 lines — then say what to notice in it.
+- DO quote the smallest piece of code that answers the question, ≤15 lines, then say what to notice in it.
 - DO NOT dump a whole file or paste a directory tree as an explanation.
 - DO read the project's own docs first (README, AGENTS.md, `contribution/`, `docs/`) and go deeper than them.
   IF a doc contradicts the code → name the doc as stale and cite both.
@@ -58,34 +58,34 @@ citation is right.
 
 ---
 
-## Step 1 — Mode and target
+## Step 1: Mode and target
 
 | Mode | Question it answers | Answer length |
 |---|---|---|
 | `where` | where is X, and which file do I open | 5 lines |
-| `trace` (default) | what happens when I do X — follow one run | full format |
+| `trace` (default) | what happens when I do X, follow one run | full format |
 | `tour` | what are the parts of this subsystem and who does what | map + one line each |
-| `compare` | we do X two ways — why, and which one do I use | both, plus the rule for choosing |
+| `compare` | we do X two ways, why, and which one do I use | both, plus the rule for choosing |
 | `why` | why is `path:line` shaped like this | the story, with commits |
 
 Then locate it before explaining. In rough order of speed:
 
-1. Search for the **text the human saw** — labels, messages, errors, CLI flags. User-visible strings are the
+1. Search for the **text the human saw**, labels, messages, errors, CLI flags. User-visible strings are the
    fastest handle into a codebase.
 2. `rg` the symbol, then `rg` for its callers and its callees. The two directions matter separately.
 3. Check the wiring: scripts in `package.json`, entry points, route tables, extension and plugin
    registration, CLI argument parsing, dependency setup, config loaders. A lot of "how does it work" answers
    live here.
-4. Find the test or fixture that exercises it — that is the intended contract, in code.
+4. Find the test or fixture that exercises it. That is the intended contract, in code.
 5. IF still lost → say what you searched and ask for one more handle (an error text, a screen, a command).
    Do not invent a target.
 
 ---
 
-## Step 2 — Read enough to be right
+## Step 2: Read enough to be right
 
 1. Read the entry point and everything it calls, one level at a time, following the data.
-2. Read the config and defaults that change this behaviour — including env vars and per-project overrides.
+2. Read the config and defaults that change this behaviour, including env vars and per-project overrides.
 3. Read the tests that touch it. What they assert tells you what is *meant* to happen.
 4. `git log --oneline -5 -- <path>` and, for a strange line, `git log -L <start>,<end>:<file>`. Commit
    messages are where "why" usually lives.
@@ -93,10 +93,10 @@ Then locate it before explaining. In rough order of speed:
 
 ---
 
-## Step 3 — Answer
+## Step 3: Answer
 
 ```markdown
-## <thing> — how it works
+## <thing>: how it works
 
 **Answer**
 
@@ -104,14 +104,14 @@ Then locate it before explaining. In rough order of speed:
 
 **Door**
 
-`path:line` — where you would stand to watch this happen.
+`path:line`, where you would stand to watch this happen.
 
 **Thread**
 
 1. <what happens> → <what it hands to the next step> [`path:line`]
 2. …
 
-(3–9 steps, one line each, in the order it really runs)
+(3 to 9 steps, one line each, in the order it really runs)
 
 **The line that does it**
 
@@ -135,20 +135,20 @@ pick one: the data shape · the failure paths · who else calls this · the conf
 is tested
 ```
 
-For `tour`: replace Thread with a parts table — `path · role · who calls it · who it calls`, ≤10 rows, then
+For `tour`: replace Thread with a parts table, `path · role · who calls it · who it calls`, ≤10 rows, then
 `Start with` naming the two files to read first and why.
 
-For `why`: lead with the reason, then the evidence — commit, comment, test, or the caller that forces it. If
-there is no discoverable reason, say "no recorded reason — it is load-bearing for `<caller>`" instead of
+For `why`: lead with the reason, then the evidence, commit, comment, test, or the caller that forces it. If
+there is no discoverable reason, say "no recorded reason; it is load-bearing for `<caller>`" instead of
 making one up.
 
 ---
 
-## Step 4 — Prove it, without touching anything
+## Step 4: Prove it, without touching anything
 
 The explanation is only as good as its evidence. Cheapest first:
 
-1. A test that asserts it — read it, and name the assertion.
+1. A test that asserts it, read it, and name the assertion.
 2. An existing command that shows it: `--help`, a debug or verbose flag, a test run, the project's verify
    command.
 3. Reading the caller and the callee until the handoff is visible.
@@ -159,10 +159,10 @@ session instead of editing anything here.
 
 ---
 
-## Step 5 — Deeper, one branch at a time
+## Step 5: Deeper, one branch at a time
 
 1. Answer one `Deeper` branch per pass, same format, still cited. Stop when the human says stop.
-2. If the answer reveals a real problem, do not fix it — hand it to duo-code-review in one line.
+2. If the answer reveals a real problem, do not fix it, hand it to duo-code-review in one line.
 3. IF the human asks to keep the explanation: write it to `duo/features/<slug>/<name>-explain.md` (same
    format, cited) and print the path. IF there is no feature folder for this area, ask where to put it.
    Nothing else in the project may be written by this skill. Say plainly that this file may be **scratch**

@@ -1,10 +1,10 @@
 ---
 name: duo-dt-test
-description: Phase 5 of duo design thinking — plan and run lightweight tests with real people, record findings by severity, and decide iterate or proceed.
+description: Phase 5 of duo design thinking. Plan and run lightweight tests with real people, record findings by severity, and decide iterate or proceed.
 disable-model-invocation: true
 ---
 
-# Duo design thinking — Test
+# Duo design thinking: Test
 
 Phase 5 of six. Put the prototype in front of people who did not build it, record what happened, and decide
 whether to iterate or move on. Run it from the `duo-design-thinking` master, or alone.
@@ -34,13 +34,13 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 - DO NOT treat the human's own opinion as test data. They are the designer, not the user.
 - DO NOT count role-play as proof. If nobody but the team clicked it, say so in the artefact and mark the
   findings `(assumption)` rather than dressing them up as results.
-- DO NOT ask a leading question — never "isn't this nicer?".
+- DO NOT ask a leading question, never "isn't this nicer?".
 - DO NOT propose implementation until the Critical findings are addressed.
 - DO NOT let one happy participant be the evidence. Name the count every time.
 
 ---
 
-## Step 1 — Read what is being tested
+## Step 1: Read what is being tested
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
@@ -56,12 +56,12 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 2 — Write the plan
+## Step 2: Write the plan
 
 Write `duo/design/<slug>/05-plan.md` before testing anything:
 
 ```markdown
-# Test plan — <slug>
+# Test plan: <slug>
 
 ## Prototypes
 
@@ -69,7 +69,7 @@ Write `duo/design/<slug>/05-plan.md` before testing anything:
 
 ## Participants
 
-<2–4 people who are not you and not the team, and why they match the user>
+<2 to 4 people who are not you and not the team, and why they match the user>
 
 ## Tasks
 
@@ -85,14 +85,14 @@ Write `duo/design/<slug>/05-plan.md` before testing anything:
 - <stated in advance, checkable>
 ```
 
-IF the human cannot reach 2–4 real participants → say what that costs, then either wait or run it as a proxy
+IF the human cannot reach 2 to 4 real participants → say what that costs, then either wait or run it as a proxy
 walkthrough with every finding tagged `(assumption)`. Ask once, do not soften it.
 
 → Next: Step 3
 
 ---
 
-## Step 3 — Give the human a test script
+## Step 3: Give the human a test script
 
 1. Write the test script in one short block the human can read from:
    - the opening line, so every session starts the same way
@@ -107,12 +107,12 @@ walkthrough with every finding tagged `(assumption)`. Ask once, do not soften it
 
 ---
 
-## Step 4 — Write the results
+## Step 4: Write the results
 
 Write `duo/design/<slug>/05-results.md` from the notes the human brought back:
 
 ```markdown
-# Test results — <slug>
+# Test results: <slug>
 
 ## Prototype <name>  (n = <participants>)
 
@@ -134,8 +134,8 @@ Write `duo/design/<slug>/05-results.md` from the notes the human brought back:
 
 ### Issues
 
-- Critical — <issue> — seen by <all / some / one of n>
-- Minor — <issue>
+- Critical, <issue>, seen by <all / some / one of n>
+- Minor, <issue>
 ```
 
 IF every test came back clean → say whether the testing was rigorous enough, and name what you did not check.
@@ -145,7 +145,7 @@ A clean sheet is usually a sign the tasks were too easy.
 
 ---
 
-## Step 5 — Decide, gate, and hand off
+## Step 5: Decide, gate, and hand off
 
 1. Sort the fixes: high priority (blocks the task), medium, low. Each one cites the finding that caused it.
 2. Name what to revisit: a Critical finding about the flow usually means Prototype; about the problem means

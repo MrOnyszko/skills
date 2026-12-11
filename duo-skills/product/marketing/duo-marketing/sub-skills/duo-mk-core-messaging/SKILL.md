@@ -25,7 +25,7 @@ they are missing.
 
 ---
 
-## Step 1 — Check Required Inputs
+## Step 1: Check Required Inputs
 
 Read `marketing-session-input.md` first. Ask only for blanks. IF any required input is missing → state what is
 needed and STOP.
@@ -39,12 +39,12 @@ needed and STOP.
 
 ---
 
-## Step 2 — Identify the Core Claim
+## Step 2: Identify the Core Claim
 
 Determine the single most important, defensible claim the product can make.
 
 The claim must:
-1. Be specific — no vague superlatives
+1. Be specific, no vague superlatives
 2. Speak directly to the customer's problem
 3. Be provable with evidence
 
@@ -54,9 +54,9 @@ Write it in one sentence.
 
 ---
 
-## Step 3 — Build the Ladder of Importance
+## Step 3: Build the Ladder of Importance
 
-List 3–5 beliefs the prospect must hold — in priority order — before the product purchase makes sense. Each item follows this format:
+List 3 to 5 beliefs the prospect must hold, in priority order, before the product purchase makes sense. Each item follows this format:
 
 > "[X] is important."
 
@@ -72,9 +72,9 @@ ladder. IF not → stop and suggest validating the product with duo-design-think
 
 ---
 
-## Step 4 — Map the Core Argument
+## Step 4: Map the Core Argument
 
-Write the central argument in 2–3 sentences. It must:
+Write the central argument in 2 to 3 sentences. It must:
 1. Name the prospect's problem
 2. Explain why existing solutions fall short
 3. Position this product as the logical conclusion
@@ -83,12 +83,12 @@ Write the central argument in 2–3 sentences. It must:
 
 ---
 
-## Step 5 — Write the Positioning One-Liner
+## Step 5: Write the Positioning One-Liner
 
 A single memorable sentence for use across all marketing materials.
 
 Common structure:
-> "For [customer] who [problem], [product] is the [category] that [key benefit] — unlike [alternative] which [limitation]."
+> "For [customer] who [problem], [product] is the [category] that [key benefit], unlike [alternative] which [limitation]."
 
 Adapt the structure as needed. Prioritize clarity and memorability over formula.
 
@@ -96,7 +96,7 @@ Adapt the structure as needed. Prioritize clarity and memorability over formula.
 
 ---
 
-## Step 6 — Save Output
+## Step 6: Save Output
 
 Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
 folder. IF none exists, ask once.
@@ -120,7 +120,7 @@ IF any check fails → revise before writing.
 
 ---
 
-## Step 7 — Write Output to File
+## Step 7: Write Output to File
 
 Write the output to the file path determined in Step 6. Use the Write tool with the following content structure:
 
@@ -140,7 +140,7 @@ Write the output to the file path determined in Step 6. Use the Write tool with 
 
 ## Core Argument
 
-[2–3 sentence central argument]
+[2 to 3 sentence central argument]
 
 ## Positioning One-Liner
 
@@ -155,7 +155,7 @@ Write the output to the file path determined in Step 6. Use the Write tool with 
 
 ---
 
-## Step 8 — Confirm and Handoff
+## Step 8: Confirm and Handoff
 
 Confirm the output with the user. Then:
 

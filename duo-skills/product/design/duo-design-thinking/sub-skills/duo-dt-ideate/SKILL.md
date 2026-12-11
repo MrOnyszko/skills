@@ -1,10 +1,10 @@
 ---
 name: duo-dt-ideate
-description: Phase 3 of duo design thinking — diverge on solution options, then shortlist two to four to prototype, under duo/design/<slug>/.
+description: Phase 3 of duo design thinking. Diverge on solution options, then shortlist two to four to prototype, under duo/design/<slug>/.
 disable-model-invocation: true
 ---
 
-# Duo design thinking — Ideate
+# Duo design thinking: Ideate
 
 Phase 3 of six. Generate a wide set of options without judging them, then converge with the human on two to
 four worth prototyping. Run it from the `duo-design-thinking` master, or alone.
@@ -40,7 +40,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 1 — Read the define artefacts
+## Step 1: Read the define artefacts
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
@@ -52,7 +52,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 2 — Check for what already exists
+## Step 2: Check for what already exists
 
 1. Ask: "have you already tried or built anything for this?"
 2. Search the codebase, the product, and the market for an existing answer. Note what could be reused.
@@ -64,14 +64,14 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 3 — Diverge
+## Step 3: Diverge
 
 Start with ONE technique. Add the next only when ideas run out.
 
-1. **Brainwriting** — "what ideas come to mind, no filtering".
-2. **"What if"** — unlimited budget, 24 hours, no internet, one button only.
-3. **Analogous** — how would a hotel front desk, a hospital triage nurse, or a game tutorial handle this?
-4. **SCAMPER** — substitute, combine, adapt, modify, eliminate, reverse.
+1. **Brainwriting**, "what ideas come to mind, no filtering".
+2. **"What if"**, unlimited budget, 24 hours, no internet, one button only.
+3. **Analogous**, how would a hotel front desk, a hospital triage nurse, or a game tutorial handle this?
+4. **SCAMPER**, substitute, combine, adapt, modify, eliminate, reverse.
 
 Capture each idea the moment it appears, one line each. ≥15 ideas before converging. IF the human stalls →
 offer two or three seed ideas to build on rather than a blank page.
@@ -82,20 +82,20 @@ Then reframe once: "how would you solve this if <one constraint were flipped>?" 
 
 ---
 
-## Step 4 — Write the dump
+## Step 4: Write the dump
 
 Write `duo/design/<slug>/03-dump.md`:
 
 ```markdown
-# Ideas — <slug>
+# Ideas: <slug>
 
 **Brainwriting**
 
-1. **<title>** — <what it is, one line, plus why it could work>
+1. **<title>**, <what it is, one line, plus why it could work>
 
 **What if**
 
-1. **<title>** — <one line>
+1. **<title>**, <one line>
 
 Total: <n>
 ```
@@ -106,15 +106,15 @@ Nothing filtered, nothing ranked.
 
 ---
 
-## Step 5 — Converge and shortlist
+## Step 5: Converge and shortlist
 
 Judge against four criteria, with the human: impact on the Critical needs · how fast it can be prototyped ·
 whether it differs from what exists · whether the human is actually excited by it.
 
-Pick 2–4 that attack **different** needs. Write `duo/design/<slug>/03-shortlist.md`:
+Pick 2 to 4 that attack **different** needs. Write `duo/design/<slug>/03-shortlist.md`:
 
 ```markdown
-# Shortlist — <slug>
+# Shortlist: <slug>
 
 ## <Idea name>
 
@@ -123,7 +123,7 @@ Pick 2–4 that attack **different** needs. Write `duo/design/<slug>/03-shortlis
 - How we would prototype it: <the one screen or interaction>
 - Risk if wrong: <one line>
 
-## Rejected — <idea> — <why not>
+## Rejected: <idea>, <why not>
 ```
 
 Keep the Rejected lines. IF the human insists on a single idea → say once what comparison costs, then accept
@@ -133,18 +133,18 @@ their call and shortlist one.
 
 ---
 
-## Step 6 — Gate and hand off
+## Step 6: Gate and hand off
 
 1. Show the shortlist and the count of ideas generated. Ask the phase question: **"Which of these do we
-   build?"** — the human chooses what proceeds.
+   build?"**, the human chooses what proceeds.
 2. Ask: "Anything from Define we should revisit?" IF yes → go back, fix the artefact that owns it, bump
-   `iteration` in `state.md`, and append `Changed: <date> — <what> — <why>`.
+   `iteration` in `state.md`, and append `Changed: <date> · <what> · <why>`.
 3. Confirm in this shape:
 
    ```text
    Ideate done. 18 ideas, 3 shortlisted, 6 kept as rejected.
    Shortlist splits across two different needs, which is what I wanted.
-   Next: Prototype — design each screen first, then build the prototype in the chosen technology. HTML is
+   Next: Prototype, design each screen first, then build the prototype in the chosen technology. HTML is
    the default. Continue?
    ```
 

@@ -11,7 +11,7 @@ messages (`audit.md`).
 `duo/features/<slug>/contract.md`
 
 ```markdown
-# Contract — <slug>
+# Contract: <slug>
 
 Status: approved <YYYY-MM-DD> · branch: <name> · level: commit unattended, human audits at end
 
@@ -71,7 +71,7 @@ Only the first three are allowed to carry a `Done when` line on their own.
 
 | Kind | Who runs it | Allowed |
 |---|---|---|
-| tool | a shell command | always, this is the backbone |
+| tool | a shell command | always; this is the backbone |
 | script | a script the run writes | yes, committed with the chunk |
 | reviewer | a separate agent | yes, but never the only check |
 | human | a person | no, it stops the run |

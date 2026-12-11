@@ -51,7 +51,7 @@ Write it before building, and keep it in `contract.md` under `## Plans`. Unatten
 present it to, so the plan is a record, not an approval gate. The approval already happened in Step 2.
 
 ```markdown
-## Plan — chunk N/M (<small|medium>): <slice name>
+## Plan: chunk N/M (<small|medium>) · <slice name>
 
 **Goal**
 
@@ -63,9 +63,9 @@ One sentence, under 20 words. The user-visible outcome of this chunk.
 
 **Files**
 
-- new: `path` — what goes here
-- edit: `path:123` — what changes there
-- read: `path` — what had to be understood to change this safely
+- new: `path`, what goes here
+- edit: `path:123`, what changes there
+- read: `path`, what had to be understood to change this safely
 
 **Approach**
 
@@ -90,7 +90,7 @@ One sentence, under 20 words. The user-visible outcome of this chunk.
 Three lines, same field names. Use the full format the moment a path gets shortened to fit.
 
 ```markdown
-Plan N/M (small) — Goal: <one line>.
+Plan N/M (small), Goal: <one line>.
 
 Files: `path:line`, `path:line`. Reuse: <the pattern, at path:line>.
 
@@ -102,7 +102,7 @@ Verify: `<command>` → <expected number>.
 Printed after the commit. It is the run's log line for a human auditing later.
 
 ```markdown
-## Result — chunk N/M (<small|medium>): <slice name>
+## Result: chunk N/M (<small|medium>) · <slice name>
 
 **Built**
 
@@ -128,7 +128,7 @@ Printed after the commit. It is the run's log line for a human auditing later.
 
 **Commit**
 
-- `<short sha>` — subject is this chunk's Map line
+- `<short sha>`, subject is this chunk's Map line
 
 **Decisions**
 

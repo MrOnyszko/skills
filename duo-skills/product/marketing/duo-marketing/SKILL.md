@@ -22,7 +22,7 @@ when a message came out wrong. Skip both files if they are missing.
 - **Upstream before downstream**: Core messaging always comes before channels and tactics
 - **Belief building**: Marketing changes what prospects believe, one belief at a time, in a deliberate order
 - **Claim/Proof model**: Every marketing argument = a claim backed by ethos, pathos, and logos
-- **Argument over topic**: Always take a stance. Don't just educate — persuade
+- **Argument over topic**: Always take a stance. Don't just educate, persuade
 - **Ladder of Importance**: Sell prospects on what matters before selling the product
 - **Customer journey**: Awareness → Consideration → Decision. Each stage requires different beliefs
 - **Plan before create**: Always build the content plan before producing individual pieces
@@ -70,13 +70,13 @@ If the file is present, answers come from it and the agent asks only about blank
 | 2 | Existing Beliefs | `{name}-marketing/02-existing-beliefs.md` |
 | 3 | Required Beliefs | `{name}-marketing/03-required-beliefs.md` |
 | 4 | Content Plan | `{name}-marketing/04-content-plan.md` |
-| 5 | Marketing Content | `{name}-marketing/marketing-content/{stage}/{type}/{piece}/` — `index.md` (content) + `brief.md` (metadata) |
+| 5 | Marketing Content | `{name}-marketing/marketing-content/{stage}/{type}/{piece}/`, `index.md` (content) + `brief.md` (metadata) |
 
 `{stage}` is `01-awareness`, `02-consideration`, or `03-decision`; `{type}` is the content format (e.g. `email`, `blog-post`); `{piece}` is the piece slug (e.g. `01-intro-problem`). Each piece folder holds `index.md` (the published content) and `brief.md` (the metadata).
 
 ---
 
-## Step 1 — Determine Intent
+## Step 1: Determine Intent
 
 First, resolve the project name and check for a session input file (`marketing-session-input.md`) in the
 current working directory.
@@ -107,7 +107,7 @@ IF user wants to produce marketing content:
   → Use `sub-skills/duo-mk-marketing-content/SKILL.md`
 
 IF user wants to run the full pipeline:
-  → Guide them through skills 1–5 in order.
+  → Guide them through skills 1 to 5 in order.
 
 IF intent is unclear → ask clarifying questions.
 
@@ -115,7 +115,7 @@ IF intent is unclear → ask clarifying questions.
 
 ---
 
-## Step 2 — Load the Skill
+## Step 2: Load the Skill
 
 Use the Read tool to load the relevant skill file from the `sub-skills/` directory. Follow its steps exactly.
 
@@ -125,7 +125,7 @@ The skill file handles all inputs, process steps, output formatting, and handoff
 
 ---
 
-## Step 3 — Manage Data Handoff
+## Step 3: Manage Data Handoff
 
 Track outputs between skills. Pass relevant outputs forward:
 
@@ -144,14 +144,14 @@ confirms. Mark the missing input `(assumption)` in the downstream file.
 
 ---
 
-## Step 4 — Apply the skill's checklist
+## Step 4: Apply the skill's checklist
 
 Each sub-skill has its own checklist before it writes a file. That checklist is the gate. Do not apply a
 content checklist to a belief map. The ethos, pathos, and logos check belongs to duo-mk-marketing-content only.
 
 ---
 
-## Step 5 — Confirm and stop
+## Step 5: Confirm and stop
 
 After each skill completes:
 
@@ -174,5 +174,5 @@ Run skills in this order for best results:
 5. duo-mk-marketing-content   → produces content that bridges the gap
 ```
 
-Skills 1–4 outputs should be passed as context into Skill 5. Stop after each skill and confirm before
+Skills 1 to 4 outputs should be passed as context into Skill 5. Stop after each skill and confirm before
 starting the next.

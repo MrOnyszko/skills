@@ -43,15 +43,15 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 - DO NOT create these files for small work. Run the Gate (Step 2) first and write nothing if it fails.
   Big-plan creep on a one-session feature is the failure mode to design against.
 - DO NOT enumerate the whole feature as chunks up front. Name only the CURRENT milestone's chunks. Later
-  milestones get a `done when` line and nothing else. Chunks get written as you learn — that is the point.
+  milestones get a `done when` line and nothing else. Chunks get written as you learn. That is the point.
 - DO NOT put code, diffs, file-by-file notes, or Plan blocks in `plan.md`. Test every line: *would this
   still be true if the implementation changed twice?* If no → `map.md` or a handoff file.
-- DO NOT edit `plan.md` often. Only on milestone close, a sequencing change, or a scope change — and each
+- DO NOT edit `plan.md` often. Only on milestone close, a sequencing change, or a scope change, and each
   write appends one change-log line. Never silently edit, never rewrite history.
 - DO ask "is the approach still right?" at every milestone close and record the answer, even "yes,
   unchanged". That question is the whole reason the file exists.
 - DO keep the budgets: `plan.md` ≤120 lines, `map.md` one line per chunk, one milestone section ≤40 lines.
-  Over budget means SPLIT into another feature folder — not compress the wording.
+  Over budget means SPLIT into another feature folder, not compress the wording.
 - DO keep one invariant list. IF `spec.md` exists, `plan.md` points to its *Invariants* and does not copy
   them. Two lists drift.
 - DO NOT implement, refactor, or review code in this skill. Plan and record only.
@@ -64,7 +64,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 1 — Resolve slug, mode, what exists
+## Step 1: Resolve slug, mode, what exists
 
 1. `<slug>`: given in the request. ELSE derive a short kebab-case name from the feature (e.g.
    `powerline-ctx-segment`) and confirm it in one line.
@@ -80,7 +80,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 2 — Gate (create only)
+## Step 2: Gate (create only)
 
 Answer in one line each, from the request or from the code:
 
@@ -88,13 +88,13 @@ Answer in one line each, from the request or from the code:
 - will it span more than one session?
 - does it cross more than two layers (data + state + UI, CLI + core + tests, …)?
 
-IF fewer than two are yes → say "this fits in plain duo — no plan.md/map.md", give the reason in one line,
+IF fewer than two are yes → say "this fits in plain duo, no plan.md/map.md", give the reason in one line,
 and STOP. Write no files.
 ELSE → Next: Step 3.
 
 ---
 
-## Step 3 — Ask once (create only)
+## Step 3: Ask once (create only)
 
 Ask in ONE message, and skip anything the code or the existing files already answer:
 
@@ -112,10 +112,10 @@ corrections instead of asking cold.
 
 ---
 
-## Step 4 — Write `plan.md`
+## Step 4: Write `plan.md`
 
 ```markdown
-# Big plan — <slug>
+# Big plan: <slug>
 
 Updated: <YYYY-MM-DD>
 Status: active | blocked | paused
@@ -124,7 +124,7 @@ Milestone gate: <what must pass before a milestone may be called done>
 
 ## Outcome
 
-<2–3 lines: what exists at the end that does not today, in user-visible terms>
+<2 to 3 lines: what exists at the end that does not today, in user-visible terms>
 
 ## Not doing
 
@@ -132,7 +132,7 @@ Milestone gate: <what must pass before a milestone may be called done>
 
 ## Approach
 
-- <3–6 moves, in order, one line each, plus why this order>
+- <3 to 6 moves, in order, one line each, plus why this order>
 
 ## Invariants: must hold after every chunk
 
@@ -178,24 +178,24 @@ Filling it in:
 
 ---
 
-## Step 5 — Write `map.md`
+## Step 5: Write `map.md`
 
 ```markdown
-# Map — <slug>
+# Map: <slug>
 
 Updated: <YYYY-MM-DD>
 Done: 0/6
 Blocked: none
 
-Legend: [x] verified · [>] in progress · [ ] next · [-] dropped · (?) needs a plan — the shared legend,
-defined in duo's *Format — Map*. Same marks, same meaning, no local variants.
+Legend: [x] verified · [>] in progress · [ ] next · [-] dropped · (?) needs a plan, the shared legend,
+defined in duo's *Format, Map*. Same marks, same meaning, no local variants.
 
-## M1 — <milestone name>  (done when: <observable outcome>)
+## M1: <milestone name>  (done when: <observable outcome>)
 
 - [ ] 1. <chunk title> · <file:line or path tbd> · <spec §X or none> · thread: <name or unassigned>
 - [ ] 2. <probe the risky thing> · path tbd · <spec §X or none> · thread: unassigned
 
-## M2 — <milestone name>  (done when: <observable outcome>)
+## M2: <milestone name>  (done when: <observable outcome>)
 
 (chunks named when M2 becomes current)
 ```
@@ -203,9 +203,9 @@ defined in duo's *Format — Map*. Same marks, same meaning, no local variants.
 Filling it in:
 
 - One line per chunk, always: `status. title · file:line or path tbd · spec §X or none · thread`.
-  Longer than that means a Plan block leaked out — move it.
-- Number chunks continuously across milestones, so `chunks 1–6` in `plan.md` stays meaningful.
-- Put the probe for each named risk early in its milestone — cheaper to prove than to re-plan. It is an
+  Longer than that means a Plan block leaked out, move it.
+- Number chunks continuously across milestones, so `chunks 1 to 6` in `plan.md` stays meaningful.
+- Put the probe for each named risk early in its milestone, cheaper to prove than to re-plan. It is an
   ordinary chunk with an ordinary `[x]`, earned the same way as every other line: duo verifies it, the human
   approves it. Write what it proved onto the matching *Risks* line in `plan.md`, so the next reader knows
   which risks are dead. A probe that ran but was never ticked is an open question nobody owns. Update mode
@@ -216,20 +216,20 @@ Filling it in:
 - IF `spec.md` exists → its *Slices* section seeds M1's lines, and every Map line names the spec section in
   its `spec §X` slot, like `spec §Interfaces`. Use `none` when no section applies. Sections are named, not
   numbered, so the citation survives a re-cut.
-- Dropped chunks stay as `[-] … — dropped: <reason>`. Deleting them loses the reason.
+- Dropped chunks stay as `[-] …, dropped: <reason>`. Deleting them loses the reason.
 
 Then report: print both paths, the current milestone with its gate, and the first 3 chunks. Ask for
-approval of the **slice order only** (not their detail — that is duo's Step 3 job). Then continue in duo
+approval of the **slice order only** (not their detail; that is duo's Step 3 job). Then continue in duo
 on chunk 1.
 
 → Next: duo Step 3
 
 ---
 
-## Step 6 — Update mode (maintenance, not rewriting)
+## Step 6: Update mode (maintenance, not rewriting)
 
 1. Re-verify before trusting anything: run the `Verify` command from `plan.md`, run `git status`, and
-   compare the code against `map.md`. Tick lines that are actually done. Reality wins — say what changed.
+   compare the code against `map.md`. Tick lines that are actually done. Reality wins. Say what changed.
    Name any probe chunk that ran but was never ticked, and any risk still carrying no probe. IF a
    *Sequencing decisions* entry has been reversed in the code: that is a superseded decision. Say so, and
    append a change-log line rather than quietly rewriting the entry.
@@ -247,7 +247,7 @@ on chunk 1.
 
 ---
 
-## Step 7 — Status mode (read only, ≤12 lines)
+## Step 7: Status mode (read only, ≤12 lines)
 
 Read `map.md` and each `*-handoff.md` (`Thread:`, `Next chunk`). Print at most: done count, current
 milestone and its gate, threads in progress (name, chunk, last touched), anything blocked, the next 3

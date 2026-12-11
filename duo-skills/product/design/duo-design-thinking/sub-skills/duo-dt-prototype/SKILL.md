@@ -1,10 +1,10 @@
 ---
 name: duo-dt-prototype
-description: Phase 4 of duo design thinking — scope and design each shortlisted screen, then build the prototype in the chosen technology.
+description: Phase 4 of duo design thinking. Scope and design each shortlisted screen, then build the prototype in the chosen technology.
 disable-model-invocation: true
 ---
 
-# Duo design thinking — Prototype
+# Duo design thinking: Prototype
 
 Phase 4 of six. Decide what each shortlisted idea must prove, design every screen with exact values and real
 copy, then build the prototype in the chosen technology. Run it from the `duo-design-thinking` master, or
@@ -42,7 +42,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 1 — Read the shortlist
+## Step 1: Read the shortlist
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
@@ -53,14 +53,14 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 2 — Scope each idea
+## Step 2: Scope each idea
 
 For every shortlisted idea, decide in one line each:
 
 - the one key screen or interaction that carries the idea
 - single screen or short flow
-- fidelity — `lo` for a flow question, `mid` or `hi` only when looks matter to the question
-- device — phone (375) or desktop (1440)
+- fidelity, `lo` for a flow question, `mid` or `hi` only when looks matter to the question
+- device, phone (375) or desktop (1440)
 - what it must prove, as one sentence the Test phase can actually check
 
 IF the question is "can a first-timer find it?" → `lo` fidelity is enough. Do not spend fidelity on a flow
@@ -70,18 +70,18 @@ question.
 
 ---
 
-## Step 3 — Design each screen on paper
+## Step 3: Design each screen on paper
 
 Do this before any HTML. One block per screen, and every value exact.
 
 Write `duo/design/<slug>/04-design.md`:
 
 ```markdown
-# Design — <slug>
+# Design: <slug>
 
 ## Design system
 
-<tokens, real component names, tone — copied from the project, not invented>
+<tokens, real component names, tone, copied from the project, not invented>
 
 ## <Screen name>
 
@@ -90,7 +90,7 @@ Write `duo/design/<slug>/04-design.md`:
 - Platform: <375 | 1440>
 - Layout: <one job for this screen, and the single primary action>
 - Exact values: <px, colours, the real token or component name for each element>
-- Copy: <headline, labels, CTA verb, helper, empty state — the real strings>
+- Copy: <headline, labels, CTA verb, helper, empty state, the real strings>
 - States present: <empty · loading · error · success>
 - Hook: <the psychology hook used, and why>
 - Accessibility: <contrast, focus order, tap targets, dual-coded state>
@@ -104,7 +104,7 @@ Empty and error states are not optional. The empty state is usually the screen n
 
 ---
 
-## Step 4 — Build the prototype
+## Step 4: Build the prototype
 
 1. Ask the human which technology to use: HTML (default), or another one they name. Record the choice in
    `04-readme.md`.
@@ -119,12 +119,12 @@ Empty and error states are not optional. The empty state is usually the screen n
 
 ---
 
-## Step 5 — Write the readme, gate, and hand off
+## Step 5: Write the readme, gate, and hand off
 
 Write `duo/design/<slug>/04-readme.md`:
 
 ```markdown
-# Prototype — <slug>
+# Prototype: <slug>
 
 What it demonstrates: <the question each screen answers>
 What is NOT included: <what a viewer must not assume works>
@@ -136,7 +136,7 @@ Technology: <HTML, React, Figma, paper, etc.>
 1. Every screen opens, the nav reaches it, and it answers its question. Then ask the phase question: **"Does
    this answer what it was meant to?"**
 2. Ask: "Anything from Ideate or Define we should revisit?" IF yes → go back, bump `iteration`, and record
-   `Changed: <date> — <what> — <why>`.
+   `Changed: <date> · <what> · <why>`.
 3. Collect the `Learned` lines from building and testing the prototype. They are the durable output of a
    throwaway artifact.
 4. Confirm in this shape:
@@ -144,7 +144,7 @@ Technology: <HTML, React, Figma, paper, etc.>
    ```text
    Prototype done. 3 screens in duo/design/<slug>/04-prototype/, one question each.
    Learned: the empty state is where people got lost.
-   Next: Test — that means other people clicking it, not you. Continue?
+   Next: Test, that means other people clicking it, not you. Continue?
    ```
 
 5. Only after an explicit yes → update `state.md`: `Phase: test`, artefacts written, open questions.

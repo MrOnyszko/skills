@@ -19,15 +19,15 @@ they are missing.
 ## Rules
 
 - DO NOT plan content without reading core messaging, existing beliefs, and required beliefs outputs
-- DO NOT skip journey stages — each must have at least one piece
+- DO NOT skip journey stages, each must have at least one piece
 - DO NOT assign content to stages without identifying which required belief it targets
-- DO NOT list generic content types — each piece needs a specific purpose and argument
+- DO NOT list generic content types, each piece needs a specific purpose and argument
 - DO group the required beliefs into 2 to 4 themes. Each piece covers one theme and one or more beliefs.
   List any belief not covered in a `Gaps` section.
 
 ---
 
-## Step 1 — Resolve the project and read the inputs
+## Step 1: Resolve the project and read the inputs
 
 1. Resolve the project name: orchestrator, `marketing-session-input.md`, an existing `*-marketing/` folder,
    or ask once.
@@ -39,7 +39,7 @@ they are missing.
 
 ---
 
-## Step 2 — Confirm the project name
+## Step 2: Confirm the project name
 
 Use the name resolved in Step 1. Do not ask again unless it is missing.
 
@@ -47,7 +47,7 @@ Use the name resolved in Step 1. Do not ask again unless it is missing.
 
 ---
 
-## Step 3 — Plan Awareness Stage
+## Step 3: Plan Awareness Stage
 
 Review the Awareness section from required beliefs output.
 
@@ -56,13 +56,13 @@ For each required belief at this stage, decide:
 2. **Primary argument**: One sentence summarizing what this piece argues
 3. **Entry point**: Which existing belief or misconception does this piece address first?
 
-List 2–4 pieces. Each must target at least one specific required belief.
+List 2 to 4 pieces. Each must target at least one specific required belief.
 
 → Next: Step 4
 
 ---
 
-## Step 4 — Plan Consideration Stage
+## Step 4: Plan Consideration Stage
 
 Review the Consideration section from required beliefs output.
 
@@ -71,13 +71,13 @@ For each required belief at this stage, decide:
 2. **Primary argument**: One sentence summarizing what this piece argues
 3. **Key proof elements**: Which proof types (ethos, pathos, logos) does this piece emphasize?
 
-List 2–4 pieces. Each must target at least one specific required belief.
+List 2 to 4 pieces. Each must target at least one specific required belief.
 
 → Next: Step 5
 
 ---
 
-## Step 5 — Plan Decision Stage
+## Step 5: Plan Decision Stage
 
 Review the Decision section from required beliefs output.
 
@@ -86,13 +86,13 @@ For each required belief at this stage, decide:
 2. **Primary argument**: One sentence summarizing what this piece argues
 3. **Objection addressed**: Which skeptical belief or risk concern does this piece neutralize?
 
-List 2–4 pieces. Each must target at least one specific required belief.
+List 2 to 4 pieces. Each must target at least one specific required belief.
 
 → Next: Step 6
 
 ---
 
-## Step 6 — Sequence the Pieces
+## Step 6: Sequence the Pieces
 
 Arrange all pieces into a logical flow for each stage:
 
@@ -114,7 +114,7 @@ Number pieces within each stage: `01`, `02`, `03`. The folder name is `{number}-
 
 ---
 
-## Step 7 — Save Output
+## Step 7: Save Output
 
 Save to `{name}-marketing/04-content-plan.md` in the current working directory. If the directory doesn't
 exist, create it. Before writing the file, show the draft in chat and ask: "Save this?" Only write after an
@@ -135,7 +135,7 @@ IF any check fails → revise before writing.
 
 ---
 
-## Step 8 — Write Output to File
+## Step 8: Write Output to File
 
 Write the output using this structure:
 
@@ -209,10 +209,10 @@ Write the output using this structure:
 
 ---
 
-## Step 9 — Confirm and Handoff
+## Step 9: Confirm and Handoff
 
 Confirm the output with the user. Then:
 
-> "Content Plan complete. Output saved to `{name}-marketing/04-content-plan.md`. This plan defines [N] pieces across [N] stages. Run skill duo-mk-marketing-content to produce individual pieces — use this plan as your brief for each one."
+> "Content Plan complete. Output saved to `{name}-marketing/04-content-plan.md`. This plan defines [N] pieces across [N] stages. Run skill duo-mk-marketing-content to produce individual pieces, use this plan as your brief for each one."
 
 Pipeline position: **fourth**. Output feeds: duo-mk-marketing-content. Input expects: duo-mk-core-messaging + duo-mk-existing-beliefs + duo-mk-required-beliefs.

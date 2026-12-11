@@ -6,7 +6,7 @@ on: duo's chunk `Done when` lines and duo-code-review's contract check both trac
 ## Document header
 
 ```markdown
-# <feature> — user stories
+# <feature>: user stories
 
 Status: <planning | building>
 Stack: <project and framework>
@@ -23,7 +23,7 @@ pattern the feature follows. Without this the stories read as abstract wishes.
 ## One story
 
 ````markdown
-### US1 — <title>
+### US1: <title>
 
 **As a** <role>
 **I want** <what>
@@ -58,9 +58,9 @@ flowchart TD
 
 ## Special stories
 
-- **Reuse story** — "reuse <existing screen> for <purpose>", naming the screen and stating that no new screen
+- **Reuse story**, "reuse <existing screen> for <purpose>", naming the screen and stating that no new screen
   is built. These are the stories duo implements first.
-- **Data-model story** — a story addressed to the developer, giving the persistent schema, entities, enums,
+- **Data-model story**, a story addressed to the developer, giving the persistent schema, entities, enums,
   relations, foreign keys, serialisation, and any default rows, plus a Mermaid ER diagram.
 
 ## Closing sections
@@ -74,7 +74,7 @@ flowchart TD
 
 ## Confirmed decisions
 
-1. **<decision>** — <rationale, and which stories depend on it>.
+1. **<decision>**, <rationale, and which stories depend on it>.
 ```
 
 The traceability table is what makes a scope cut honest: a story with no feature area is a story nobody

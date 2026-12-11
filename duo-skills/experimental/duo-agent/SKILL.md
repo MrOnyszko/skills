@@ -63,7 +63,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
 
 ---
 
-## Step 1 — Can this run unattended?
+## Step 1: Can this run unattended?
 
 1. Resume check: `ls duo/features/` if it exists.
    - IF `contract.md` exists with `Status: approved`, covers this request, and has a recorded `Baseline` →
@@ -87,7 +87,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
 
 ---
 
-## Step 2 — The contract (the one human moment)
+## Step 2: The contract (the one human moment)
 
 1. Restate the request in one paragraph.
 2. Present the Map: the slices, in rough order.
@@ -104,7 +104,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
 
 ---
 
-## Step 3 — Rehearse the contract
+## Step 3: Rehearse the contract
 
 1. Run every `check:` command against the untouched code.
 2. New-behaviour lines should be red. A green new-behaviour line means the check is fake or the feature
@@ -119,7 +119,7 @@ This skill does not own these formats. Read the file, follow its shape, never re
 
 ---
 
-## Step 4 — Build the chunk
+## Step 4: Build the chunk
 
 Loop this, Step 5, and Step 6 once per Map line.
 
@@ -140,7 +140,7 @@ Loop this, Step 5, and Step 6 once per Map line.
 
 ---
 
-## Step 5 — Review the chunk
+## Step 5: Review the chunk
 
 Cheapest check first. Stop paying as soon as one fails.
 
@@ -158,7 +158,7 @@ Cheapest check first. Stop paying as soon as one fails.
 
 ---
 
-## Step 6 — Commit with proof
+## Step 6: Commit with proof
 
 1. Stage only the contract's files. IF unexpected changes appear → stop.
 2. Write the commit message in the proof shape from `references/audit.md`. The subject is the Map line,
@@ -173,7 +173,7 @@ Cheapest check first. Stop paying as soon as one fails.
 
 ---
 
-## Step 7 — Wrap up and audit
+## Step 7: Wrap up and audit
 
 1. Print the audit, answering three questions in order, in the shape from `references/audit.md`:
    did it do what was asked, did it stay in scope, is the proof real.

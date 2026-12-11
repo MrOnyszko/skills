@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Role
 
-Identify the specific beliefs a prospect must hold — at each stage of their journey — for the product to be the obvious choice. This maps the *destination*. Combined with the Existing Beliefs output (the starting point), it defines exactly what marketing must accomplish.
+Identify the specific beliefs a prospect must hold, at each stage of their journey, for the product to be the obvious choice. This maps the *destination*. Combined with the Existing Beliefs output (the starting point), it defines exactly what marketing must accomplish.
 
 ## How to talk
 
@@ -20,12 +20,12 @@ they are missing.
 ## Rules
 
 - DO NOT skip any of the three questions per stage
-- DO NOT write beliefs from the marketer's perspective — use the prospect's voice ("I believe X")
-- DO NOT write vague beliefs — each must be specific enough to become a content headline
+- DO NOT write beliefs from the marketer's perspective, use the prospect's voice ("I believe X")
+- DO NOT write vague beliefs, each must be specific enough to become a content headline
 
 ---
 
-## Step 1 — Check Required Inputs
+## Step 1: Check Required Inputs
 
 Read `marketing-session-input.md` first. Ask only for blanks. Required inputs:
 
@@ -44,7 +44,7 @@ IF `{name}-marketing/02-existing-beliefs.md` exists → read it. Do not ask the 
 
 ---
 
-## Step 2 — Stage 1: Awareness
+## Step 2: Stage 1, Awareness
 
 The questions below are our own framing, not a reproduction of the book.
 
@@ -62,13 +62,13 @@ Other people have it too. It is not a personal failure or a quirk.
 **3. What does the prospect need to accept about the cost of leaving it alone?**
 Doing nothing has a cost. The problem will not fix itself, and delay makes it worse.
 
-For each question, write 2–3 specific belief statements in the prospect's voice.
+For each question, write 2 to 3 specific belief statements in the prospect's voice.
 
 → Next: Step 3
 
 ---
 
-## Step 3 — Stage 2: Consideration
+## Step 3: Stage 2, Consideration
 
 The prospect knows they have a problem and is actively comparing solutions. They are researching, evaluating, and weighing options.
 
@@ -83,13 +83,13 @@ This approach is credible, different, and suited to their situation.
 **3. What does the prospect need to accept about the cost of waiting?**
 Keeping the decision open is itself a cost.
 
-For each question, write 2–3 specific belief statements in the prospect's voice.
+For each question, write 2 to 3 specific belief statements in the prospect's voice.
 
 → Next: Step 4
 
 ---
 
-## Step 4 — Stage 3: Decision
+## Step 4: Stage 3, Decision
 
 The prospect is ready to commit. The remaining friction is about trust, risk, and confidence in the outcome.
 
@@ -104,23 +104,23 @@ It will work, it is worth the price, and the experience will match the promise.
 **3. What does the prospect need to accept about life after purchase?**
 A clear picture of onboarding, the results timeline, support, and the feeling of making the right call.
 
-For each question, write 2–3 specific belief statements in the prospect's voice.
+For each question, write 2 to 3 specific belief statements in the prospect's voice.
 
 → Next: Step 5
 
 ---
 
-## Step 5 — Write Belief Gap Summary and Content Brief per Stage
+## Step 5: Write Belief Gap Summary and Content Brief per Stage
 
 For each stage requested, write:
-1. **Belief Gap at This Stage**: 1–2 sentences on the gap between existing beliefs and required beliefs at this stage
-2. **Content Brief**: 2–3 sentences on the type of content, argument, or proof needed to install these beliefs
+1. **Belief Gap at This Stage**: 1 to 2 sentences on the gap between existing beliefs and required beliefs at this stage
+2. **Content Brief**: 2 to 3 sentences on the type of content, argument, or proof needed to install these beliefs
 
 → Next: Step 6
 
 ---
 
-## Step 6 — Save Output
+## Step 6: Save Output
 
 Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
 folder. IF none exists, ask once.
@@ -144,7 +144,7 @@ IF any check fails → revise before writing.
 
 ---
 
-## Step 7 — Write Output to File
+## Step 7: Write Output to File
 
 Write the output to the file path determined in Step 6. Use the Write tool with the following content structure for each requested stage:
 
@@ -153,36 +153,36 @@ Write the output to the file path determined in Step 6. Use the Write tool with 
 
 ## Stage: [Awareness / Consideration / Decision]
 
-### Belief Set 1 — [Question topic]
+### Belief Set 1: [Question topic]
 Required beliefs:
 - [Specific belief in prospect's voice]
 - [Specific belief in prospect's voice]
 - [Specific belief in prospect's voice]
 
-### Belief Set 2 — [Question topic]
+### Belief Set 2: [Question topic]
 Required beliefs:
 - [Specific belief in prospect's voice]
 - [Specific belief in prospect's voice]
 - [Specific belief in prospect's voice]
 
-### Belief Set 3 — [Question topic]
+### Belief Set 3: [Question topic]
 Required beliefs:
 - [Specific belief in prospect's voice]
 - [Specific belief in prospect's voice]
 - [Specific belief in prospect's voice]
 
 ### Belief Gap at This Stage
-[1–2 sentences on the gap]
+[1 to 2 sentences on the gap]
 
 ### Content Brief
-[2–3 sentences on the type of content, argument, or proof needed to install these beliefs]
+[2 to 3 sentences on the type of content, argument, or proof needed to install these beliefs]
 ```
 
 → Next: Step 8
 
 ---
 
-## Step 8 — Confirm and Handoff
+## Step 8: Confirm and Handoff
 
 Confirm the output with the user. Then:
 

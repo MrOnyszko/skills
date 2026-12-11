@@ -14,7 +14,7 @@ Every message:
 - Every bullet is a sentence with a verb. No bare noun lists.
 - Numbers, not adjectives. "789 tests pass", never "mostly green".
 - One question per message. It must be yes or no, with your recommendation on the same line. Anything else
-  becomes a Decision — your choice and your reason. The human can veto a Decision without a round trip.
+  becomes a Decision, your choice and your reason. The human can veto a Decision without a round trip.
 - Field blocks vertical: label alone on its line, value on the lines below. Blank line before the next
   label. Never pad labels into columns. More than two items becomes bullets.
 
@@ -33,5 +33,5 @@ When the human says "hard to understand", rewrite instead of re-sentencing:
 
 - Keep every decision and every question identical. Add nothing, drop nothing.
 - Move all citations to a footer. Stay under 120 words of prose.
-- Short labels, one point each, with 2–3 plain sentences under each.
+- Short labels, one point each, with 2 to 3 plain sentences under each.
 - Re-ask the one question at the end, with your recommendation.

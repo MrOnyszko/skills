@@ -71,7 +71,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 - DO NOT call a line an invariant until something enforces it. If nothing does, it is a named gap in *Known
   gaps*, with a slice that closes it.
 - Every *Behaviour* line names a legal state from *State model*, or the feature is stateless. A behaviour
-  that starts from an illegal state is not a behaviour, it is a bug.
+  that starts from an illegal state is not a behaviour. It is a bug.
 - DO NOT ask the human cold. Propose a draft answer for every field and ask them to react to it. Blank
   questions get "you decide" back.
 - DO NOT ask more than one question in a message. Everything else is a Decision: your choice, your reason,
@@ -91,7 +91,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 0 — Resolve the feature and what exists
+## Step 0: Resolve the feature and what exists
 
 1. Read the request for: `slug`, mode (`create` / `update` / `status`), attached files, a design slug.
    IF no slug → derive a short kebab-case name from the feature and confirm it in one line.
@@ -108,7 +108,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 1 — Read everything, then ask what is left
+## Step 1: Read everything, then ask what is left
 
 1. Read the sources in the table above, skipping what does not exist. Read the actual code for the area, not
    only its file names: the closest working analogue, end to end. Same for `contribution/`: the concern
@@ -128,7 +128,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 2 — Design it together
+## Step 2: Design it together
 
 Work the sections in order, and do not skip ahead: behaviour before data, data before state model, state model
 before interfaces, interfaces before errors and tests. Each pass is short: you propose, the human reacts.
@@ -169,7 +169,7 @@ Two rules during this step:
 
 ---
 
-## Step 3 — Write `spec.md`
+## Step 3: Write `spec.md`
 
 Use the template in `references/spec-template.md`. Keep the field names. Write `none` rather than dropping a
 field. The template also holds the filling rules.
@@ -178,7 +178,7 @@ field. The template also holds the filling rules.
 
 ---
 
-## Step 4 — Walk it with the human (the gate)
+## Step 4: Walk it with the human (the gate)
 
 Do not send the file and say "let me know". The walk is the only length check this file gets: if it cannot be
 read back in three passes without the human's attention breaking, it is either padded or it is two features.
@@ -208,7 +208,7 @@ that survived.
 
 ---
 
-## Step 5 — Hand off
+## Step 5: Hand off
 
 Pick the exit by the size of the thing:
 

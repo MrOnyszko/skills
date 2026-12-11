@@ -1,6 +1,6 @@
 ---
 name: duo-prototype
-description: Throwaway HTML prototypes — one self-contained index.html, one screen at a time, with a question it must answer. Writes only inside duo/prototypes/.
+description: Throwaway HTML prototypes. One self-contained index.html, one screen at a time, with a question it must answer. Writes only inside duo/prototypes/.
 disable-model-invocation: true
 ---
 
@@ -33,24 +33,24 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 - DO NOT touch `src/`, app files, package manifests, or anything real. A prototype lives only under
   `duo/prototypes/`. Lifting prototype code into the app is a separate, explicit decision.
 - DO NOT use lorem ipsum, `foo`, `bar`, `John Doe`, or `1234`. Real strings, plausible names, real currency
-  and date formats. Fake words hide real layout problems — this is the number one prototype failure.
+  and date formats. Fake words hide real layout problems. This is the number one prototype failure.
 - DO NOT build the happy path only. Every screen gets its empty state, and anything that can fail gets an
   error state. The empty state is usually the screen nobody had thought about.
 - DO fake everything: data inline, actions mocked with a delay and a toast, `localStorage` so "does my work
   stick?" is testable. Never wire a backend, a real API, or a real login.
 - DO keep it one self-contained file: inline CSS and JS, no build step, no npm, no framework. CDN libraries
-  (Tailwind, Chart.js, an icon set) only when the human asks — then say so in the `Stack` line. Icons are
+  (Tailwind, Chart.js, an icon set) only when the human asks, then say so in the `Stack` line. Icons are
   inline SVG or emoji; images are CSS gradients or SVG shapes unless real assets are provided.
 - DO NOT invent a parallel visual style: read the project's real tokens, colours, type, and spacing first and
   reuse them. If the project has none, reuse `duo/prototypes/_tokens.md` (create it once) so prototypes do
   not each pick a new palette.
 - DO state fidelity and `Not proven` every time you report. A prototype misleads when a viewer thinks it
   proves more than it does.
-- DO one screen at a time, then open it and get eyes on it — same discipline as duo chunks.
+- DO one screen at a time, then open it and get eyes on it, same discipline as duo chunks.
 - DO NOT prototype what a sentence or a napkin sketch would settle. Run the Gate (Step 1) first.
 - DO keep the budgets: a screen ≤~120 lines, `index.html` ≤~600 lines, `_design.md` ≤~40 lines. Over budget
-  means split into another prototype, or build it for real — not squeeze the wording.
-- DO start the file with `<!-- PROTOTYPE — throwaway, not production code -->`.
+  means split into another prototype, or build it for real, not squeeze the wording.
+- DO start the file with `<!-- PROTOTYPE, throwaway, not production code -->`.
 
 ## Files
 
@@ -60,17 +60,17 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 
 ---
 
-## Step 1 — Scope, and the Gate
+## Step 1: Scope, and the Gate
 
 1. Mode: `create`, `iterate`, or `decide` from the request. Default `create`.
    IF mode is `decide` → Step 6 now. Do not ask the Step 1 questions.
 2. `<slug>`: a kebab-case name for what is being tried (e.g. `settings-redesign`). Confirm in one line.
 3. Ask in ONE message, skipping anything already answered:
-   - **Question** — the one thing this must answer ("can a first-timer find import?")
-   - **Screens** — which screens, in what order
-   - **Fidelity** — `lo` (grey boxes, real copy) | `mid` (styled, with states) | `hi` (looks shippable)
-   - **Device** — phone (375) | desktop (1440) | both
-   - **Flow** — click-through | single static screen
+   - **Question**, the one thing this must answer ("can a first-timer find import?")
+   - **Screens**, which screens, in what order
+   - **Fidelity**, `lo` (grey boxes, real copy) | `mid` (styled, with states) | `hi` (looks shippable)
+   - **Device**, phone (375) | desktop (1440) | both
+   - **Flow**, click-through | single static screen
 4. Gate: IF the question is answerable in conversation or a text sketch → say so, describe it in 3 lines,
    and STOP. IF the ask is several competing ideas to compare with real users, or a polished stakeholder
    pitch → say this needs a proper prototype phase rather than a quick one, and STOP.
@@ -80,7 +80,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 
 ---
 
-## Step 2 — Tokens and design system
+## Step 2: Tokens and design system
 
 1. Look for the project's real style: design tokens, theme file, CSS variables, component library docs, or
    the screens of the running app. Record colour, type face and scale, spacing unit, radius, and one
@@ -96,10 +96,10 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../ref
 
 ---
 
-## Step 3 — Prototype plan
+## Step 3: Prototype plan
 
 ```markdown
-## Prototype plan — <slug>
+## Prototype plan: <slug>
 
 **Question**
 
@@ -142,12 +142,12 @@ OK to build screen 1?
 
 ---
 
-## Step 4 — Screen plan, then build one at a time
+## Step 4: Screen plan, then build one at a time
 
 Plan the screen in this block before writing HTML:
 
 ```markdown
-**Screen 2/4 — <name>**
+**Screen 2/4, <name>**
 
 **Purpose**
 
@@ -160,7 +160,7 @@ What a visitor understands in 3 seconds.
 
 **Copy**
 
-- <headline, labels, CTA, helper, empty state — the real strings>
+- <headline, labels, CTA, helper, empty state, the real strings>
 
 **Interacts**
 
@@ -182,17 +182,17 @@ per screen (hash-navigable) → inline `<script>` with data, state, render, acti
 The fake-it patterns to reuse (keep them identical across prototypes):
 
 ```javascript
-const DATA = [/* 5–8 plausible records, real formats */];
+const DATA = [/* 5 to 8 plausible records, real formats */];
 const S = Object.assign({ /* defaults */ }, JSON.parse(localStorage.getItem('proto-<slug>') || '{}'));
 const save = () => localStorage.setItem('proto-<slug>', JSON.stringify(S));
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function act(label, fn) { toast(`${label}…`); await wait(450); fn(); toast(`${label} done`); }
-addEventListener('hashchange', render);   // #/screen — back/forward works, screens are linkable
+addEventListener('hashchange', render);   // #/screen, back/forward works, screens are linkable
 ```
 
 ---
 
-## Step 5 — Verify and report
+## Step 5: Verify and report
 
 The human's eyes are the verify command. Your job is to make looking cheap: one command to open, a nav that
 reaches every screen, no build step.
@@ -206,7 +206,7 @@ reaches every screen, no build step.
 3. Ask the human to click it and say what felt wrong. Their confusion is the finding, not the pixels.
 
 ```markdown
-## Result — <slug> · screen N/M
+## Result: <slug> · screen N/M
 
 **Built**
 
@@ -224,7 +224,7 @@ reaches every screen, no build step.
 
 **Learned**
 
-<what this settled — the only durable output of a prototype>
+<what this settled, the only durable output of a prototype>
 
 **Next**
 
@@ -233,13 +233,13 @@ screen N+1, one line. OK to continue?
 
 ---
 
-## Step 6 — Iterate, compare, decide
+## Step 6: Iterate, compare, decide
 
 1. `iterate`: change one thing per pass, re-open, report with the same Result block. Do not silently redesign
    neighbouring screens.
 2. Variants, only when the human wants alternatives: `a.html`, `b.html`, plus `compare.html` that opens both
    side by side. Keep the question identical across variants, or the comparison means nothing.
-3. `decide`: read the `Learned` lines you collected, state each decision in one line, and ask what is next —
+3. `decide`: read the `Learned` lines you collected, state each decision in one line, and ask what is next,
    write it up (duo-spec), build it for real (back to duo), iterate again, or throw it away.
 4. `Learned` lines are lesson candidates for duo Step 6, settled screens for a feature's `spec.md` via
    duo-spec update, or decisions for a feature's `plan.md` via duo-big-plan update. Offer them; never promote

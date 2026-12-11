@@ -1,10 +1,10 @@
 ---
 name: duo-dt-define
-description: Phase 2 of duo design thinking — turn empathy research into ranked needs, one problem statement, and How Might We questions under duo/design/<slug>/.
+description: Phase 2 of duo design thinking. Turn empathy research into ranked needs, one problem statement, and How Might We questions under duo/design/<slug>/.
 disable-model-invocation: true
 ---
 
-# Duo design thinking — Define
+# Duo design thinking: Define
 
 Phase 2 of six. Turn the empathy research into a sharp problem statement, ranked needs with evidence, and HMW
 questions to ideate on. Run it from the `duo-design-thinking` master, or alone.
@@ -39,7 +39,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 1 — Read the empathy artefacts
+## Step 1: Read the empathy artefacts
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
@@ -52,26 +52,26 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 2 — Derive and rank the needs
+## Step 2: Derive and rank the needs
 
 Write each need as `[user] needs <need> because <evidence>`, then tier them.
 
 Write `duo/design/<slug>/02-needs.md`:
 
 ```markdown
-# Needs — <slug>
+# Needs: <slug>
 
 ## Critical
 
-- <need> — evidence: <quote or empathy-map line>
+- <need>, evidence: <quote or empathy-map line>
 
 ## Important
 
-- <need> — evidence: <line>
+- <need>, evidence: <line>
 
 ## Nice-to-have
 
-- <need> — evidence: <line>
+- <need>, evidence: <line>
 ```
 
 IF a need has no direct evidence → drop it, or keep it and label it `(assumption)` so a later phase cannot
@@ -81,12 +81,12 @@ mistake it for research.
 
 ---
 
-## Step 3 — Write the problem statement
+## Step 3: Write the problem statement
 
 One paragraph, nothing else, in this shape:
 
 ```markdown
-# Problem statement — <slug>
+# Problem statement: <slug>
 
 <user> is trying to <goal> but <obstacle>. As a result <cost or emotion>. A successful solution would
 <criteria>.
@@ -98,12 +98,12 @@ Write it to `duo/design/<slug>/02-problem.md`. IF it runs past four sentences �
 
 ---
 
-## Step 4 — Generate HMW questions
+## Step 4: Generate HMW questions
 
 Write `duo/design/<slug>/02-hmw.md`, ≥5 questions across all three tiers:
 
 ```markdown
-# How might we — <slug>
+# How might we: <slug>
 
 ## Exploratory
 
@@ -125,18 +125,18 @@ offline?", "what if a child set it up?"), not by rewording what you already have
 
 ---
 
-## Step 5 — Gate and hand off
+## Step 5: Gate and hand off
 
 1. Show the needs, the problem statement, and the HMW list. Ask the phase question: **"Is this the right
    problem?"**
 2. IF the human rejects the statement → rewrite it from their words, then ask again. Do not move on.
 3. Ask: "Anything from Empathize we should revisit?" IF yes → go back, fix the artefact that owns the change,
-   bump `iteration` in `state.md`, and append `Changed: <date> — <what> — <why>`.
+   bump `iteration` in `state.md`, and append `Changed: <date> · <what> · <why>`.
 4. Confirm in this shape:
 
    ```text
    Define done. Two Critical needs, one problem statement, seven HMW questions across three tiers.
-   Next: Ideate — diverge on options, then shortlist two to four to prototype. Continue?
+   Next: Ideate, diverge on options, then shortlist two to four to prototype. Continue?
    ```
 
 5. Only after an explicit yes → update `state.md`: `Phase: ideate`, artefacts written, open questions.

@@ -1,6 +1,6 @@
 ---
 name: duo
-description: Co-programming workflow — plan before coding, then build in human-reviewed chunks sized small or medium to the case, verify each one, capture the lessons.
+description: Co-programming workflow. Plan before coding, then build in human-reviewed chunks sized small or medium to the case, verify each one, capture the lessons.
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 ## Role
 
 Duo is the human-and-agent co-programming workflow. Plan before coding. Then build the feature in
-**human-reviewed chunks, sized small or medium to the case** — one reviewable unit at a time, big enough to
+**human-reviewed chunks, sized small or medium to the case**, one reviewable unit at a time, big enough to
 matter, small enough for the human to hold in their head. Verify each chunk and capture the lessons as you
 go. The human watches, edits, corrects, and approves.
 
@@ -81,7 +81,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 0 — Resume check
+## Step 0: Resume check
 
 1. Check for `duo/features/` in the project. IF it does not exist → skip to Step 1.
 2. Resolve the feature folder first, then the thread file `duo/features/<slug>/<name>-handoff.md`.
@@ -102,16 +102,16 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
    command comes from, in order: the handoff's `Verify`, `plan.md`'s `Verify`, then the Step 1 cheat sheet.
    IF none exists → ask the human for the one command that proves this feature still works. Reality wins over
    the file. Where they disagree, update the file and say what changed. IF two handoff files in the folder
-   disagree, the newest `Updated:` wins — say which you followed.
+   disagree, the newest `Updated:` wins. Say which you followed.
 5. Say which feature and thread you resumed. Restate the Map and the next chunk in plain words. Confirm the
    human still wants that direction.
 
-→ Next: Step 1 (new feature) or Step 2/Step 3 (resuming — skip re-planning only if the next chunk is still
+→ Next: Step 1 (new feature) or Step 2/Step 3 (resuming, skip re-planning only if the next chunk is still
   approved and the code still matches)
 
 ---
 
-## Step 1 — Discover project conventions
+## Step 1: Discover project conventions
 
 1. Read once per project, whole file each time:
    - README, AGENTS.md, CONTRIBUTING.md
@@ -122,7 +122,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
      finds the entry points when you cannot spot one.
 
    Do NOT open every concern folder here. Build the **concern index** instead: one line per folder, as
-   `<folder> — <covers> — <files>`. The full load happens at Step 4, in the concern this chunk actually
+   `<folder>, <covers>, <files>`. The full load happens at Step 4, in the concern this chunk actually
    touches, while it is still fresh.
 2. Record a lean cheat sheet, one item per line:
    - language and framework
@@ -132,7 +132,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
    - verify command (analyze, lint, build, test)
    - relevant skills
    - closest analogue, as `path`
-   - concern index: `<folder> — <covers> — <files>`, one line per concern folder, taken from the index and
+   - concern index: `<folder>, <covers>, <files>`, one line per concern folder, taken from the index and
      the folder listing
 3. IF no documented conventions exist → ASK the human for the cheat sheet (verify command, style, analogue)
    and record it.
@@ -150,7 +150,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 2 — Understand scope
+## Step 2: Understand scope
 
 1. Rephrase the request in your own words and confirm you understood it.
 2. IF the scope is clear → do not over-ask. Identify the first slice worth its own review: one unit that is
@@ -168,7 +168,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 3 — Plan before coding
+## Step 3: Plan before coding
 
 1. Identify the slices the whole feature will need, in rough order. Present the breakdown as the **Map**
    (format below) and keep it current for the rest of the session.
@@ -176,12 +176,12 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
    format for a medium one. Full format whenever the chunk is medium, changes anything other code reads (a
    function, API, config, CLI flag), or has anything under `Asks` or `Risks`. Escalate to full the moment
    anything is uncertain.
-3. Present that plan — including what you reused, from a real search — BEFORE doing any work.
-4. IF the plan hinges on something the human cannot settle from words — a layout, a flow, what the screen
-   shows → suggest the design-thinking Prototype phase as a detour. Come back to this chunk with what it
+3. Present that plan, including what you reused, from a real search, before doing any work.
+4. IF the plan hinges on something the human cannot settle from words (a layout, a flow, what the screen
+   shows) → suggest the design-thinking Prototype phase as a detour. Come back to this chunk with what it
    settled.
-5. IF `Risks` names a technical unknown — can this library do X, does the platform allow Y, is it fast
-   enough at our size → put a probe chunk in front of this one. The smallest throwaway that answers it:
+5. IF `Risks` names a technical unknown (can this library do X, does the platform allow Y, is it fast
+   enough at our size) → put a probe chunk in front of this one. The smallest throwaway that answers it:
    code nobody keeps, no tests, no commit. Say what each answer would change. Come back to this chunk with
    what it showed.
 6. Apply the corrections. Only proceed after explicit approval.
@@ -202,7 +202,7 @@ to run is two reviews instead of one.
 - you already know the exact lines, and one verify command settles it
 - the human would read the whole diff in under two minutes
 
-**Go medium** (2–5 files, one layer or one screen, one sitting, full plan) when:
+**Go medium** (2 to 5 files, one layer or one screen, one sitting, full plan) when:
 
 - the change is one behaviour end to end: the widget, the state it reads, the test that pins it
 - splitting it would leave the code unrunnable or misleading between chunks
@@ -215,10 +215,10 @@ to run is two reviews instead of one.
 - the parts need different verify commands
 - it is more than ~5 files, or its Map line has grown into a sentence
 
-Name the size on the plan's first line, as in `chunk 3/8 — medium`, so the human knows what they are
+Name the size on the plan's first line, as in `chunk 3/8, medium`, so the human knows what they are
 agreeing to read.
 
-### Format — Map (top of every plan)
+### Format: Map (top of every plan)
 
 The Map is a checklist, not prose. Keep it terse.
 
@@ -236,10 +236,10 @@ same ones, so a line means the same thing in all three files. `[-]` keeps a drop
 rather than deleting it. `(?)` marks a slice everyone knows is needed and nobody has planned yet: it is a
 hole in the Map, not a task.
 
-### Format — Plan (one per chunk)
+### Format: Plan (one per chunk)
 
 ```markdown
-## Plan — chunk N/M (<small|medium>): <slice name>
+## Plan: chunk N/M (<small|medium>) · <slice name>
 
 **Goal**
 
@@ -247,18 +247,18 @@ One sentence, under 20 words. The user-visible outcome of this chunk.
 
 **Done when**
 
-- 2–4 checkable statements. Observable. Never "code is written".
+- 2 to 4 checkable statements. Observable. Never "code is written".
 
 **Files**
 
-- new: `path` — what goes here
-- edit: `path:123` — what changes there
-- read: `contribution/<concern>/` (<n> files, whole) — the unit is the folder, never one file from it
-- read: `path` — code or docs outside `contribution/` that must be understood to change this safely
+- new: `path`, what goes here
+- edit: `path:123`, what changes there
+- read: `contribution/<concern>/` (<n> files, whole), the unit is the folder, never one file from it
+- read: `path`, code or docs outside `contribution/` that must be understood to change this safely
 
 **Approach**
 
-- 3–6 bullets. One move each.
+- 3 to 6 bullets. One move each.
 - Every bullet that reuses existing code ends with `path:line`. Reuse without a location is a guess.
 
 **Decisions**
@@ -285,14 +285,14 @@ One sentence, under 20 words. The user-visible outcome of this chunk.
 OK to build this chunk?
 ```
 
-`Done when` is the contract for Step 5 — keep it checkable.
+`Done when` is the contract for Step 5, keep it checkable.
 
-### Format — Micro (small chunks only)
+### Format: Micro (small chunks only)
 
 Three lines, same field names. Full format the moment a path gets shortened to fit.
 
 ```markdown
-Plan N/M (small) — Goal: <one line>.
+Plan N/M (small), Goal: <one line>.
 
 Files: `path:line`, `path:line`. Reuse: <the pattern, at path:line>. Read: `contribution/<concern>/` (<n> files, whole).
 
@@ -303,7 +303,7 @@ Verify: <command> + <manual check>. OK?
 
 ---
 
-## Step 4 — Implement the slice
+## Step 4: Implement the slice
 
 1. **Load the concern** before writing a line. Open every path in the plan's `read:` lines to its last line:
    the whole `contribution/<concern>/` folder, plus the root `readme.md` and `common-mistakes.md`. Where the
@@ -319,7 +319,7 @@ Verify: <command> + <manual check>. OK?
 
 ---
 
-## Step 5 — Verify and review the slice
+## Step 5: Verify and review the slice
 
 1. Run the project's verify command from the Step 1 cheat sheet.
 2. Fix any issues. Re-run until clean.
@@ -355,10 +355,10 @@ Verify: <command> + <manual check>. OK?
    IF the human stops here with slices still open → save state with duo-handoff, then stop.
    ELSE (all slices done) → go to Step 6.
 
-### Format — Result (one per chunk)
+### Format: Result (one per chunk)
 
 ```markdown
-## Result — chunk N/M (<small|medium>): <slice name>
+## Result: chunk N/M (<small|medium>) · <slice name>
 
 **Built**
 
@@ -366,7 +366,7 @@ Verify: <command> + <manual check>. OK?
 
 **Loaded**
 
-- the `contribution/` files opened in full for this chunk, one per line (or "none — no concern applies")
+- the `contribution/` files opened in full for this chunk, one per line (or "none, no concern applies")
 
 **Verify**
 
@@ -379,7 +379,7 @@ Verify: <command> + <manual check>. OK?
 
 **Commit**
 
-- `<short sha>` — subject is this chunk's Map line
+- `<short sha>`, subject is this chunk's Map line
 
 **Lessons**
 
@@ -395,7 +395,7 @@ human skip re-reading the plan, so it has to be honest rather than polite.
 
 ---
 
-## Step 6 — Wrap up (all slices implemented)
+## Step 6: Wrap up (all slices implemented)
 
 1. Summarize everything built across the feature or session.
 2. Queue the session's loose ends in `duo/lessons.md`. Two kinds go in: the **decisions** whose reason only
@@ -404,7 +404,7 @@ human skip re-reading the plan, so it has to be honest rather than polite.
    one line each at the top of `## Open`. Writing a line down is not promoting it; nothing promotes itself.
 
    ```markdown
-   # Lessons — <project>
+   # Lessons, <project>
 
    Promote: name the line and I write it. Nothing promotes itself.
 
@@ -443,14 +443,14 @@ human skip re-reading the plan, so it has to be honest rather than polite.
    ```markdown
    **Queue**
 
-   - `duo/lessons.md` — <n> open (<m> added this session), oldest <age>
+   - `duo/lessons.md`, <n> open (<m> added this session), oldest <age>
    - promoted this session: contribution/testing/mutation-testing.md (1 line)
    ```
 
    Every open line is a promise to promote it or delete it. Never delete output files without an explicit
    yes. Anything the human does not ask for is considered deliberately thrown away, and should not be
    re-raised.
-6. Print the final Map with every chunk marked `[x]` — or say which chunks were dropped and why. Name any
+6. Print the final Map with every chunk marked `[x]`, or say which chunks were dropped and why. Name any
    probe chunk that ran but never had its answer written down, rather than leaving it for a later session to
    trip over.
 7. IF handoff files exist for this feature → offer to delete the ones whose thread is finished, and the folder

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Role
 
-Produce marketing content that builds specific beliefs in a specific prospect at a specific journey stage — using the Claim/Proof model. This skill is downstream. It should only be run after core messaging, the belief maps, and the content plan are defined.
+Produce marketing content that builds specific beliefs in a specific prospect at a specific journey stage, using the Claim/Proof model. This skill is downstream. It should only be run after core messaging, the belief maps, and the content plan are defined.
 
 ## How to talk
 
@@ -20,15 +20,15 @@ they are missing.
 ## Rules
 
 - DO NOT write content without stating the one-sentence argument first
-- DO NOT cover a topic — make an argument
-- DO NOT pitch the product in awareness-stage content — lead with the problem
+- DO NOT cover a topic, make an argument
+- DO NOT pitch the product in awareness-stage content, lead with the problem
 - DO NOT invent proof. No testimonial, case study, statistic, credential, customer name, or outcome the user
   did not supply. When the argument needs proof you do not have, write `[PLACEHOLDER: <what is needed>]` and
   list it under `## Placeholders` in `brief.md`.
 
 ---
 
-## Step 1 — Check Required Inputs
+## Step 1: Check Required Inputs
 
 Read `marketing-session-input.md` and the earlier outputs at their known paths first. Ask only for blanks.
 
@@ -51,7 +51,7 @@ Use the words to avoid and compliance constraints from `marketing-session-input.
 ### Supported Formats
 
 **Long-form:**
-- Email sequence (3–5 emails)
+- Email sequence (3 to 5 emails)
 - Blog post / article
 - Landing page copy
 - Video script
@@ -77,7 +77,7 @@ Use the words to avoid and compliance constraints from `marketing-session-input.
 
 ---
 
-## Step 2 — State the Argument
+## Step 2: State the Argument
 
 Before writing any content, write the one-sentence argument:
 
@@ -90,7 +90,7 @@ sharpen it yourself and show it for approval. STOP until the sentence is clear.
 
 ---
 
-## Step 3 — Choose Proof Elements
+## Step 3: Choose Proof Elements
 
 Decide which proof elements to use based on the Claim/Proof model:
 
@@ -108,7 +108,7 @@ invent a testimonial, case study, statistic, credential, or customer name.
 
 ---
 
-## Step 4 — Match to Journey Stage
+## Step 4: Match to Journey Stage
 
 Adjust tone and focus by stage:
 
@@ -120,7 +120,7 @@ Adjust tone and focus by stage:
 
 ---
 
-## Step 5 — Write the Content
+## Step 5: Write the Content
 
 Read `../../references/content-tone-and-style.md` (in the duo-marketing bundle's `references/` directory) and apply it: casual conversational voice, simple everyday language, no em-dashes or en-dashes inside sentences, jargon explained on first use, scannable structure with headings, short paragraphs, and bullets.
 
@@ -141,15 +141,15 @@ IF writing a LinkedIn post: Hook → Argument → Proof → CTA or question
 
 ---
 
-## Step 6 — Annotate Proof Elements
+## Step 6: Annotate Proof Elements
 
-After writing, identify where ethos, pathos, and logos appear in the piece. Record the annotation for `brief.md` in Step 8 — it documents the structure for the user and stays out of the published content.
+After writing, identify where ethos, pathos, and logos appear in the piece. Record the annotation for `brief.md` in Step 8, it documents the structure for the user and stays out of the published content.
 
 → Next: Step 7
 
 ---
 
-## Step 7 — Save Output
+## Step 7: Save Output
 
 Use the project name from the orchestrator, `marketing-session-input.md`, or an existing `*-marketing/`
 folder. IF none exists, ask once.
@@ -200,11 +200,11 @@ IF any check fails → revise before writing.
 
 ---
 
-## Step 8 — Write Output to File
+## Step 8: Write Output to File
 
-Write both files to the folder determined in Step 7. Use the Write tool. Keep metadata out of `index.md` — the published piece carries no annotations.
+Write both files to the folder determined in Step 7. Use the Write tool. Keep metadata out of `index.md`, the published piece carries no annotations.
 
-**`index.md`** — the content piece:
+**`index.md`**, the content piece:
 
 ```
 # [Piece Title]
@@ -212,7 +212,7 @@ Write both files to the folder determined in Step 7. Use the Write tool. Keep me
 [Full content, formatted for the medium]
 ```
 
-**`brief.md`** — the metadata:
+**`brief.md`**, the metadata:
 
 ```
 # Brief: [Piece Title]
@@ -240,14 +240,14 @@ review; published when live.
 
 ## Suggested Next Content
 
-[1–2 sentences on the natural follow-up piece to continue moving the prospect forward]
+[1 to 2 sentences on the natural follow-up piece to continue moving the prospect forward]
 ```
 
 → Next: Step 9
 
 ---
 
-## Step 9 — Confirm and suggest next skill
+## Step 9: Confirm and suggest next skill
 
 Confirm the output with the user. Then:
 

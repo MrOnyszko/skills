@@ -1,10 +1,10 @@
 ---
 name: duo-dt-implement
-description: Phase 6 of duo design thinking — package the journey into user stories and a project-anchored handoff ready for the build pipeline.
+description: Phase 6 of duo design thinking. Package the journey into user stories and a project-anchored handoff ready for the build pipeline.
 disable-model-invocation: true
 ---
 
-# Duo design thinking — Implement
+# Duo design thinking: Implement
 
 Phase 6 of six. Turn everything the pipeline learned into documents a builder can work from: stories with
 acceptance criteria, a handoff anchored in this project's real components, and the spec details. Run it from
@@ -49,7 +49,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 1 — Read the whole journey
+## Step 1: Read the whole journey
 
 1. `<slug>`: named in the request. ELSE IF exactly one `duo/design/*/state.md` exists → use it and say which.
    ELSE → ask.
@@ -65,7 +65,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../../../
 
 ---
 
-## Step 2 — Write the user stories
+## Step 2: Write the user stories
 
 Write `duo/design/<slug>/06-stories.md`, following `../../../../../references/user-stories.md`: one behaviour per
 story, GIVEN / WHEN / THEN with nested branches, a Mermaid flow per story, and real screen, route, and field
@@ -79,16 +79,16 @@ decisions list.
 
 ---
 
-## Step 3 — Write the handoff
+## Step 3: Write the handoff
 
 Write `duo/design/<slug>/06-handoff.md`:
 
 ```markdown
-# Handoff — <slug>
+# Handoff: <slug>
 
 ## Executive summary
 
-<2–3 lines: what, for whom, why now>
+<2 to 3 lines: what, for whom, why now>
 
 ## Problem statement
 
@@ -106,7 +106,7 @@ Write `duo/design/<slug>/06-handoff.md`:
 
 ## Design principles
 
-1. **<principle>** — <rationale>
+1. **<principle>**, <rationale>
 
 ## User flow
 
@@ -141,7 +141,7 @@ serves.
 
 ---
 
-## Step 4 — Gate and hand off
+## Step 4: Gate and hand off
 
 1. Show the stories and the handoff. Ask the phase question: **"Does this cover everything we decided, and
    is anything missing or wrong?"**
@@ -157,7 +157,7 @@ serves.
 
    ```text
    Implement done. Stories and handoff in duo/design/<slug>/, 9 stories with acceptance criteria.
-   Three decisions are only in this transcript — name a file for any of them and I will write it.
+   Three decisions are only in this transcript, name a file for any of them and I will write it.
    Next: the build pipeline. It owns the technical spec and the path after that. Continue?
    ```
 

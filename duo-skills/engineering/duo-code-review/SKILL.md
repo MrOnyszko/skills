@@ -1,6 +1,6 @@
 ---
 name: duo-code-review
-description: Review code in small human-approved passes — verdict, ranked findings with file:line, nothing written to disk unless you ask.
+description: Review code in small human-approved passes. Verdict, ranked findings with file:line, nothing written to disk unless you ask.
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 ## Role
 
 Review code the way duo builds it: read first, say what you found in the conversation, let the human choose
-what to fix, then fix **one finding at a time**. Output is the deliverable — a review file exists only if the
+what to fix, then fix **one finding at a time**. Output is the deliverable, a review file exists only if the
 human asks for one.
 
 The request arrives after these instructions. It gives paths, a commit range, or a PR, and optionally a
@@ -52,18 +52,18 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 1 — Scope it, then confirm in one line
+## Step 1: Scope it, then confirm in one line
 
 1. Paths, a commit range, or a PR from the request. Default scope: the uncommitted changes
    (`git status --short`, `git diff` including staged). IF that is empty → ask what to review, do not guess.
 2. A focus in the request (e.g. "only error handling", "is this the right layer") → honour it, and say
    which checks you skipped because of it.
 3. Echo the scope in one line before reading: `Reviewing: 3 files, +120/−40 (working tree)`. A wrong scope
-   wastes the whole review — cheap to confirm, expensive to get wrong.
+   wastes the whole review, cheap to confirm, expensive to get wrong.
 
 ---
 
-## Step 2 — Load the standards
+## Step 2: Load the standards
 
 1. The project's documented conventions: README, AGENTS.md, CONTRIBUTING.md, `contribution/readme.md`,
    `contribution/common-mistakes.md`, and the whole concern folder for the area under review. These are the
@@ -79,7 +79,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 3 — Review
+## Step 3: Review
 
 Go through these in order; skip what cannot apply, and say so in `Not checked`.
 
@@ -101,10 +101,10 @@ Go through these in order; skip what cannot apply, and say so in `Not checked`.
 
 ---
 
-## Step 4 — Report
+## Step 4: Report
 
 ```markdown
-## Review — <scope>
+## Review: <scope>
 
 **Scope**
 
@@ -116,14 +116,14 @@ Go through these in order; skip what cannot apply, and say so in `Not checked`.
 
 **Verdict**
 
-SHIP | FIX-THEN-SHIP | RE-PLAN — <one line why>
+SHIP | FIX-THEN-SHIP | RE-PLAN, <one line why>
 
 ### Findings (worst first)
 
-- BLOCK — <what is wrong> → <why it matters> → <fix in one line> [`path:line`]
-- SHOULD — <same shape> [`path:line`]
-- NIT — <same shape> [`path:line`]
-- QUESTION — <what you cannot tell from the code> [`path:line`]
+- BLOCK, <what is wrong> → <why it matters> → <fix in one line> [`path:line`]
+- SHOULD, <same shape> [`path:line`]
+- NIT, <same shape> [`path:line`]
+- QUESTION, <what you cannot tell from the code> [`path:line`]
 
 ### Keep (≤2)
 
@@ -131,17 +131,17 @@ SHIP | FIX-THEN-SHIP | RE-PLAN — <one line why>
 
 ### Not checked
 
-- <area> — <out of scope | you scoped it out | could not reach it>
+- <area>, <out of scope | you scoped it out | could not reach it>
 ```
 
-Then ask the one question: **"Which should I fix?"** — by number, `all`, or `none`.
+Then ask the one question: **"Which should I fix?"**, by number, `all`, or `none`.
 
 `Verdict: RE-PLAN` means the approach is wrong, not the code: say what needs re-planning and hand back to
 duo Step 3.
 
 ---
 
-## Step 5 — Fix, one at a time
+## Step 5: Fix, one at a time
 
 1. Fix the chosen findings ONE at a time: change → run the verify command → confirm. Never batch fixes into
    one big unverifiable edit.

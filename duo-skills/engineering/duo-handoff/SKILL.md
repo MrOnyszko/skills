@@ -6,7 +6,7 @@ description: Save the duo session state to duo/features/<slug>/<name>-handoff.md
 # Duo handoff
 
 Save the state of this duo session to a handoff file, so a new session can pick it up without re-discovering
-the decisions and the options you already rejected. **Save only** — do not implement, refactor, or "fix"
+the decisions and the options you already rejected. **Save only**, do not implement, refactor, or "fix"
 anything while doing this.
 
 The request arrives after these instructions. It may name a feature slug, a thread name, and notes to
@@ -29,11 +29,11 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ## Rules
 
-- DO NOT invent state — everything comes from this conversation, the code, or git.
-- DO NOT paste code or diffs — cite `path:line` instead.
+- DO NOT invent state, everything comes from this conversation, the code, or git.
+- DO NOT paste code or diffs, cite `path:line` instead.
 - DO NOT let it grow past ~120 lines. It is a resume pointer, not documentation. The next chunk's Plan
   block is the largest item, so keep every other section short.
-- DO keep the options weighed and the ones rejected — that is the expensive thing to lose.
+- DO keep the options weighed and the ones rejected. That is the expensive thing to lose.
 - DO NOT create or touch any file other than the handoff file.
 - DO remember this file may be **scratch** if `duo/` is gitignored: it lives under `duo/`, git may never see
   it, and it may be deleted when the thread closes. Never delete it without an explicit yes. Anything in
@@ -43,7 +43,7 @@ The human's path, else `duo.config.md`, else `duo/` (default). See `../../refere
 
 ---
 
-## Step 1 — Resolve the folder and file name
+## Step 1: Resolve the folder and file name
 
 The file is `duo/features/<slug>/<name>-handoff.md`. One folder per feature, one file per open **thread** on
 it (a chunk, a sub-feature, a bug found on the way), so a feature can hold several.
@@ -62,15 +62,15 @@ it (a chunk, a sub-feature, a bug found on the way), so a feature can hold sever
 
 ---
 
-## Step 2 — Write `duo/features/<slug>/<name>-handoff.md`
+## Step 2: Write `duo/features/<slug>/<name>-handoff.md`
 
 Use this format exactly: same headings, same order. Keep the field names; write `none` rather than dropping a
 section.
 
 ```markdown
-# Duo — <slug> / <name>
+# Duo: <slug> / <name>
 
-Thread: <one line — what this handoff carries>
+Thread: <one line: what this handoff carries>
 Updated: <YYYY-MM-DD HH:mm>
 Commit: <short SHA or "n/a">
 Tree: clean | dirty
@@ -78,23 +78,23 @@ Verify: <exact verify command for this project>
 
 ## Where we are
 
-<feature Map with [x]/[>]/[ ] — one line per chunk, file:line where each landed, `(this)` on the chunks
+<feature Map with [x]/[>]/[ ], one line per chunk, file:line where each landed, `(this)` on the chunks
 this thread owns>
 
 In big mode (`map.md` exists) do NOT copy the Map. Write instead:
-`Map: see map.md — this thread owns chunks <a>–<b> · state as of <date>`
+`Map: see map.md, this thread owns chunks <a> to <b> · state as of <date>`
 
 ## Next chunk
 
 The approved Plan block for the next chunk, as-is (or "needs re-plan: <why>")
 
-## Decisions closed — do not re-litigate
+## Decisions closed: do not re-litigate
 
 - <choice> → why → what was rejected → evidence `path:line`
 
 ## Options still open
 
-- <option> — for and against in one line — what would settle it
+- <option>, for and against in one line, what would settle it
 
 ## Conventions cheat sheet
 
@@ -121,7 +121,7 @@ Filling it in:
 - Re-run the verify command if unsure, and record the real outcome, not the last one you remember.
 - IF the file already exists: UPDATE it in place. Never append a second copy, and never keep two "next
   chunks".
-- A superseded decision moves to `Watch-outs` as `<old choice> superseded by <new> — why`, so the next
+- A superseded decision moves to `Watch-outs` as `<old choice> superseded by <new>, why`, so the next
   session does not walk back into it.
 - IF another file in the folder disagrees with the Map you just wrote: the newest `Updated:` wins. Say so,
   and offer to refresh or delete the stale file. Never leave two files claiming different Maps without
@@ -136,7 +136,7 @@ Filling it in:
 
 ---
 
-## Step 3 — Report
+## Step 3: Report
 
 Print the file path, then 3 lines: where we are, the next chunk, and what the human owes. If the folder now
 holds more than one handoff, list them with each one's `Thread:` line so it is obvious which is which.
